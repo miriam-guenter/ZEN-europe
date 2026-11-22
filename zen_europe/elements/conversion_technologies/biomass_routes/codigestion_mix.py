@@ -16,7 +16,7 @@ class CoDigestionMix(ConversionTechnology):
     """Dummy technology that mixes wet and dry biomass into the anaerobic
     digestion feedstock at the maximum dry share.
 
-    Together with the 1:1 route `wet_biomass_biogas_to_biogas_feedstock`, the
+    Together with the 1:1 route `wet_biomass_to_biogas_feedstock`, the
     dry share of the feedstock can take any value between 0 and
     `MAX_DRY_SHARE_BIOGAS`."""
 
@@ -33,7 +33,7 @@ class CoDigestionMix(ConversionTechnology):
     def _set_input_carrier(self) -> Attribute:
         return Attribute(
             name="input_carrier",
-            default_value=["wet_biomass_biogas", "dry_biomass_biogas"],
+            default_value=["wet_biomass", "dry_biomass"],
             element=self,
         )
 
@@ -47,13 +47,13 @@ class CoDigestionMix(ConversionTechnology):
         attr.set_data(
             default_value=[
                 {
-                    "wet_biomass_biogas": {
+                    "wet_biomass": {
                         "default_value": 1 - MAX_DRY_SHARE_BIOGAS,
                         "unit": "GWh/GWh",
                     }
                 },
                 {
-                    "dry_biomass_biogas": {
+                    "dry_biomass": {
                         "default_value": MAX_DRY_SHARE_BIOGAS,
                         "unit": "GWh/GWh",
                     }
