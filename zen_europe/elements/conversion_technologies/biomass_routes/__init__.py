@@ -17,6 +17,7 @@ from .oilseed_meal_to_dry_biomass import OilseedMealToDryBiomass
 from .perennial_grasses_to_cellulosic_biomass import PerennialGrassesToCellulosicBiomass
 from .perennial_grasses_to_dry_biomass import PerennialGrassesToDryBiomass
 from .perennial_grasses_to_solid_biomass import PerennialGrassesToSolidBiomass
+from .residual_waste_to_solid_biomass import ResidualWasteToSolidBiomass
 from .sludge_to_wet_biomass import SludgeToWetBiomass
 from .solid_biomass_to_biomass_slow_pyrolysis import SolidBiomassToBiomassSlowPyrolysis
 from .src_crops_to_solid_biomass import SrcCropsToSolidBiomass
@@ -27,7 +28,6 @@ from .stemwood_to_woody_biomass import StemwoodToWoodyBiomass
 from .sugar_crops_to_wet_biomass import SugarCropsToWetBiomass
 from .wet_biomass_to_biogas_feedstock import WetBiomassToBiogasFeedstock
 from .wet_biomass_to_biomass_slow_pyrolysis import WetBiomassToBiomassSlowPyrolysis
-from .wood_waste_to_solid_biomass import WoodWasteToSolidBiomass
 
 BIOMASS_ROUTE_TECHNOLOGIES = [
     # -> solid_biomass
@@ -36,7 +36,7 @@ BIOMASS_ROUTE_TECHNOLOGIES = [
     SrcCropsToSolidBiomass,
     PerennialGrassesToSolidBiomass,
     AgriWasteToSolidBiomass,
-    WoodWasteToSolidBiomass,
+    ResidualWasteToSolidBiomass,
     DigestateToSolidBiomass,
     # -> woody_biomass
     StemwoodToWoodyBiomass,

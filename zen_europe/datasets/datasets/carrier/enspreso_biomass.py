@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, ClassVar, cast
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -53,6 +53,8 @@ class EnspresoBiomassAvailability(EnspresoBiomass):
     provides methods to extract biomass availability"""
 
     name = "enspreso_biomass_availability"
+    # source named in the attribute descriptions
+    _source_label: ClassVar[str] = "ENSPRESO NUTS0 energy commodity potentials"
 
     def __init__(self, source_path: Path | str | None):
         super().__init__(source_path=source_path)
@@ -92,8 +94,8 @@ class EnspresoBiomassAvailability(EnspresoBiomass):
 
         source = SourceInformation(
             description=(
-                "Biomass import availability derived from ENSPRESO NUTS0 energy "
-                f"commodity potentials {biomass_types}, scenario '{scenario}'. "
+                f"Biomass import availability derived from {self._source_label} "
+                f"{biomass_types}, scenario '{scenario}'. "
                 "Values are converted from PJ/a to GW and interpolated to fill "
                 "missing years; the yearly variation is expressed relative to "
                 "the reference year."
@@ -218,8 +220,8 @@ class EnspresoBiomassAvailability(EnspresoBiomass):
 
         source = SourceInformation(
             description=(
-                "Annual biomass import availability derived from ENSPRESO NUTS0 energy "
-                f"commodity potentials {biomass_types}, scenario '{scenario}'. "
+                f"Annual biomass import availability derived from {self._source_label} "
+                f"{biomass_types}, scenario '{scenario}'. "
                 "Values are converted from PJ/a to GWh and interpolated to fill "
                 "missing years."
             ),

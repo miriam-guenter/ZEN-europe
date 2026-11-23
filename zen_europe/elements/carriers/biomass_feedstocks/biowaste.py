@@ -1,11 +1,17 @@
+from zen_europe.datasets.datasets.carrier.mopo_biomass import MopoBiomassAvailability
+
 from .biomass_feedstock import BiomassFeedstock
 
-# shares of ENSPRESO codes split across two feedstocks (based on MOPO data)
-MUN1_BIOWASTE_SHARE = 0.7  # MINBIOMUN1 -> biowaste vs. wood waste
 
 class Biowaste(BiomassFeedstock):
-    """Biodegradable municipal and industrial waste."""
+    """Separately collected biowaste (food and garden waste), suitable for
+    anaerobic digestion.
+
+    The potential is taken from Mopo, as ENSPRESO MINBIOMUN1 excludes waste
+    that is already recycled (composting, digestion). The price is the ENSPRESO
+    price of municipal waste."""
 
     name: str = "biowaste"
-    _biomass_types = ["MINBIOMUN1"]
-    _biomass_shares = {"MINBIOMUN1": MUN1_BIOWASTE_SHARE}
+    _availability_dataset = MopoBiomassAvailability
+    _biomass_types = ["5112"]  # Mopo: biowaste, separately collected
+    _price_types = ["MINBIOMUN1"]

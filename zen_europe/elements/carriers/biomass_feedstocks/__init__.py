@@ -7,12 +7,12 @@ from .forestry_residues import ForestryResidues
 from .manure import Manure
 from .oil_crops import OilCrops
 from .perennial_grasses import PerennialGrasses
+from .residual_waste import ResidualWaste
 from .sludge import Sludge
 from .src_crops import SRCCrops
 from .starch_crops import StarchCrops
 from .stemwood import Stemwood
 from .sugar_crops import SugarCrops
-from .wood_waste import WoodWaste
 
 BIOMASS_FEEDSTOCKS = [
     # Agriculture
@@ -28,7 +28,7 @@ BIOMASS_FEEDSTOCKS = [
     ForestryResidues,
     # Waste
     Biowaste,
-    WoodWaste,
+    ResidualWaste,
     Sludge,
 ]
 

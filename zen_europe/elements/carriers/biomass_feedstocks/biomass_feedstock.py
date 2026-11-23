@@ -18,7 +18,8 @@ from zen_europe.datasets.datasets.financial.ECB import ECBInflation
 class BiomassFeedstock(Carrier):
     """Base class for primary biomass feedstocks with ENSPRESO potentials and
     prices. Subclasses only set `name`, `_biomass_types` and, if needed,
-    `_biomass_shares` / `_price_types`."""
+    `_biomass_shares` / `_price_types`, and `_availability_dataset` for
+    potentials that do not come from ENSPRESO."""
 
     name: str = "biomass_feedstock"
     # intermediate base class: adds no folder level to the output path
@@ -30,6 +31,10 @@ class BiomassFeedstock(Carrier):
     _biomass_shares: ClassVar[dict[str, float]] = {}
     # codes used for the price; defaults to `_biomass_types`
     _price_types: ClassVar[list[str] | None] = None
+    # dataset of the potentials; the price is always taken from ENSPRESO
+    _availability_dataset: ClassVar[type[EnspresoBiomassAvailability]] = (
+        EnspresoBiomassAvailability
+    )
 
     def __init__(self, model: Model, power_unit: str = "MW"):
         super().__init__(model=model, power_unit=power_unit)
@@ -41,7 +46,7 @@ class BiomassFeedstock(Carrier):
         if self.settings.availability.annual_cap_biomass_import:
             return self.availability_import
 
-        enspreso = EnspresoBiomassAvailability(self.source_path)
+        enspreso = self._availability_dataset(self.source_path)
         attr = enspreso.get_availability_import(
             element=self, biomass_types=self._biomass_types, shares=self._biomass_shares
         )
@@ -72,7 +77,7 @@ class BiomassFeedstock(Carrier):
         """Return the yearly import availability from ENSPRESO potentials."""
         if not self.settings.availability.annual_cap_biomass_import:
             return self.availability_import_yearly
-        enspreso = EnspresoBiomassAvailability(self.source_path)
+        enspreso = self._availability_dataset(self.source_path)
         return enspreso.get_availability_import_yearly(
             element=self, biomass_types=self._biomass_types, shares=self._biomass_shares
         )
