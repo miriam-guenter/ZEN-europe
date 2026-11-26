@@ -51,11 +51,11 @@ class BiogasMethanation(ConversionTechnology):
     def _set_output_carrier(self) -> Attribute:
         """
         Set the output carrier of biogas methanation to natural gas and
-        district heat.
+        recoverable waste heat.
         """
         return Attribute(
             name="output_carrier",
-            default_value=["natural_gas", "district_heat"],
+            default_value=["natural_gas", "recoverable_waste_heat"],
             element=self,
         )
 

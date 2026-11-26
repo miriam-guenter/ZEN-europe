@@ -28,12 +28,20 @@ from zen_europe.elements.conversion_technologies.electrode_boiler_industry impor
 from zen_europe.elements.conversion_technologies.electrolysis import Electrolysis
 from zen_europe.elements.conversion_technologies.fischer_tropsch import FischerTropsch
 from zen_europe.elements.conversion_technologies.food_production import FoodProduction
+from zen_europe.elements.conversion_technologies.biogas_methanation import (
+    BiogasMethanation,
+)
+from zen_europe.elements.conversion_technologies.biogas_upgrading import (
+    BiogasUpgrading,
+)
 from zen_europe.elements.conversion_technologies.gasification import Gasification
 from zen_europe.elements.conversion_technologies.glass_production import (
     GlassProduction,
 )
 from zen_europe.elements.conversion_technologies.H2_DRI import H2_DRI
 from zen_europe.elements.conversion_technologies.haber_bosch import HaberBosch
+from zen_europe.elements.conversion_technologies.HVO_diesel import HVODiesel
+from zen_europe.elements.conversion_technologies.HVO_jet import HVOJet
 from zen_europe.elements.conversion_technologies.heat_industry_temp_conversion_100 import (  # noqa: E501
     HeatIndustryTempConversion100,
 )
@@ -152,8 +160,12 @@ class IndustrialHeatSector(Sector):
             Electrolysis,
             Gasification,
             AnaerobicDigestion,
+            BiogasUpgrading,
+            BiogasMethanation,
             FischerTropsch,
             HaberBosch,
+            HVODiesel,
+            HVOJet,
             MethanolFromBiomass,
             MethanolFromHydrogen,
             SlowPyrolysis,

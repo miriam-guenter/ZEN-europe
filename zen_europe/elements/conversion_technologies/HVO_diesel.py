@@ -49,11 +49,14 @@ class HVODiesel(ConversionTechnology):
 
     def _set_output_carrier(self) -> Attribute:
         """
-        Set the output carrier of HVO diesel to diesel and naphtha. The LPG,
-        fuel gas and district heat co-products are not modelled.
+        Set the output carrier of HVO diesel to diesel, naphtha and recoverable
+        waste heat (DEA district heat output). The LPG and fuel gas co-products are
+        not modelled.
         """
         return Attribute(
-            name="output_carrier", default_value=["diesel", "naphtha"], element=self
+            name="output_carrier",
+            default_value=["diesel", "naphtha", "recoverable_waste_heat"],
+            element=self,
         )
 
     # ---------- Required methods that are called during object build ----------

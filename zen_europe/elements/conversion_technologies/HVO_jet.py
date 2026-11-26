@@ -52,11 +52,14 @@ class HVOJet(ConversionTechnology):
 
     def _set_output_carrier(self) -> Attribute:
         """
-        Set the output carrier of HVO jet fuel to kerosene and naphtha. The LPG,
-        fuel gas and district heat co-products are not modelled.
+        Set the output carrier of HVO jet fuel to kerosene, naphtha and recoverable
+        waste heat (DEA district heat output). The LPG and fuel gas co-products are
+        not modelled.
         """
         return Attribute(
-            name="output_carrier", default_value=["kerosene", "naphtha"], element=self
+            name="output_carrier",
+            default_value=["kerosene", "naphtha", "recoverable_waste_heat"],
+            element=self,
         )
 
     # ---------- Required methods that are called during object build ----------

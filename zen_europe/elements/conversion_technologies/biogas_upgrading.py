@@ -45,20 +45,24 @@ class BiogasUpgrading(ConversionTechnology):
 
     def _set_input_carrier(self) -> Attribute:
         """
-        Sets the input carrier of biogas upgrading to biogas. The heat for the
-        amine regeneration is covered by burning additional biogas on site, so it
-        is part of the biogas input.
+        Sets the input carrier of biogas upgrading to biogas and heat of the
+        100-150 °C band for the amine regeneration.
         """
         return Attribute(
-            name="input_carrier", default_value=["biogas"], element=self #include heat_industry_0_100 as input carrier to account for the heat needed for amine regeneration
+            name="input_carrier",
+            default_value=["biogas", "heat_industry_100_150"],
+            element=self,
         )
 
     def _set_output_carrier(self) -> Attribute:
         """
-        Set the output carrier of biogas upgrading to natural gas.
+        Set the output carrier of biogas upgrading to natural gas (biomethane) and
+        recoverable waste heat.
         """
         return Attribute(
-            name="output_carrier", default_value=["natural_gas"], element=self
+            name="output_carrier",
+            default_value=["natural_gas", "recoverable_waste_heat"],
+            element=self,
         )
 
     # ---------- Required methods that are called during object build ----------
@@ -86,8 +90,8 @@ class BiogasUpgrading(ConversionTechnology):
                 "The conversion factor of biogas upgrading is obtained from the DEA "
                 "dataset for renewable fuels (Biogas upgrading - Amine scrubber). "
                 "The heat for the amine regeneration (10.32% of the biogas input) "
-                "is covered by burning additional biogas, which is included in the "
-                "biogas input."
+                "is an input of the 100-150 °C heat band, and the waste heat "
+                "(5.27% of the biogas input) is recoverable waste heat."
             ),
             metadata=dea_dataset.metadata,
         )

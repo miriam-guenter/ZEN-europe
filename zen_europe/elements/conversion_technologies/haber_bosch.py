@@ -46,11 +46,12 @@ class HaberBosch(ConversionTechnology):
 
     def _set_output_carrier(self) -> Attribute:
         """
-        Set the output carrier of the Haber-Bosch process to ammonia.
+        Set the output carrier of the Haber-Bosch process to ammonia, high-value
+        heat (150-200 °C band) and low-temperature recoverable waste heat.
         """
         return Attribute(
             name="output_carrier",
-            default_value=["ammonia", "heat_industry_150_200"],
+            default_value=["ammonia", "heat_industry_150_200", "recoverable_waste_heat"],
             element=self,
         )
 

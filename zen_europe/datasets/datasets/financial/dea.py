@@ -1404,12 +1404,30 @@ class DEA(Dataset[pd.DataFrame]):
         """returns the conversion factor for biogas upgrading.
 
         Values from the DEA technology catalogue for renewable fuels (Biogas
-        upgrading - Amine scrubber [~6,000 Nm3 CH4/h]). 
+        upgrading - Amine scrubber [~6,000 Nm3 CH4/h]), per unit of biogas input:
+        0.9905 biomethane output, 0.1032 heat input and 0.0527 waste heat output.
+        The heat regenerates the amine solvent in the stripper reboiler, which runs
+        above 100 °C, so it is heat of the 100-150 °C band. The waste heat is
+        recoverable waste heat. The auxiliary electricity is not an input carrier,
+        since its cost is part of DEA's variable O&M. Normalized to the biomethane
+        (natural gas) reference carrier.
         https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels
         """
+        biomethane_output = 0.9905  # biomethane per biogas input
         return [
-            {"biogas": {"default_value": (1 + 0.1032) / 0.9905, "unit": "GWh/GWh"}},
-            # {"heat": {"default_value": 0.1032 / 0.9905, "unit": "GWh/GWh"}},
+            {"biogas": {"default_value": 1 / biomethane_output, "unit": "GWh/GWh"}},
+            {
+                "heat_industry_100_150": {
+                    "default_value": 0.1032 / biomethane_output,
+                    "unit": "GWh/GWh",
+                }
+            },
+            {
+                "recoverable_waste_heat": {
+                    "default_value": 0.0527 / biomethane_output,
+                    "unit": "GWh/GWh",
+                }
+            },
         ]
 
     def get_conversion_factor_gasification(self):
@@ -1440,8 +1458,9 @@ class DEA(Dataset[pd.DataFrame]):
         Methanation of Biogas, "SNG from Biogas"): per MWh of total input,
         0.53 MWh biogas, 0.46 MWh hydrogen and 0.01 MWh electricity yield
         0.89 MWh SNG and 0.10 MWh district heat. The CO2 in the biogas is
-        methanised with the hydrogen. Normalized to the SNG (natural gas)
-        reference carrier.
+        methanised with the hydrogen. DEA describes the district heat as
+        recoverable waste heat (note G), so it is modelled as recoverable waste
+        heat. Normalized to the SNG (natural gas) reference carrier.
         https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels
         """
         sng_output = 0.89  # MWh SNG / MWh total input
@@ -1449,7 +1468,12 @@ class DEA(Dataset[pd.DataFrame]):
             {"biogas": {"default_value": 0.53 / sng_output, "unit": "GWh/GWh"}},
             {"hydrogen": {"default_value": 0.46 / sng_output, "unit": "GWh/GWh"}},
             {"electricity": {"default_value": 0.01 / sng_output, "unit": "GWh/GWh"}},
-            {"district_heat": {"default_value": 0.10 / sng_output, "unit": "GWh/GWh"}},
+            {
+                "recoverable_waste_heat": {
+                    "default_value": 0.10 / sng_output,
+                    "unit": "GWh/GWh",
+                }
+            },
         ]
     
     def get_conversion_factor_fischer_tropsch(self):
@@ -1575,19 +1599,26 @@ class DEA(Dataset[pd.DataFrame]):
         Ammonia plant: Hydrogen to ammonia, excl. electrolyzer and excl.
         air-separation unit), normalized to the ammonia reference carrier.
         The electricity of the air separation unit (ASU) is added: 250 kWh/t N2
-        at 0.839 t N2/t ammonia and 18.9 GJ/t ammonia. 
+        at 0.839 t N2/t ammonia and 18.9 GJ/t ammonia.
+        The heat outputs per 100 MWh total input are 10.8 MWh high-value heat
+        (steam at up to 350 °C, modelled as heat of the 150-200 °C band) and
+        3.8 MWh district heat at 30-60 °C, which needs a heat pump and is
+        therefore modelled as recoverable waste heat.
         https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels
         Version: August 2026
         """
         ammonia_output = 82.3  # MWh ammonia per 100 MWh total input
+        high_value_heat_output = 10.8  # MWh steam per 100 MWh total input
+        low_temperature_heat_output = 3.8  # MWh heat (30-60 °C) per 100 MWh input
         asu_mwh_per_ton_n2 = 0.25  # MWh N2 per ton N2
         n2_ton_per_ton_ammonia = 0.839  # ton N2 per ton ammonia
-        ammonia_mwh_per_ton = 18.9 / Constants.GJ_PER_MWH 
+        ammonia_mwh_per_ton = 18.9 / Constants.GJ_PER_MWH
         asu_electricity = (asu_mwh_per_ton_n2 * n2_ton_per_ton_ammonia) / ammonia_mwh_per_ton
         return [
             {"hydrogen": {"default_value": 94.7 / ammonia_output, "unit": "GWh/GWh"}},
             {"electricity": {"default_value": 5.3 / ammonia_output + asu_electricity, "unit": "GWh/GWh"}},
-            {"heat_industry_150_200": {"default_value": 0.11, "unit": "GWh/GWh"}},
+            {"heat_industry_150_200": {"default_value": high_value_heat_output / ammonia_output, "unit": "GWh/GWh",}},
+            {"recoverable_waste_heat": {"default_value": low_temperature_heat_output / ammonia_output,"unit": "GWh/GWh",}},
         ]
 
     def get_cost_multiplier_haber_bosch_ASU(self) -> float:
@@ -1644,7 +1675,11 @@ class DEA(Dataset[pd.DataFrame]):
         """returns the conversion factor for methanol from biomass.
 
         Values from the DEA technology catalogue for renewable fuels (Bio
-        Methanol).
+        Methanol), per MWh of biomass: 0.58 MWh methanol, 0.22 MWh district heat
+        and 0.02 MWh electricity. The district heat comes from the plant's steam
+        cycle (DEA note D: plants producing their own power have much lower heat
+        available), i.e. back-pressure heat at district heating supply
+        temperature, so it is modelled as heat of the 0-100 °C band.
         https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels
         """
         methanol_production_biomass = 0.58
@@ -1656,7 +1691,7 @@ class DEA(Dataset[pd.DataFrame]):
                 }
             },
             {
-                "heat_industry_100_150": {
+                "heat_industry_0_100": {
                     "default_value": 0.22 / methanol_production_biomass,
                     "unit": "GWh/GWh",
                 }
@@ -1759,9 +1794,11 @@ class DEA(Dataset[pd.DataFrame]):
         Values from the DEA technology catalogue for renewable fuels (103 HVO jet
         fuel), per MWh of total input: 0.779 MWh vegetable oil, 0.099 MWh
         hydrogen, 0.119 MWh natural gas and 0.003 MWh electricity yield 0.66 MWh
-        jet fuel (modelled as kerosene) and 0.0651 MWh naphtha. The LPG, fuel gas
-        and district heat co-products are not modelled. Normalized to the
-        kerosene reference carrier.
+        jet fuel (modelled as kerosene), 0.0651 MWh naphtha and 0.02655 MWh
+        district heat. DEA gives no temperature for the district heat, so it is
+        modelled as recoverable waste heat, like the low-temperature district heat
+        outputs of the other DEA renewable-fuel technologies. The LPG and fuel gas
+        co-products are not modelled. Normalized to the kerosene reference carrier.
         https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels
         """
         jet_output = 0.66  # MWh jet fuel / MWh total input
@@ -1771,6 +1808,7 @@ class DEA(Dataset[pd.DataFrame]):
             {"natural_gas": {"default_value": 0.119 / jet_output, "unit": "GWh/GWh"}},
             {"electricity": {"default_value": 0.003 / jet_output, "unit": "GWh/GWh"}},
             {"naphtha": {"default_value": 0.0651 / jet_output, "unit": "GWh/GWh"}},
+            {"recoverable_waste_heat": {"default_value": 0.02655 / jet_output,"unit": "GWh/GWh",}},
         ]
 
     def get_conversion_factor_HVO_diesel(self):
@@ -1779,9 +1817,11 @@ class DEA(Dataset[pd.DataFrame]):
         Values from the DEA technology catalogue for renewable fuels (104 HVO
         renewable diesel), per MWh of total input: 0.881 MWh vegetable oil,
         0.105 MWh hydrogen, 0.007 MWh natural gas and 0.008 MWh electricity yield
-        0.85 MWh HVO (modelled as diesel) and 0.066 MWh naphtha. The LPG, fuel
-        gas and district heat co-products are not modelled. Normalized to the
-        diesel reference carrier.
+        0.85 MWh HVO (modelled as diesel), 0.066 MWh naphtha and 0.003555 MWh
+        district heat. DEA gives no temperature for the district heat, so it is
+        modelled as recoverable waste heat, like the low-temperature district heat
+        outputs of the other DEA renewable-fuel technologies. The LPG and fuel gas
+        co-products are not modelled. Normalized to the diesel reference carrier.
         https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels
         """
         hvo_output = 0.85  # MWh HVO / MWh total input
@@ -1791,6 +1831,7 @@ class DEA(Dataset[pd.DataFrame]):
             {"natural_gas": {"default_value": 0.007 / hvo_output, "unit": "GWh/GWh"}},
             {"electricity": {"default_value": 0.008 / hvo_output, "unit": "GWh/GWh"}},
             {"naphtha": {"default_value": 0.066 / hvo_output, "unit": "GWh/GWh"}},
+            {"recoverable_waste_heat": {"default_value": 0.003555 / hvo_output,"unit": "GWh/GWh",}},
         ]
     
     def get_conversion_factor_ethanol_1G(self):

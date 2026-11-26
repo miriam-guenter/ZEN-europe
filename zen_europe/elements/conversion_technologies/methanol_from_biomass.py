@@ -43,12 +43,13 @@ class MethanolFromBiomass(ConversionTechnology):
 
     def _set_output_carrier(self) -> Attribute:
         """
-        Set the output carrier of methanol from biomass to methanol and
-        district heat.
+        Set the output carrier of methanol from biomass to methanol, heat of the
+        0-100 °C band (DEA district heat from the plant's steam cycle) and
+        electricity.
         """
         return Attribute(
             name="output_carrier",
-            default_value=["methanol", "heat_industry_100_150", "electricity"],
+            default_value=["methanol", "heat_industry_0_100", "electricity"],
             element=self,
         )
 
