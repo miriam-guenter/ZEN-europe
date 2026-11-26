@@ -50,7 +50,7 @@ class BiogasUpgrading(ConversionTechnology):
         is part of the biogas input.
         """
         return Attribute(
-            name="input_carrier", default_value=["biogas"], element=self
+            name="input_carrier", default_value=["biogas"], element=self #include heat_industry_0_100 as input carrier to account for the heat needed for amine regeneration
         )
 
     def _set_output_carrier(self) -> Attribute:

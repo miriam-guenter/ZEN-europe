@@ -154,27 +154,18 @@ class PowerPlantMatching(Dataset[pd.DataFrame]):
         return data
 
     # -------- methods ------------------------
-    def get_capacity_existing(
-        self,
-        element: Technology,
-        technology: str | None = None,
-        scaling_factor: float = 1.0,
-    ) -> Attribute:
+    def calculate_capacity_existing(self, element: Technology) -> pd.Series:
         """
-        Get the existing capacity for a technology.
+        Calculate today's fleet of a technology without writing it to the element,
+        so that attributes derived from the fleet are independent of whether
+        existing capacities are used.
 
         Args:
-            element: The element for which to get the existing capacity.
-            technology: The PowerPlantMatching technology to read. Defaults to
-                the element's own name; set it to derive the capacity of a
-                coupled technology (e.g. the digesters feeding biogas plants).
-            scaling_factor: Factor applied to the capacity, e.g. to convert an
-                electrical capacity into the fuel flow it requires.
+            element: The element for which to calculate the existing capacity.
 
         Returns:
-            Attribute: The existing capacity attribute of the element.
+            pd.Series: The capacity (GW) per node and year of construction.
         """
-        technology = technology or element.name
         data_raw = self.data.copy()
         data_raw = data_raw[
             data_raw["DateOut"].isna()
@@ -182,23 +173,33 @@ class PowerPlantMatching(Dataset[pd.DataFrame]):
         ]
         data = data_raw.groupby(["technology", "node", "year"])["Capacity"].sum()
         data = data.sort_index() / 1000  # convert MW to GW
-        assert technology in data.index.get_level_values(0), (
-            f"Existing capacity data for {technology} is not available in the "
+        assert element.name in data.index.get_level_values(0), (
+            f"Existing capacity data for {element.name} is not available in the "
             "PowerPlantMatching dataset."
         )
-        data = data.loc[technology] * scaling_factor
+        data = data.loc[element.name]
         reference_year = element.settings.time.reference_year
         data = data[data.index.get_level_values("year") < reference_year]
-        data = format_capacity_existing(data)
-        description = (
-            "The existing capacity data is derived from the PowerPlantMatching dataset."
+        return format_capacity_existing(data)
+
+    def get_capacity_existing(self, element: Technology) -> Attribute:
+        """
+        Get the existing capacity for a technology.
+
+        Args:
+            element: The element for which to get the existing capacity.
+
+        Returns:
+            Attribute: The existing capacity attribute of the element.
+        """
+        data = self.calculate_capacity_existing(element)
+        source = SourceInformation(
+            description=(
+                "The existing capacity data is derived from the PowerPlantMatching "
+                "dataset."
+            ),
+            metadata=self.metadata,
         )
-        if technology != element.name or scaling_factor != 1.0:
-            description += (
-                f" It is the capacity of the PowerPlantMatching technology "
-                f"'{technology}', multiplied by {scaling_factor:.4g}."
-            )
-        source = SourceInformation(description=description, metadata=self.metadata)
         attr = element.capacity_existing.set_data(df=data, source=source, unit="GW")
         return attr
 

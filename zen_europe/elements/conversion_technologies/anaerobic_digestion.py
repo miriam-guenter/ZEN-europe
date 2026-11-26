@@ -43,13 +43,13 @@ class AnaerobicDigestion(ConversionTechnology):
     def _set_input_carrier(self) -> Attribute:
         """
         Sets the input carrier of anaerobic digestion to biogas feedstock (wet and 
-        dry biomass from co-digestion), electricity and natural gas (process heat
-        for the digester).
+        dry biomass from co-digestion), electricity and industrial heat below 100 °C
+        (process heat for the digester).
         """
 
         return Attribute(
             name="input_carrier",
-            default_value=["biogas_feedstock", "electricity", "natural_gas"],
+            default_value=["biogas_feedstock", "electricity", "heat_industry_0_100"],
             element=self,
         )
 

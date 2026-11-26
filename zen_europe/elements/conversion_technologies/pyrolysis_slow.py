@@ -56,7 +56,7 @@ class SlowPyrolysis(ConversionTechnology):
         """
         return Attribute(
             name="output_carrier",
-            default_value=["hard_coal", "district_heat", "pyrolysis_oil"],
+            default_value=["hard_coal", "heat_industry_150_200", "pyrolysis_oil"],
             element=self,
         )
 

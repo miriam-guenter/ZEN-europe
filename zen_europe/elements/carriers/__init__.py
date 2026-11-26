@@ -3,6 +3,9 @@ from .biomass_feedstocks import BIOMASS_FEEDSTOCKS
 from .biomass_pools import BIOMASS_POOLS
 from .biogas import Biogas
 from .carbon import Carbon
+from .cement_fuel import CementFuel
+from .ceramic import Ceramic
+from .ceramic_fuel import CeramicFuel
 from .clinker import Clinker
 from .crude_oil import CrudeOil
 from .diesel import Diesel
@@ -11,11 +14,17 @@ from .district_heat import DistrictHeat
 from .electricity import Electricity
 from .ethanol import Ethanol
 from .ethanol_residues import EthanolResidues
-from .fuel_for_cement import FuelForCement
 from .gasoline import Gasoline
 from .glycerine import Glycerine
+from .food import Food
+from .gasoline import Gasoline
+from .glass import Glass
+from .glass_fuel import GlassFuel
 from .hard_coal import HardCoal
 from .heat import Heat
+from .heat_industry_0_100 import HeatIndustry0100
+from .heat_industry_100_150 import HeatIndustry100150
+from .heat_industry_150_200 import HeatIndustry150200
 from .hydrogen import Hydrogen
 from .kerosene import Kerosene
 from .lignite import Lignite
@@ -26,9 +35,11 @@ from .natural_gas import NaturalGas
 from .oil import Oil
 from .oilseed_meal import OilseedMeal
 from .olefin import Olefin
+from .paper import Paper
 from .passenger_mileage import PassengerMileage
 from .primary_steel import PrimarySteel
 from .pyrolysis_oil import PyrolysisOil
+from .recoverable_waste_heat import RecoverableWasteHeat
 from .secondary_steel import SecondarySteel
 from .shipping import Shipping
 from .truck_mileage import TruckMileage
@@ -68,8 +79,18 @@ __all__ = [
     "PyrolysisOil",
     "TruckMileage",
     "CrudeOil",
-    "FuelForCement",
+    "CementFuel",
     "Uranium",
     "Glycerine",
     "OilseedMeal",
+    "GlassFuel",
+    "CeramicFuel",
+    "HeatIndustry0100",
+    "HeatIndustry100150",
+    "HeatIndustry150200",
+    "Glass",
+    "Ceramic",
+    "Paper",
+    "Food",
+    "RecoverableWasteHeat",
 ]

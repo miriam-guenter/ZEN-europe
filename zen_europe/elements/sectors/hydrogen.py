@@ -35,7 +35,14 @@ class HydrogenSector(Sector):
     """Hydrogen production, storage and transport, and its direct derivatives."""
 
     name = "hydrogen"
-    required_sectors = ["electricity", "heat", "district_heating", "gas", "biomass"]
+    required_sectors = [
+        "electricity",
+        "heat",
+        "district_heating",
+        "gas",
+        "biomass",
+        "industrial_heat",
+    ]
 
     def __init__(self) -> None:
         super().__init__()

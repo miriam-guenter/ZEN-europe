@@ -47,6 +47,7 @@ class MethanolSector(Sector):
         "refining",
         "gas",
         "biomass",
+        "industrial_heat",
     ]
 
     def __init__(self) -> None:
