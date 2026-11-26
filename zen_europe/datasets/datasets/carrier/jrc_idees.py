@@ -152,7 +152,7 @@ _JRC_IDEES_FUEL_MAPPINGS = {
     "production": {
         "Natural gas and biogas": "natural_gas",
         "Solids": "hard_coal",
-        "Biomass and waste": "biomass",
+        "Biomass and waste": "solid_biomass",
         "Other liquids": "oil",
     },
     # boiler fuels; biomass and waste are one carrier in JRC-IDEES

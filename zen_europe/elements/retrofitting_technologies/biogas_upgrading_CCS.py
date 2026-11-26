@@ -17,7 +17,6 @@ if TYPE_CHECKING:
     from zen_creator.model import Model
 
 from zen_creator import (
-    AssumptionInformation,
     Attribute,
     ConversionTechnology,
     RetrofittingTechnology,
@@ -188,21 +187,6 @@ class BiogasUpgradingCCS(RetrofittingTechnology):
             Attribute: An Attribute object containing the specific variable opex data.
         """
         return self.opex_specific_variable
-
-    def _set_capacity_existing(self) -> Attribute:
-        """
-        Sets the existing capacity of biogas upgrading CCS.
-
-        """
-        attr = self.capacity_existing
-        attr.set_data(
-            default_value=0,
-            df=None,
-            source=AssumptionInformation(
-                description=("We do not consider existing capacities."),
-            ),
-        )
-        return attr
 
     def _set_max_diffusion_rate(self) -> Attribute:
         """

@@ -43,8 +43,10 @@ class BiomassBoilerIndustry(ConversionTechnology):
         )
 
     def _set_input_carrier(self) -> Attribute:
-        """Biomass."""
-        return Attribute("input_carrier", default_value=["biomass"], element=self)
+        """Solid biomass."""
+        return Attribute(
+            "input_carrier", default_value=["solid_biomass"], element=self
+        )
 
     def _set_output_carrier(self) -> Attribute:
         """Heat of the 150-200 °C band."""
@@ -61,7 +63,7 @@ class BiomassBoilerIndustry(ConversionTechnology):
         efficiency = efficiency.loc[self.settings.time.reference_year]
         return self.conversion_factor.set_data(
             default_value=[
-                {"biomass": {"default_value": 1 / efficiency, "unit": "GW/GW"}}
+                {"solid_biomass": {"default_value": 1 / efficiency, "unit": "GW/GW"}}
             ],
             source=SourceInformation(
                 description=(

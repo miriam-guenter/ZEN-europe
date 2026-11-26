@@ -858,6 +858,51 @@ class Eurostat(Dataset[pd.DataFrame]):
             ),
         )
 
+    def _query_non_siec_data(
+        self,
+        dataset: str,
+        unit: str,
+        start_period: int,
+        geo: list[str] | None = None,
+        params: dict[str, list[str]] | None = None,
+    ) -> pd.DataFrame:
+        """Query a Eurostat dataset that has no siec dimension.
+
+        Cached to disk since Eurostat queries are slow; the cache key is
+        derived from the actual request parameters. Used for the liquid biofuel
+        production capacities.
+        """
+        filter_pars: dict[str, Any] = {"start_period": start_period, "unit": unit}
+
+        eurostat_countries = self._get_par_values(dataset, "geo")
+        common_geo = sorted(
+            set(geo or eurostat_countries).intersection(eurostat_countries)
+        )
+        assert common_geo, f"None of the locations {geo} are in Eurostat database"
+        filter_pars["geo"] = common_geo
+
+        for param, values in (params or {}).items():
+            common_param = sorted(
+                set(self._get_par_values(dataset, param)).intersection(values)
+            )
+            assert (
+                common_param
+            ), f"None of the param {param} ({values}) are in Eurostat database"
+            filter_pars[param] = common_param
+
+        return cast(
+            pd.DataFrame,
+            self._cached_query(
+                self._query_cache_key(dataset, filter_pars),
+                lambda: self._query_in_parallel(
+                    filter_pars,
+                    common_geo,
+                    dataset,
+                    required_geo=common_geo if geo is not None else None,
+                ),
+            ),
+        )
+
     def _query_urbanization_data(
         self,
         risk_of_pov: dict[str, str],

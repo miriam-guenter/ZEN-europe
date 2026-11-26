@@ -163,8 +163,15 @@ class BiomassCHP(ConversionTechnology):
         """
         #TODO: assign existing biomass CHP capacities to this technology and reevaluate capacities assigned to `biomass_plant`
         
-        attr = self.capacity_existing
-        attr.set_data(
+        if not self.settings.investment.use_existing_capacities:
+            return self.capacity_existing.set_data(
+                default_value=0,
+                df=None,
+                source=AssumptionInformation(
+                    description="We do not consider existing capacities."
+                ),
+            )
+        return self.capacity_existing.set_data(
             default_value=0,
             df=None,
             source=AssumptionInformation(
@@ -174,7 +181,6 @@ class BiomassCHP(ConversionTechnology):
                 ),
             ),
         )
-        return attr
  
     def _set_max_load(self) -> Attribute:
         """

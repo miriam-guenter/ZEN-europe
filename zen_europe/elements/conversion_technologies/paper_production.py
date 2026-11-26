@@ -36,12 +36,12 @@ class PaperProduction(ConversionTechnology):
         return Attribute("reference_carrier", default_value=["paper"], element=self)
 
     def _set_input_carrier(self) -> Attribute:
-        """Biomass and natural gas, the JRC-IDEES fuels of paper above the fuel share
-        cut-off, electricity and the heat bands below 200 °C."""
+        """Solid biomass and natural gas, the JRC-IDEES fuels of paper above the fuel
+        share cut-off, electricity and the heat bands below 200 °C."""
         return Attribute(
             "input_carrier",
             default_value=[
-                "biomass",
+                "solid_biomass",
                 "natural_gas",
                 "electricity",
                 "heat_industry_0_100",
