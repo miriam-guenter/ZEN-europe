@@ -46,11 +46,12 @@ class Methanation(ConversionTechnology):
     def _set_output_carrier(self) -> Attribute:
         """
         Set the output carrier of methanation to natural gas.
+
+        There is no heat output: in the Becker et al. (2018) plant design, the
+        reaction heat is used internally to generate the plant's power.
         """
         return Attribute(
-            name="output_carrier",
-            default_value=["natural_gas", "heat_industry_150_200"],
-            element=self,
+            name="output_carrier", default_value=["natural_gas"], element=self
         )
 
     # ---------- Required methods that are called during object build ----------

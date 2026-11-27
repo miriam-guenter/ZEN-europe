@@ -246,7 +246,7 @@ class Aidres(Dataset[dict[str, pd.DataFrame]]):
                 "hydrogen": consumption["hydrogen"] / consumption["hard_coal"]
             },
             "biomass_to_cement_fuel": {
-                "biomass": consumption["biomass"] / consumption["hard_coal"]
+                "solid_biomass": consumption["biomass"] / consumption["hard_coal"]
             },
             "waste_to_cement_fuel": {
                 "waste": consumption["waste"] / consumption["hard_coal"]
