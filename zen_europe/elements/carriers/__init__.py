@@ -36,6 +36,8 @@ from .oil import Oil
 from .oilseed_meal import OilseedMeal
 from .olefin import Olefin
 from .paper import Paper
+from .pulp import Pulp
+from .pulpwood import Pulpwood
 from .passenger_mileage import PassengerMileage
 from .primary_steel import PrimarySteel
 from .pyrolysis_oil import PyrolysisOil
@@ -91,6 +93,8 @@ __all__ = [
     "Glass",
     "Ceramic",
     "Paper",
+    "Pulp",
+    "Pulpwood",
     "Food",
     "RecoverableWasteHeat",
 ]

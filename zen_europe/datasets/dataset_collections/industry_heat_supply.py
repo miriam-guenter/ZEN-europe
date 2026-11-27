@@ -56,13 +56,9 @@ logger = logging.getLogger(__name__)
 SECTORS = ("glass", "ceramic", "paper", "food")
 HEAT_SOURCES = ("waste_heat", "water")
 BOILER_FUELS = ("biomass", "natural_gas", "electrode", "oil", "coal", "waste")
-# production data collection of an industry heat sector
-SectorProductionData = (
-    GlassProductionData
-    | CeramicProductionData
-    | PaperProductionData
-    | FoodProductionData
-)
+# production data collection of an industry heat sector; paper has its own
+# collection, PaperProductionData, with one heat demand per technology
+SectorProductionData = GlassProductionData | CeramicProductionData | FoodProductionData
 
 # boilers with an existing fleet; no existing electrode boilers
 COMBUSTION_FUELS = [fuel for fuel in BOILER_FUELS if fuel != "electrode"]
@@ -464,18 +460,28 @@ class IndustryHeatSupply(DatasetCollection):
         fleet = heat_demand.calculate_capacity_existing(heat_pump_dh, is_dh=True)
         return float(fleet.sum())
 
+    def _sector_heat_demand(self, sector: str, nodes: tuple[str, ...]) -> pd.DataFrame:
+        """Today's heat demand (GW) of a sector per node (rows) and band (columns);
+        paper per technology (pulp from pulpwood or recovered paper, and paper)."""
+        if sector == "paper":
+            paper = cast(PaperProductionData, self.data["paper_production_data"])
+            return paper.calculate_heat_demand(nodes)
+        data = self._production_data(sector)
+        demand = data.calculate_demand(nodes)
+        return pd.DataFrame(
+            {
+                level: demand * heat
+                for level, heat in data.calculate_heat_conversion_factors().items()
+            }
+        )
+
     @instance_cache
     def _calculate_band_demand(self, nodes: tuple[str, ...]) -> pd.DataFrame:
         """Heat demand (GW) per sector and band (rows) and node (columns)."""
-        demand = {
-            (sector, level): self._production_data(sector).calculate_demand(nodes)
-            * heat
-            for sector in SECTORS
-            for level, heat in self._production_data(sector)
-            .calculate_heat_conversion_factors()
-            .items()
-        }
-        return pd.DataFrame(demand).T.rename_axis(["sector", "level"])
+        return pd.concat(
+            {sector: self._sector_heat_demand(sector, nodes).T for sector in SECTORS},
+            names=["sector", "level"],
+        )
 
     @instance_cache
     def _calculate_boiler_capacity(self, nodes: tuple[str, ...]) -> pd.DataFrame:
@@ -484,8 +490,7 @@ class IndustryHeatSupply(DatasetCollection):
         # product demand basis, as the heat carriers
         demand = pd.concat(
             {
-                sector: self._production_data(sector).calculate_demand(nodes)
-                * self._production_data(sector).calculate_energy_intensity()["heat"]
+                sector: self._sector_heat_demand(sector, nodes).sum(axis=1)
                 for sector in SECTORS
             },
             names=["sector", "node"],

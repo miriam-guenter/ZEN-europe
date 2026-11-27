@@ -90,6 +90,8 @@ from .olefin_from_methanol import OlefinFromMethanol
 from .olefin_from_naphtha import OlefinFromNaphtha
 from .paper_production import PaperProduction
 from .photovoltaics import Photovoltaics
+from .pulp_production import PulpProduction
+from .pulp_production_recycled import PulpProductionRecycled
 from .pyrolysis_slow import SlowPyrolysis
 from .pyrolysis_fast import FastPyrolysis
 from .pyrolysis_oil_upgrading import PyrolysisOilUpgrading
@@ -201,6 +203,8 @@ __all__ = [
     "GlassProduction",
     "CeramicProduction",
     "PaperProduction",
+    "PulpProduction",
+    "PulpProductionRecycled",
     "FoodProduction",
     "HeatIndustryTempConversion150",
     "HeatIndustryTempConversion100",

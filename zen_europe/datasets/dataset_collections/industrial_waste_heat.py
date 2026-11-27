@@ -11,6 +11,7 @@ from zen_europe.datasets.dataset_collections.food_production_data import (
     FoodProductionData,
 )
 from zen_europe.datasets.dataset_collections.paper_production_data import (
+    MATERIAL_CARRIERS,
     PaperProductionData,
 )
 from zen_europe.datasets.datasets.carrier.aidres import Aidres
@@ -153,19 +154,20 @@ class IndustrialWasteHeat(DatasetCollection):
     def get_conversion_factor_paper_production(
         self, element: ConversionTechnology
     ) -> Attribute:
-        """Get the energy demand per tonne of paper plus the waste heat per total
-        energy input."""
-        attr = cast(
-            PaperProductionData, self.data["paper_production_data"]
-        ).get_conversion_factor(element)
-        return self._add_waste_heat(
+        """Get the material and energy input per tonne of product of a paper
+        sector technology (pulp from pulpwood or recovered paper, or paper) plus the
+        waste heat per total energy input; pulpwood and pulp are no energy input."""
+        paper = cast(PaperProductionData, self.data["paper_production_data"])
+        attr = paper.get_conversion_factor(element)
+        attr = self._add_waste_heat(
             element,
             attr,
             self._seenergies.get_waste_heat_paper(),
-            self._carriers(attr),
+            [c for c in self._carriers(attr) if c not in MATERIAL_CARRIERS],
             "of the total energy input of board and packaging paper making: the "
             "difference between boilers without and with heat recovery.",
         )
+        return paper.add_nodal_pulpwood(element, attr)
 
     def get_conversion_factor_food_production(
         self, element: ConversionTechnology

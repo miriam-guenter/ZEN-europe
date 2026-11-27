@@ -3,6 +3,7 @@ from .british_geological_survey import BritishGeologicalSurvey
 from .enspreso_biomass import EnspresoBiomassAvailability, EnspresoBiomassPrice
 from .eurostat import Eurostat
 from .faostat_food import FAOSTATFood
+from .faostat_forestry import FAOSTATForestry
 from .ifa import IFA
 from .ipcc_emission_factors import IPCCEmissionFactors
 from .jrc_bat_paper import JRCBATPaper
@@ -34,6 +35,7 @@ __all__ = [
     "IPCCEmissionFactors",
     "BFEIndustry",
     "FAOSTATFood",
+    "FAOSTATForestry",
     "JRCBATPaper",
     "Rehfeldt2017",
     "Wolf2017",

@@ -23,5 +23,7 @@ class Paper(Carrier):
         super().__init__(model=model, power_unit=power_unit)
 
     def _set_demand(self) -> Attribute:
-        """Demand from JRC-IDEES and the JRC BAT reference document."""
-        return PaperProductionData(self.settings, self.source_path).get_demand(self)
+        """Demand from FAOSTAT."""
+        return PaperProductionData(self.settings, self.source_path).get_demand_paper(
+            self
+        )

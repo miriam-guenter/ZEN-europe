@@ -85,6 +85,10 @@ from zen_europe.elements.conversion_technologies.oil_boiler_industry import (
 from zen_europe.elements.conversion_technologies.paper_production import (
     PaperProduction,
 )
+from zen_europe.elements.conversion_technologies.pulp_production import PulpProduction
+from zen_europe.elements.conversion_technologies.pulp_production_recycled import (
+    PulpProductionRecycled,
+)
 from zen_europe.elements.conversion_technologies.pyrolysis_slow import SlowPyrolysis
 from zen_europe.elements.conversion_technologies.waste_boiler_industry import (
     WasteBoilerIndustry,
@@ -155,6 +159,8 @@ class IndustrialHeatSector(Sector):
             # technologies of other sectors that consume or produce the carriers
             GlassProduction,
             CeramicProduction,
+            PulpProduction,
+            PulpProductionRecycled,
             PaperProduction,
             FoodProduction,
             Electrolysis,
