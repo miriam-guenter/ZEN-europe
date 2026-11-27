@@ -108,6 +108,9 @@ from zen_europe.elements.retrofitting_technologies.ceramic_post_comb import (
 from zen_europe.elements.retrofitting_technologies.glass_post_comb import (
     GlassPostComb,
 )
+from zen_europe.elements.retrofitting_technologies.recovery_boiler_CCS import (
+    RecoveryBoilerCCS,
+)
 from zen_europe.elements.retrofitting_technologies.hydrogen_to_ceramic_fuel import (
     HydrogenToCeramicFuel,
 )
@@ -182,6 +185,7 @@ class IndustrialHeatSector(Sector):
             DAC,
             CementPostComb,
             GlassPostComb,
+            RecoveryBoilerCCS,
             CeramicPostComb,
             WasteHeatIntegrationDH,
             # industrial processes with recoverable waste heat

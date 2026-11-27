@@ -66,6 +66,7 @@ class IPCCEmissionFactors(Dataset[pd.Series]):
         for pool in ("solid_biomass", "woody_biomass"):
             data[pool] = data["biomass"]
         data["biogas"] = 54600 * conversion_factor  # Landfill/Sludge/Other Biogas
+        data["black_liquor"] = 95300 * conversion_factor  # Sulphite lyes
 
         return pd.Series(data)
 

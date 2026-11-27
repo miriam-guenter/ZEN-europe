@@ -21,6 +21,9 @@ from zen_europe.elements.retrofitting_technologies.ceramic_post_comb import (
 from zen_europe.elements.retrofitting_technologies.glass_post_comb import (
     GlassPostComb,
 )
+from zen_europe.elements.retrofitting_technologies.recovery_boiler_CCS import (
+    RecoveryBoilerCCS,
+)
 from zen_europe.elements.retrofitting_technologies.natural_gas_turbine_CCS import (
     NaturalGasTurbineCCS,
 )
@@ -56,6 +59,7 @@ class CarbonSector(Sector):
             SMR_CCS,
             CementPostComb,
             GlassPostComb,
+            RecoveryBoilerCCS,
             CeramicPostComb,
             BF_BOF_CCS,
             NG_DRI_CCS,

@@ -88,6 +88,7 @@ from .oil_to_naphtha_conversion import OilToNaphthaConversion
 from .olefin_from_ethanol import OlefinFromEthanol
 from .olefin_from_methanol import OlefinFromMethanol
 from .olefin_from_naphtha import OlefinFromNaphtha
+from .lignin_extraction import LigninExtraction
 from .paper_production import PaperProduction
 from .photovoltaics import Photovoltaics
 from .pulp_production import PulpProduction
@@ -207,6 +208,7 @@ __all__ = [
     "PulpProduction",
     "PulpProductionRecycled",
     "RecoveryBoiler",
+    "LigninExtraction",
     "FoodProduction",
     "HeatIndustryTempConversion150",
     "HeatIndustryTempConversion100",

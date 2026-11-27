@@ -15,7 +15,12 @@ from zen_europe.datasets.dataset_collections.industry_production_data import (
     IndustryProductionData,
 )
 from zen_europe.datasets.datasets.carrier.faostat_forestry import FAOSTATForestry
+from zen_europe.datasets.datasets.carrier.ipcc_emission_factors import (
+    IPCCEmissionFactors,
+)
 from zen_europe.datasets.datasets.carrier.rehfeldt2017 import Rehfeldt2017
+from zen_europe.datasets.datasets.financial.dea import DEA
+from zen_europe.datasets.datasets.financial.ECB import ECBInflation
 from zen_europe.utils.constants import Constants
 from zen_europe.utils.utils import (
     calculate_capacity_addition_from_cumulative,
@@ -26,7 +31,12 @@ from zen_europe.utils.utils import (
 )
 
 if TYPE_CHECKING:
-    from zen_creator import Carrier, ConversionTechnology, Dataset
+    from zen_creator import (
+        Carrier,
+        ConversionTechnology,
+        Dataset,
+        RetrofittingTechnology,
+    )
     from zen_creator.utils.settings import Settings
 
 SECTOR = "paper"
@@ -76,6 +86,20 @@ BARK_PER_WOOD = 0.11
 # industries at the node
 RECOVERY_BOILER_HEAT = 0.58
 RECOVERY_BOILER_ELECTRICITY = 0.125
+# net calorific value of black liquor (IPCC 2006, Vol. 2, Table 1.2), to apply the
+# IPCC emission factor, given per net calorific value, to the black liquor in HHV
+BLACK_LIQUOR_NCV = 11.8  # GJ/t DS
+# lignin extraction (LignoBoost): 25 % of the about 0.39 t lignin per ADt in black
+# liquor (TAPPI IBBC 2009, 'Lignin extraction from black liquor'); at a lignin HHV of
+# 26.5 GJ/t (Valmet, next generation LignoBoost white paper) this is 11 % of the
+# black liquor energy (1.69 t DS/ADt at 13.9 GJ/t). The lignin keeps the energy it
+# takes out of the black liquor
+LIGNIN_MAX_SHARE = 0.11  # of the black liquor energy
+LIGNIN_HHV = 26.5  # GJ/t dry lignin (Valmet)
+# investment of the 50 kt/a LignoBoost plant at Stora Enso Sunila: 32 M EUR in 2014
+LIGNIN_CAPEX = 32e6  # EUR
+LIGNIN_CAPEX_CAPACITY = 50e3  # t/a
+LIGNIN_CAPEX_YEAR = 2014
 
 
 class PaperProductionData(DatasetCollection):
@@ -99,6 +123,9 @@ class PaperProductionData(DatasetCollection):
             ),
             "rehfeldt2017": Rehfeldt2017(self.source_path),
             "faostat_forestry": FAOSTATForestry(self.source_path),
+            "ipcc_emission_factors": IPCCEmissionFactors(self.source_path),
+            "dea": DEA(self.source_path),
+            "ecb": ECBInflation(source_path=self.source_path),
         }
 
     # ---------- carriers ----------
@@ -346,6 +373,105 @@ class PaperProductionData(DatasetCollection):
                 f"FAOSTAT production of '{CHEMICAL_PULP}' in {DATA_YEAR} times the "
                 "black liquor per tonne, times the heat efficiency. It is assumed to "
                 "be built evenly over the lifetime of the technology."
+            ),
+        )
+
+    # ---------- recovery boiler CCS ----------
+
+    def get_retrofit_flow_coupling_factor_recovery_boiler_CCS(
+        self, element: RetrofittingTechnology
+    ) -> Attribute:
+        """Get the captured CO2 per heat of the recovery boiler: the CO2 of the black
+        liquor times the capture rate, per heat efficiency."""
+        ipcc = cast(IPCCEmissionFactors, self.data["ipcc_emission_factors"])
+        capture_rate = cast(DEA, self.data["dea"]).get_capture_rate_CCS()
+        # tCO2 per MWh of black liquor (NCV) -> per MWh (HHV)
+        co2 = ipcc.get_emission_factor("black_liquor") * BLACK_LIQUOR_NCV
+        co2 /= BLACK_LIQUOR_HHV
+        captured = co2 * capture_rate / RECOVERY_BOILER_HEAT
+        return element.retrofit_flow_coupling_factor.set_data(
+            default_value=round(captured, 12),
+            unit="tCO2/MWh",
+            base_technology=element.base_technology_name,
+            source=self._source(
+                f"The CO2 of black liquor, {co2:.3f} t per MWh (HHV): the IPCC 2006 "
+                "emission factor of black liquor (sulphite lyes) at its IPCC net "
+                f"calorific value of {BLACK_LIQUOR_NCV} GJ/t, per the higher heating "
+                f"value of {BLACK_LIQUOR_HHV} GJ/t; times the DEA capture rate of "
+                f"{capture_rate:.0%}, per the heat efficiency of the recovery boiler "
+                f"of {RECOVERY_BOILER_HEAT:.0%}."
+            ),
+        )
+
+    def get_conversion_factor_recovery_boiler_CCS(
+        self, element: RetrofittingTechnology
+    ) -> Attribute:
+        """Get the heat and electricity per captured CO2 of the DEA capture unit of a
+        biomass CHP plant."""
+        return element.conversion_factor.set_data(
+            default_value=cast(
+                DEA, self.data["dea"]
+            ).get_conversion_factor_biomass_CCS(),
+            source=self._source(
+                "The DEA post-combustion capture retrofit of a 100 MW(th) WtE or "
+                "biomass CHP plant, as for biomass_plant_CCS: the heat demand is "
+                "supplied at 100-150 °C and output as recoverable waste heat."
+            ),
+        )
+
+    # ---------- lignin extraction ----------
+
+    def get_conversion_factor_lignin_extraction(
+        self, element: ConversionTechnology
+    ) -> Attribute:
+        """Get the black liquor per lignin: the lignin keeps the energy it takes out
+        of the black liquor."""
+        return element.conversion_factor.set_data(
+            default_value=[{"black_liquor": self._entry(1.0, "GW/GW")}],
+            source=self._source(
+                "The lignin, sold as solid biomass, keeps the energy it takes out of "
+                "the black liquor. The chemicals (CO2, sulfuric acid), the "
+                "electricity and the drying heat of the extraction are not modeled."
+            ),
+        )
+
+    def get_capacity_limit_lignin_extraction(
+        self, element: ConversionTechnology
+    ) -> Attribute:
+        """Limit the lignin to the share of today's black liquor that can be
+        extracted."""
+        nodes = self._nodes(element)
+        black_liquor = self.calculate_recovery_boiler_heat(nodes) / RECOVERY_BOILER_HEAT
+        limit = black_liquor * LIGNIN_MAX_SHARE
+        return element.capacity_limit.set_data(
+            default_value=0.0,
+            unit="GW",
+            df=limit.rename("capacity_limit").to_frame(),
+            source=self._source(
+                f"At most {LIGNIN_MAX_SHARE:.0%} of the energy of today's black "
+                "liquor: 25 % of its about 0.39 t lignin per t of pulp (TAPPI IBBC "
+                f"2009) at {LIGNIN_HHV} GJ/t (Valmet)."
+            ),
+        )
+
+    def get_capex_lignin_extraction(self, element: ConversionTechnology) -> Attribute:
+        """Get the investment cost of lignin extraction: the LignoBoost plant at
+        Stora Enso Sunila."""
+        ecb = cast(ECBInflation, self.data["ecb"])
+        inflation = ecb.get_inflation_rate(
+            base_year=LIGNIN_CAPEX_YEAR, target_year=self.settings.time.price_year
+        )
+        capacity = LIGNIN_CAPEX_CAPACITY * LIGNIN_HHV / Constants.HOURS_PER_YEAR / 3.6
+        capex = LIGNIN_CAPEX * inflation / (capacity * 1000.0)  # EUR/kW
+        return element.capex_specific_conversion.set_data(
+            default_value=round(capex, 6),
+            unit="Euro/kW",
+            source=self._source(
+                f"The investment of {LIGNIN_CAPEX / 1e6:.0f} M EUR "
+                f"({LIGNIN_CAPEX_YEAR}) of the LignoBoost plant at Stora Enso Sunila, "
+                f"{LIGNIN_CAPEX_CAPACITY / 1e3:.0f} kt lignin per year, inflated with "
+                f"the ECB inflation rate; the capacity is in lignin at {LIGNIN_HHV} "
+                "GJ/t. Operating costs are not modeled."
             ),
         )
 

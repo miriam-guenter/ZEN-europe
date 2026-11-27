@@ -7,6 +7,7 @@ from .coal_to_cement_fuel import CoalToCementFuel
 from .electricity_to_ceramic_fuel import ElectricityToCeramicFuel
 from .electricity_to_glass_fuel import ElectricityToGlassFuel
 from .glass_post_comb import GlassPostComb
+from .recovery_boiler_CCS import RecoveryBoilerCCS
 from .hydrogen_to_cement_fuel import HydrogenToCementFuel
 from .hydrogen_to_ceramic_fuel import HydrogenToCeramicFuel
 from .hydrogen_to_glass_fuel import HydrogenToGlassFuel
@@ -40,6 +41,7 @@ __all__ = [
     "EthanolCellulosicCCS",
     "GasificationToHydrogenCCS",
     "GlassPostComb",
+    "RecoveryBoilerCCS",
     "CeramicPostComb",
     "NaturalGasToGlassFuel",
     "HydrogenToGlassFuel",
