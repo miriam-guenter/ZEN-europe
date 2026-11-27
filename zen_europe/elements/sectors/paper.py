@@ -1,5 +1,6 @@
 from zen_creator import Sector
 
+from zen_europe.elements.carriers.black_liquor import BlackLiquor
 from zen_europe.elements.carriers.paper import Paper
 from zen_europe.elements.carriers.pulp import Pulp
 from zen_europe.elements.carriers.pulpwood import Pulpwood
@@ -12,10 +13,15 @@ from zen_europe.elements.conversion_technologies.pulp_production import (
 from zen_europe.elements.conversion_technologies.pulp_production_recycled import (
     PulpProductionRecycled,
 )
+from zen_europe.elements.conversion_technologies.recovery_boiler import (
+    RecoveryBoiler,
+)
 
 
 class PaperSector(Sector):
-    """Pulp from pulpwood or from recovered paper, and paper from pulp.
+    """Pulp from pulpwood or from recovered paper, and paper from pulp. The black
+    liquor of chemical pulping is burned in the recovery boilers for heat and
+    electricity.
 
     Pulpwood is only used for pulp and is separate from the biomass potentials.
     The process heat below 200 °C comes from the shared `industrial_heat` sector.
@@ -35,7 +41,9 @@ class PaperSector(Sector):
             Paper,
             Pulp,
             Pulpwood,
+            BlackLiquor,
             PulpProduction,
             PulpProductionRecycled,
             PaperProduction,
+            RecoveryBoiler,
         ]

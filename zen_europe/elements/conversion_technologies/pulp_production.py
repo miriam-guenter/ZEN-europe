@@ -18,11 +18,13 @@ if TYPE_CHECKING:
 
 
 class PulpProduction(ConversionTechnology):
-    """Production of pulp from pulpwood, with heat and electricity.
+    """Production of pulp from pulpwood, with heat and electricity. It outputs the
+    black liquor of chemical pulping, burned in the recovery_boiler, and bark as
+    solid biomass.
 
     The energy is that of chemical pulping; mechanical pulping is not
-    distinguished. The pulpwood per tonne of pulp follows the node's mix of
-    chemical and mechanical pulp."""
+    distinguished. The pulpwood, black liquor and bark per tonne of pulp follow the
+    node's mix of chemical and mechanical pulp."""
 
     name: str = "pulp_production"
     sector: ClassVar[str] = "paper"
@@ -52,18 +54,25 @@ class PulpProduction(ConversionTechnology):
         )
 
     def _set_output_carrier(self) -> Attribute:
-        """Pulp and the waste heat of the process."""
+        """Pulp, black liquor, bark (solid biomass) and the waste heat of the
+        process."""
         return Attribute(
             "output_carrier",
-            default_value=["pulp", *self.settings.operation.waste_heat_carriers],
+            default_value=[
+                "pulp",
+                "black_liquor",
+                "solid_biomass",
+                *self.settings.operation.waste_heat_carriers,
+            ],
             element=self,
         )
 
     # ---------- Required methods that are called during object build ----------
 
     def _set_conversion_factor(self) -> Attribute:
-        """Pulpwood from FAOSTAT and the pulp yields, energy from Rehfeldt (2017),
-        plus the waste heat from sEEnergies."""
+        """Pulpwood from FAOSTAT and the pulp yields, black liquor and bark from
+        Energiforsk (2025), energy from Rehfeldt (2017), plus the waste heat from
+        sEEnergies."""
         return IndustrialWasteHeat(
             self.settings, self.source_path
         ).get_conversion_factor_paper_production(self)

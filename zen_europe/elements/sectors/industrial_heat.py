@@ -90,6 +90,9 @@ from zen_europe.elements.conversion_technologies.pulp_production_recycled import
     PulpProductionRecycled,
 )
 from zen_europe.elements.conversion_technologies.pyrolysis_slow import SlowPyrolysis
+from zen_europe.elements.conversion_technologies.recovery_boiler import (
+    RecoveryBoiler,
+)
 from zen_europe.elements.conversion_technologies.waste_boiler_industry import (
     WasteBoilerIndustry,
 )
@@ -162,6 +165,7 @@ class IndustrialHeatSector(Sector):
             PulpProduction,
             PulpProductionRecycled,
             PaperProduction,
+            RecoveryBoiler,
             FoodProduction,
             Electrolysis,
             Gasification,

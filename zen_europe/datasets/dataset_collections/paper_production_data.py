@@ -17,7 +17,13 @@ from zen_europe.datasets.dataset_collections.industry_production_data import (
 from zen_europe.datasets.datasets.carrier.faostat_forestry import FAOSTATForestry
 from zen_europe.datasets.datasets.carrier.rehfeldt2017 import Rehfeldt2017
 from zen_europe.utils.constants import Constants
-from zen_europe.utils.utils import class_attribute, conversion_entries, instance_cache
+from zen_europe.utils.utils import (
+    calculate_capacity_addition_from_cumulative,
+    class_attribute,
+    conversion_entries,
+    format_capacity_existing,
+    instance_cache,
+)
 
 if TYPE_CHECKING:
     from zen_creator import Carrier, ConversionTechnology, Dataset
@@ -34,20 +40,42 @@ STAGE_SUB_PROCESS = {
     "paper": ("paper", "IPPHIGQUA01"),
 }
 # material inputs; they are no energy input for the waste heat
-MATERIAL_CARRIERS = ("pulpwood", "pulp")
+MATERIAL_CARRIERS = ("pulpwood", "pulp", "black_liquor")
 # FAOSTAT items; "Pulp for paper" is wood pulp without dissolving pulp, plus pulp
 # from other fibres
 PAPER = "Paper and paperboard"
 PULP = "Pulp for paper"
 RECOVERED_PAPER = "Recovered paper"
+CHEMICAL_PULP = "Chemical wood pulp"
 # pulpwood per tonne of air-dry pulp (90 % dry matter): dry wood per dry pulp is
 # 1 / yield. Yield of chemical pulp: about 43 % for fully bleached and about 50 % for
 # unbleached kraft pulp (Environmental Paper Network, paper calculator; FAO); of
 # mechanical pulp 90-98 %, lower for the semi-chemical pulp that FAOSTAT reports with
-# it. 
-PULP_YIELD = {"Chemical wood pulp": 0.47, "Mechanical and semi-chemical wood pulp": 0.9}
+# it.
+PULP_YIELD = {CHEMICAL_PULP: 0.47, "Mechanical and semi-chemical wood pulp": 0.9}
 AIR_DRY_CONTENT = 0.9
-WOOD_LHV_DRY = 19.0  # GJ/t oven-dry wood (Forest Research, UK; NIBIO: 19.1 GJ/t for softwood)
+WOOD_LHV_DRY = (
+    19.0  # GJ/t oven-dry wood (Forest Research, UK; NIBIO: 19.1 GJ/t for softwood)
+)
+# black liquor, bark and recovery boiler of the Energiforsk (2025) reference mills for
+# bleached kraft market pulp (Tables 2-1 and 2-2, Appendix D), softwood and birch
+# weighted 76/24, the softwood share of the CEPI wood consumption in 2023.
+# Black liquor solids per air-dry tonne of chemical pulp (1.77 softwood, 1.47 birch)
+# and their higher heating value; the black liquor production of the model countries
+# is then within 10 % of Eurostat (R5140, net calorific value) in 2023
+BLACK_LIQUOR_SOLIDS = 1.69  # t DS/ADt
+BLACK_LIQUOR_HHV = 13.9  # GJ/t DS
+# bark and wood waste per wood to the digester (0.098 softwood, 0.134 birch), in
+# energy, with the heating value of bark taken as that of wood
+BARK_PER_WOOD = 0.11
+# recovery boiler with back-pressure turbine, per black liquor (HHV): the net useful
+# heat is 9.9-10.1 GJ/t DS (71-73 %); the recovery boiler's share of the
+# back-pressure power (91 % and 82 % of 932 and 900 kWh/ADt) is 12-13 %, and the
+# process steam after the turbine is the rest, 58-59 %. The condensing power of the
+# reference mills is not modeled: excess heat is blown off or used by other
+# industries at the node
+RECOVERY_BOILER_HEAT = 0.58
+RECOVERY_BOILER_ELECTRICITY = 0.125
 
 
 class PaperProductionData(DatasetCollection):
@@ -130,19 +158,26 @@ class PaperProductionData(DatasetCollection):
     # ---------- technologies ----------
 
     def get_conversion_factor(self, element: ConversionTechnology) -> Attribute:
-        """Get the material and energy input per tonne of product of the element's
-        stage. The pulpwood of pulp_production is set per node, see
-        `add_nodal_pulpwood`; its default value is the production-weighted mean."""
+        """Get the material and energy flows per tonne of product of the element's
+        stage. The flows of pulp_production that depend on the node's mix of chemical
+        and mechanical pulp (pulpwood, black liquor, bark) are set per node, see
+        `add_nodal_flows`; their default values are the production-weighted means."""
         stage = class_attribute(element, "stage")
         entries: list[dict[str, Any]] = []
         if stage == "pulp":
-            wood = self._calculate_mean_wood_per_pulp()
-            entries.append({"pulpwood": self._entry(wood, "GW/(tproduct/h)")})
+            entries += [
+                {carrier: self._entry(self._mean_per_pulp(flow), "GW/(tproduct/h)")}
+                for carrier, flow in self._calculate_pulp_flows().items()
+            ]
             description = (
                 "A tonne of pulp takes pulpwood (yields of "
                 f"{', '.join(f'{v:.0%}' for v in PULP_YIELD.values())} for chemical "
                 "and mechanical pulp, by the node's mix) and the energy of chemical "
-                "pulping."
+                "pulping. It outputs the black liquor of its chemical pulp "
+                f"({BLACK_LIQUOR_SOLIDS} t of dry solids per t at {BLACK_LIQUOR_HHV} "
+                f"GJ/t) and bark ({BARK_PER_WOOD:.0%} of the pulpwood) as solid "
+                "biomass (Energiforsk 2025, reference mills for bleached kraft market "
+                "pulp)."
             )
         elif stage == "paper":
             fibre = self.calculate_fibre_per_paper()
@@ -163,11 +198,20 @@ class PaperProductionData(DatasetCollection):
             for carrier, value in energy.items()
         ]
         carriers = sorted(str(carrier) for entry in entries for carrier in entry)
-        declared = sorted(cast(list[str], element.input_carrier.default_value))
+        declared = sorted(
+            {
+                *cast(list[str], element.input_carrier.default_value),
+                *cast(list[str], element.output_carrier.default_value),
+            }
+            - {
+                *cast(list[str], element.reference_carrier.default_value),
+                *self.settings.operation.waste_heat_carriers,
+            }
+        )
         if declared != carriers:
             raise ValueError(
-                f"The input carriers of {element.name} {declared} differ from the "
-                f"carriers of its data {carriers}."
+                f"The carriers of {element.name} {declared} differ from the carriers "
+                f"of its data {carriers}."
             )
         efficiency = self._industry.reference_boiler_efficiency
         return element.conversion_factor.set_data(
@@ -182,22 +226,27 @@ class PaperProductionData(DatasetCollection):
             ),
         )
 
-    def add_nodal_pulpwood(
+    def add_nodal_flows(
         self, element: ConversionTechnology, attr: Attribute
     ) -> Attribute:
-        """Set the pulpwood input of pulp_production per node in the conversion
-        factor `attr`; the other technologies are returned unchanged.
+        """Set the pulpwood, black liquor and bark of pulp_production per node in the
+        conversion factor `attr`; the other technologies are returned unchanged.
 
         All carriers are columns of the table: ZEN-garden reads a column per carrier
         and would apply a single column to every carrier."""
         if class_attribute(element, "stage") != "pulp":
             return attr
-        wood = self.calculate_wood_per_pulp(self._nodes(element))
+        nodes = self._nodes(element)
+        flows = {
+            carrier: self._per_pulp(flow, nodes)
+            for carrier, flow in self._calculate_pulp_flows().items()
+        }
+        index = pd.Index(list(nodes), name="node")
         df = pd.DataFrame(
             {
-                carrier: wood
-                if carrier == "pulpwood"
-                else pd.Series(values["default_value"], index=wood.index)
+                carrier: flows[carrier]
+                if carrier in flows
+                else pd.Series(values["default_value"], index=index)
                 for entry in conversion_entries(attr)
                 for carrier, values in entry.items()
             }
@@ -205,8 +254,8 @@ class PaperProductionData(DatasetCollection):
         return attr.set_data(
             df=df,
             source=self._source(
-                "The pulpwood per tonne of pulp is given per node, from the node's "
-                "mix of chemical and mechanical pulp."
+                "The pulpwood, black liquor and bark per tonne of pulp are given per "
+                "node, from the node's mix of chemical and mechanical pulp."
             ),
         )
 
@@ -243,14 +292,61 @@ class PaperProductionData(DatasetCollection):
             ),
         )
 
-    def get_lifetime(self, element: ConversionTechnology) -> Attribute:
-        """Get the JRC-EU-TIMES lifetime of the stage's sub-process."""
-        sub_process, process = STAGE_SUB_PROCESS[class_attribute(element, "stage")]
+    def get_lifetime(
+        self, element: ConversionTechnology, stage: str | None = None
+    ) -> Attribute:
+        """Get the JRC-EU-TIMES lifetime of the sub-process of `stage`, by default
+        the element's stage."""
+        stage = stage or class_attribute(element, "stage")
+        sub_process, process = STAGE_SUB_PROCESS[cast(str, stage)]
         return self._industry.get_lifetime(
             element,
             {sub_process: process},
             pd.Series({sub_process: 1.0}),
             f"JRC-EU-TIMES lifetime of the paper sub-process '{sub_process}'.",
+        )
+
+    def get_conversion_factor_recovery_boiler(
+        self, element: ConversionTechnology
+    ) -> Attribute:
+        """Get the black liquor input and electricity output per heat output of the
+        recovery boiler."""
+        unit = "GW/GW"
+        return element.conversion_factor.set_data(
+            default_value=[
+                {"black_liquor": self._entry(1.0 / RECOVERY_BOILER_HEAT, unit)},
+                {
+                    "electricity": self._entry(
+                        RECOVERY_BOILER_ELECTRICITY / RECOVERY_BOILER_HEAT, unit
+                    )
+                },
+            ],
+            source=self._source(
+                "Recovery boiler with back-pressure turbine of the Energiforsk (2025) "
+                "reference mills for bleached kraft market pulp: per black liquor "
+                f"(HHV), {RECOVERY_BOILER_HEAT:.0%} process heat after the turbine "
+                f"and {RECOVERY_BOILER_ELECTRICITY:.1%} back-pressure power. The "
+                "condensing power of the reference mills is not modeled."
+            ),
+        )
+
+    def get_capacity_existing_recovery_boiler(
+        self, element: ConversionTechnology
+    ) -> Attribute:
+        """Get the existing recovery boilers: the heat of today's black liquor."""
+        heat = self.calculate_recovery_boiler_heat(self._nodes(element))
+        data = heat.to_frame(element.settings.time.reference_year - 1)
+        capacity_addition = calculate_capacity_addition_from_cumulative(data, element)
+        return element.capacity_existing.set_data(
+            default_value=0.0,
+            unit="GW",
+            df=format_capacity_existing(capacity_addition),
+            source=self._source(
+                "The existing capacity is the heat of today's black liquor: the "
+                f"FAOSTAT production of '{CHEMICAL_PULP}' in {DATA_YEAR} times the "
+                "black liquor per tonne, times the heat efficiency. It is assumed to "
+                "be built evenly over the lifetime of the technology."
+            ),
         )
 
     @staticmethod
@@ -325,25 +421,18 @@ class PaperProductionData(DatasetCollection):
         )
         return (self.calculate_pulp_production(nodes) - wood_pulp).round(12)
 
-    # ---------- pulpwood ----------
+    # ---------- pulpwood, black liquor and bark ----------
 
-    @instance_cache
     def calculate_wood_per_pulp(self, nodes: tuple[str, ...]) -> pd.Series:
-        """Pulpwood (GW per t/h of pulp, LHV of dry wood) per node: the wood of the
-        node's chemical and mechanical pulp per pulp production; the mean of all
-        countries of the data where a node produces no pulp. Pulp from other fibres
-        needs no pulpwood."""
-        pulp = self._faostat.get_production(PULP, DATA_YEAR)
-        wood = pd.Series(0.0, index=pulp.index)
-        for item, pulp_yield in PULP_YIELD.items():
-            wood_per_pulp = AIR_DRY_CONTENT / pulp_yield * WOOD_LHV_DRY  # GJ/t
-            wood = wood.add(
-                self._faostat.get_production(item, DATA_YEAR) * wood_per_pulp,
-                fill_value=0.0,
-            )
-        default = float(wood.sum() / pulp.sum())
-        intensity = (wood / pulp.where(pulp > 0)).reindex(list(nodes)).fillna(default)
-        return (intensity / Constants.SECONDS_PER_HOUR).round(12).rename_axis("node")
+        """Pulpwood (GW per t/h of pulp, LHV of dry wood) per node."""
+        return self._per_pulp(self._calculate_pulp_flows()["pulpwood"], nodes)
+
+    def calculate_recovery_boiler_heat(self, nodes: tuple[str, ...]) -> pd.Series:
+        """Heat (GW) of today's black liquor in the recovery boilers per node."""
+        black_liquor = self._calculate_pulp_flows()["black_liquor"]
+        heat = self._industry.reindex_nodes(black_liquor, nodes) * RECOVERY_BOILER_HEAT
+        gw = 1000.0 / Constants.HOURS_PER_YEAR / Constants.SECONDS_PER_HOUR
+        return (heat * gw).rename_axis("node")  # kt/a times GJ/t -> GW
 
     # ---------- energy ----------
 
@@ -422,12 +511,41 @@ class PaperProductionData(DatasetCollection):
             self._industry.reindex_nodes(production, nodes)
         ).rename_axis("node")
 
-    def _calculate_mean_wood_per_pulp(self) -> float:
-        """Pulpwood (GW per t/h of pulp), weighted by the pulp production of all
-        countries of the data."""
+    @instance_cache
+    def _calculate_pulp_flows(self) -> dict[str, pd.Series]:
+        """Today's pulpwood input and black liquor and bark (solid biomass) outputs
+        (kt/a of pulp times GJ/t) per country of the data, from the FAOSTAT
+        production of chemical and mechanical pulp. Pulp from other fibres needs no
+        pulpwood."""
         pulp = self._faostat.get_production(PULP, DATA_YEAR)
-        wood = self.calculate_wood_per_pulp(tuple(pulp.index))
-        return float((wood * pulp).sum() / pulp.sum())
+        wood = pd.Series(0.0, index=pulp.index)
+        for item, pulp_yield in PULP_YIELD.items():
+            wood_per_pulp = AIR_DRY_CONTENT / pulp_yield * WOOD_LHV_DRY  # GJ/t
+            production = self._faostat.get_production(item, DATA_YEAR)
+            wood = wood.add(production * wood_per_pulp, fill_value=0.0)
+        chemical = self._faostat.get_production(CHEMICAL_PULP, DATA_YEAR)
+        black_liquor = (chemical * BLACK_LIQUOR_SOLIDS * BLACK_LIQUOR_HHV).reindex(
+            pulp.index, fill_value=0.0
+        )
+        return {
+            "pulpwood": wood,
+            "black_liquor": black_liquor,
+            "solid_biomass": wood * BARK_PER_WOOD,
+        }
+
+    def _per_pulp(self, flow: pd.Series, nodes: tuple[str, ...]) -> pd.Series:
+        """A flow (kt/a times GJ/t) per pulp production, in GW per t/h, per node;
+        the mean of all countries of the data where a node produces no pulp."""
+        pulp = self._faostat.get_production(PULP, DATA_YEAR)
+        intensity = (flow / pulp.where(pulp > 0)).reindex(list(nodes))
+        intensity = intensity.fillna(float(flow.sum() / pulp.sum()))  # GJ/t
+        return (intensity / Constants.SECONDS_PER_HOUR).round(12).rename_axis("node")
+
+    def _mean_per_pulp(self, flow: pd.Series) -> float:
+        """A flow (kt/a times GJ/t) per pulp production of all countries of the
+        data, in GW per t/h."""
+        pulp = self._faostat.get_production(PULP, DATA_YEAR)
+        return float(flow.sum() / pulp.sum() / Constants.SECONDS_PER_HOUR)
 
     def _describe_pulp_use(self) -> str:
         return (

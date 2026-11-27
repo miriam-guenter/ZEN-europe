@@ -35,6 +35,7 @@ from .natural_gas import NaturalGas
 from .oil import Oil
 from .oilseed_meal import OilseedMeal
 from .olefin import Olefin
+from .black_liquor import BlackLiquor
 from .paper import Paper
 from .pulp import Pulp
 from .pulpwood import Pulpwood
@@ -92,6 +93,7 @@ __all__ = [
     "HeatIndustry150200",
     "Glass",
     "Ceramic",
+    "BlackLiquor",
     "Paper",
     "Pulp",
     "Pulpwood",

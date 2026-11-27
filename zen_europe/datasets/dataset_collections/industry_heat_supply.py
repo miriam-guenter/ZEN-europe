@@ -150,7 +150,9 @@ class IndustryHeatSupply(DatasetCollection):
                     "for CH). "
                     "'Biomass and waste' is biomass, except in paper, where it is "
                     "split by the Eurostat paper industry final consumption "
-                    "(FC_IND_PPP_E). There are no existing electrode boilers. Boilers "
+                    "(FC_IND_PPP_E); the heat of the recovery boilers, which burn the "
+                    "black liquor in the paper biomass, is subtracted from it. There "
+                    "are no existing electrode boilers. Boilers "
                     f"below {MIN_BOILER_CAPACITY} GW per node are dropped, to avoid "
                     "negligible boiler fleets; the capacity is assumed to be built "
                     "evenly over the lifetime of the technology."
@@ -496,7 +498,19 @@ class IndustryHeatSupply(DatasetCollection):
             names=["sector", "node"],
         )
         shares = self._calculate_sector_fuel_shares(nodes)
-        return shares.mul(demand.reindex(shares.index, fill_value=0.0), axis=0)
+        capacity = shares.mul(demand.reindex(shares.index, fill_value=0.0), axis=0)
+        # the paper biomass includes the black liquor of the recovery boilers, which
+        # are modeled separately
+        paper = cast(PaperProductionData, self.data["paper_production_data"])
+        recovery = paper.calculate_recovery_boiler_heat(nodes)
+        rows = capacity.index.get_level_values("sector") == "paper"
+        biomass = capacity.loc[rows, "biomass"].droplevel("sector")
+        capacity.loc[rows, "biomass"] = (
+            (biomass - recovery.reindex(biomass.index, fill_value=0.0))
+            .clip(lower=0.0)
+            .to_numpy()
+        )
+        return capacity
 
     def _calculate_sector_fuel_shares(self, nodes: tuple[str, ...]) -> pd.DataFrame:
         """Boiler fuel mix per sector and node (JRC-IDEES, else EU27; BFE for CH)."""

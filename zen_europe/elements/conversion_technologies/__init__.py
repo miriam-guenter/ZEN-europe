@@ -92,6 +92,7 @@ from .paper_production import PaperProduction
 from .photovoltaics import Photovoltaics
 from .pulp_production import PulpProduction
 from .pulp_production_recycled import PulpProductionRecycled
+from .recovery_boiler import RecoveryBoiler
 from .pyrolysis_slow import SlowPyrolysis
 from .pyrolysis_fast import FastPyrolysis
 from .pyrolysis_oil_upgrading import PyrolysisOilUpgrading
@@ -205,6 +206,7 @@ __all__ = [
     "PaperProduction",
     "PulpProduction",
     "PulpProductionRecycled",
+    "RecoveryBoiler",
     "FoodProduction",
     "HeatIndustryTempConversion150",
     "HeatIndustryTempConversion100",

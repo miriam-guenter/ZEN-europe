@@ -156,18 +156,22 @@ class IndustrialWasteHeat(DatasetCollection):
     ) -> Attribute:
         """Get the material and energy input per tonne of product of a paper
         sector technology (pulp from pulpwood or recovered paper, or paper) plus the
-        waste heat per total energy input; pulpwood and pulp are no energy input."""
+        waste heat per total energy input; the material inputs are no energy input."""
         paper = cast(PaperProductionData, self.data["paper_production_data"])
         attr = paper.get_conversion_factor(element)
         attr = self._add_waste_heat(
             element,
             attr,
             self._seenergies.get_waste_heat_paper(),
-            [c for c in self._carriers(attr) if c not in MATERIAL_CARRIERS],
+            [
+                carrier
+                for carrier in cast(list[str], element.input_carrier.default_value)
+                if carrier not in MATERIAL_CARRIERS
+            ],
             "of the total energy input of board and packaging paper making: the "
             "difference between boilers without and with heat recovery.",
         )
-        return paper.add_nodal_pulpwood(element, attr)
+        return paper.add_nodal_flows(element, attr)
 
     def get_conversion_factor_food_production(
         self, element: ConversionTechnology
