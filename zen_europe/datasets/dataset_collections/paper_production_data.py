@@ -51,6 +51,11 @@ STAGE_SUB_PROCESS = {
 }
 # material inputs; they are no energy input for the waste heat
 MATERIAL_CARRIERS = ("pulpwood", "pulp", "black_liquor")
+# fuel above 200 °C of the paper machine (gas-fired hoods and infrared dryers). Not
+# the JRC-IDEES fuel mix of paper, whose biomass is mostly black liquor and bark
+# burned for steam below 200 °C, which the recovery boiler and the industrial heat
+# bands supply.
+PAPER_FUEL_SHARES = pd.Series({"natural_gas": 1.0})
 # FAOSTAT items; "Pulp for paper" is wood pulp without dissolving pulp, plus pulp
 # from other fibres
 PAPER = "Paper and paperboard"
@@ -245,8 +250,10 @@ class PaperProductionData(DatasetCollection):
             default_value=entries,
             source=self._source(
                 f"{description} The energy intensity is that of the Rehfeldt et al. "
-                "(2017) sub-process; the fuel above 200 °C is split by the JRC-IDEES "
-                "fuel mix of paper, the heat below 200 °C into bands with the "
+                "(2017) sub-process; the fuel above 200 °C (gas-fired hoods and "
+                "infrared dryers of the paper machine) is natural gas, which can be "
+                "fossil, biomethane or synthetic methane; the heat below 200 °C is "
+                "split into bands with the "
                 "Rehfeldt temperature distribution and, for 100-200 °C, with Wolf "
                 "(2017), and converted from final energy to useful heat with a "
                 f"reference boiler efficiency of {efficiency:.1%}."
@@ -599,12 +606,11 @@ class PaperProductionData(DatasetCollection):
         )
 
     def calculate_conversion_factors(self, stage: str) -> pd.Series:
-        """Energy demand (GW per t/h) per input carrier of `stage`; no fuel carriers
-        where the stage needs no fuel above 200 °C."""
+        """Energy demand (GW per t/h) per input carrier of `stage`; no fuel carrier
+        where the stage needs no fuel above 200 °C. The fuel above 200 °C (hoods
+        and infrared dryers of the paper machine) is natural gas."""
         energy = self.calculate_energy_intensity(stage)
-        fuel_shares = self._industry.calculate_fuel_shares(SECTOR)
-        if energy["fuel"] <= 0:
-            fuel_shares = fuel_shares.iloc[:0]
+        fuel_shares = PAPER_FUEL_SHARES if energy["fuel"] > 0 else PAPER_FUEL_SHARES[:0]
         return self._industry.calculate_conversion_factors(SECTOR, energy, fuel_shares)
 
     @instance_cache
