@@ -21,7 +21,10 @@ class PulpProductionRecycled(ConversionTechnology):
     """Production of pulp from recovered paper, with heat and electricity.
 
     The recovered paper is not a carrier: the capacity limit caps the pulp from
-    recovered paper at the maximum recycled share."""
+    recovered paper at the recovered paper of the node (maximum collection rate of
+    its paper consumption) and at the maximum recycled share for the fibre
+    quality. Since pulpwood and pulp imports are at most today's, it is at least
+    today's; in between, the model chooses it against the priced pulpwood."""
 
     name: str = "pulp_production_recycled"
     sector: ClassVar[str] = "paper"
@@ -94,7 +97,8 @@ class PulpProductionRecycled(ConversionTechnology):
         return self._paper.get_capacity_existing(self)
 
     def _set_capacity_limit(self) -> Attribute:
-        """The maximum recycled share of today's pulp use (setting
+        """The recovered paper of the node and the maximum recycled share
+        (settings operation.max_paper_collection_rate and
         operation.max_recycled_paper_share)."""
         return self._paper.get_capacity_limit_recycled_pulp(self)
 

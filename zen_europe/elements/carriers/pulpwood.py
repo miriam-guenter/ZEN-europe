@@ -8,6 +8,10 @@ from zen_creator.utils.attribute import Attribute
 from zen_europe.datasets.dataset_collections.paper_production_data import (
     PaperProductionData,
 )
+from zen_europe.datasets.datasets.carrier.enspreso_biomass import (
+    EnspresoBiomassPrice,
+)
+from zen_europe.elements.carriers.biomass_feedstocks.stemwood import Stemwood
 
 if TYPE_CHECKING:
     from zen_creator.model import Model
@@ -17,7 +21,8 @@ class Pulpwood(Carrier):
     """Wood for pulping (roundwood and chips), in energy (LHV of dry wood).
 
     Only pulp_production uses it, and it is kept separate from the ENSPRESO
-    biomass potentials. The pulpwood that recycling saves stays unused."""
+    biomass potentials. Its price is that of ENSPRESO stemwood, so that recycling
+    saves its cost; the pulpwood that recycling saves stays unused."""
 
     name: str = "pulpwood"
     sector: ClassVar[str] = "paper"
@@ -30,3 +35,11 @@ class Pulpwood(Carrier):
         return PaperProductionData(
             self.settings, self.source_path
         ).get_availability_import_pulpwood(self)
+
+    def _set_price_import(self) -> Attribute:
+        """The ENSPRESO price of stemwood, which is roundwood as pulpwood is."""
+        return EnspresoBiomassPrice(self.source_path).get_price_import(
+            element=self,
+            biomass_types=Stemwood._biomass_types,
+            regional_prices=self.settings.cost.use_nodal_biomass_prices,
+        )

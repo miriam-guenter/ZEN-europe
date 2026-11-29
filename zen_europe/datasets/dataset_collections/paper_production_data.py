@@ -301,23 +301,46 @@ class PaperProductionData(DatasetCollection):
     def get_capacity_limit_recycled_pulp(
         self, element: ConversionTechnology
     ) -> Attribute:
-        """Limit the pulp from recovered paper to the maximum recycled share of
-        today's pulp use, or today's recycled share where higher."""
+        """Limit the pulp from recovered paper by the recovered paper of the node and
+        by the fibre quality; today's pulp from recovered paper where higher."""
         nodes = self._nodes(element)
-        max_share = self.settings.operation.max_recycled_paper_share
-        share = (1.0 - self.calculate_wood_pulp_share(nodes)).clip(lower=max_share)
-        limit = self.calculate_pulp_use(nodes) * share
+        operation = self.settings.operation
+        today = self.calculate_stage_production(nodes)["recycled_pulp"]
+        quality = self.calculate_pulp_use(nodes) * operation.max_recycled_paper_share
+        limit = self.calculate_recovered_paper_potential(nodes).clip(upper=quality)
+        limit = limit.clip(lower=today)
         return element.capacity_limit.set_data(
             default_value=0.0,
             unit="tproduct/h",
             df=limit.rename("capacity_limit").to_frame(),
             source=self._source(
-                "The pulp from recovered paper is at most the maximum recycled share "
-                f"of {max_share:.0%} (setting operation.max_recycled_paper_share) of "
-                "today's pulp use, or today's recycled share where higher. "
+                "The pulp from recovered paper (a tonne per tonne of recovered paper) "
+                "is at most the recovered paper of the node: the maximum collection "
+                f"rate of {operation.max_paper_collection_rate:.0%} (setting "
+                "operation.max_paper_collection_rate) of the node's paper "
+                f"consumption (FAOSTAT apparent consumption of '{PAPER}' in "
+                f"{DATA_YEAR}), or today's collection (FAOSTAT production of "
+                f"'{RECOVERED_PAPER}') where higher. It is also at most the maximum "
+                f"share of {operation.max_recycled_paper_share:.0%} of today's pulp "
+                "use for the fibre quality (setting "
+                "operation.max_recycled_paper_share). Where today's pulp from "
+                "recovered paper is higher, today's is the limit. Recovered paper is "
+                "not traded between the nodes. Pulpwood and pulp imports are at most "
+                "today's, so the pulp from recovered paper is at least today's. "
                 f"{self._describe_pulp_use()}"
             ),
         )
+
+    def calculate_recovered_paper_potential(self, nodes: tuple[str, ...]) -> pd.Series:
+        """Recovered paper (t/h) of a node: the maximum collection rate of its paper
+        consumption, or today's collection where higher."""
+        rate = self.settings.operation.max_paper_collection_rate
+        consumption = self._consumption(PAPER).clip(lower=0.0)
+        consumption = self._industry.to_t_per_hour(
+            self._industry.reindex_nodes(consumption, nodes)
+        )
+        collection = self._to_t_per_hour(RECOVERED_PAPER, nodes)
+        return (consumption * rate).clip(lower=collection).rename_axis("node")
 
     def get_lifetime(
         self, element: ConversionTechnology, stage: str | None = None
@@ -484,8 +507,9 @@ class PaperProductionData(DatasetCollection):
                 description=(
                     "Not modeled: the costs of pulp and paper mills are not modeled, "
                     "so the choice between pulp from pulpwood and from recovered "
-                    "paper follows their energy demand only, within the pulpwood "
-                    "availability and the recycling limit."
+                    "paper follows their energy flows and the pulpwood price only, "
+                    "within the pulpwood availability and the recycling limit. "
+                    "Recovered paper has no price."
                 )
             ),
         )
