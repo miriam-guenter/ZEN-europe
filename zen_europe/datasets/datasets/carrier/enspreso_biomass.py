@@ -207,6 +207,52 @@ class EnspresoBiomassAvailability(EnspresoBiomass):
             Attribute: the element's `availability_import` attribute, updated
                 with the computed data.
         """
+        potential = self._compute_availability_import_yearly(
+            element=element, biomass_types=biomass_types, scenario=scenario,
+            shares=shares,
+        )
+        source = SourceInformation(
+            description=(
+                f"Annual biomass import availability derived from {self._source_label} "
+                f"{biomass_types}, scenario '{scenario}'. "
+                "Values are converted from PJ/a to GWh and interpolated to fill "
+                "missing years."
+            ),
+            metadata=self.metadata,
+        )
+        return element.availability_import_yearly.set_data(
+            source=source,
+            default_value=0.0,  # nodes without data get no biomass, not unlimited
+            df=potential,
+            unit="GWh",
+        )
+
+    def get_availability_import_yearly_scenario(
+        self,
+        element: Carrier,
+        biomass_types: list[str],
+        name: str,
+        ens_scenario: str,
+        suffix: str,
+        shares: dict[str, float] | None = None,
+        factor: float = 1.0,
+    ) -> Scenario:
+        """
+        Build a scenario variation of the yearly import availability, see
+        `get_availability_import_scenario`.
+        """
+        potential = self._compute_availability_import_yearly(
+            element=element, biomass_types=biomass_types, scenario=ens_scenario,
+            shares=shares,
+        )
+        return Scenario(name, suffix=suffix, df=potential * factor)
+
+    def _compute_availability_import_yearly(
+        self, element: Carrier, biomass_types: list[str], scenario: str,
+        shares: dict[str, float] | None = None,
+    ) -> pd.DataFrame:
+        """Return the yearly import availability (GWh), one row per year and one
+        column per node."""
         potential = self._get_availability_import(
             biomass_types=biomass_types, scenario=scenario, shares=shares
         )
@@ -221,21 +267,7 @@ class EnspresoBiomassAvailability(EnspresoBiomass):
         reference_year = element.settings.time.reference_year
         potential = potential.loc[:, reference_year:].T
         potential.index.name = "year"
-
-        source = SourceInformation(
-            description=(
-                f"Annual biomass import availability derived from {self._source_label} "
-                f"{biomass_types}, scenario '{scenario}'. "
-                "Values are converted from PJ/a to GWh and interpolated to fill "
-                "missing years."
-            ),
-            metadata=self.metadata,
-        )
-        return element.availability_import_yearly.set_data(
-            source=source,
-            df=potential,
-            unit="GWh",
-        )
+        return potential
 
     def _get_availability_import(
         self, biomass_types: list[str], scenario: str = "ENS_Med",

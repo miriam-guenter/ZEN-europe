@@ -11,6 +11,6 @@ class AvailabilitySettings(SettingsCategory):
     cap_waste_import: bool = True
     cap_coal_import: bool = False
     cap_oil_import: bool = True
-    annual_cap_biomass_import: bool = False
+    annual_cap_biomass_import: bool = True
     allow_heat_demand_shedding: bool = False
     allow_all_demand_shedding: bool = False
