@@ -117,6 +117,7 @@ class EnspresoBiomassAvailability(EnspresoBiomass):
         ens_scenario: str,
         suffix: str,
         shares: dict[str, float] | None = None,
+        factor: float = 1.0,
     ) -> Scenario:
         """
         Build a scenario variation of the import availability for a
@@ -128,6 +129,8 @@ class EnspresoBiomassAvailability(EnspresoBiomass):
         :param name: The name of the scenario, e.g. 'biomass_low'.
         :param ens_scenario: The ENSPRESO scenario to read, e.g. 'ENS_Low'.
         :param suffix: Suffix of the generated files, e.g. 'low'.
+        :param factor: Factor on the potential of `ens_scenario`, e.g. 0.5 to
+            keep half of it. The yearly variation is unchanged.
 
         Returns:
             Scenario: Variation of `availability_import` for this ENSPRESO
@@ -136,6 +139,7 @@ class EnspresoBiomassAvailability(EnspresoBiomass):
         reference_year_values, yearly_variation = self._compute_availability_import(
             element=element, biomass_types=biomass_types, scenario=ens_scenario, shares=shares
         )
+        reference_year_values = reference_year_values * factor
         return Scenario(
             name,
             suffix=suffix,

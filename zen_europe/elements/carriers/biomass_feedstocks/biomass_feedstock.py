@@ -13,6 +13,7 @@ from zen_europe.datasets.datasets.carrier.enspreso_biomass import (
     EnspresoBiomassPrice,
 )
 from zen_europe.datasets.datasets.financial.ECB import ECBInflation
+from zen_europe.utils.biomass_sustainability import biomass_sustainability_scenarios
 
 
 class BiomassFeedstock(Carrier):
@@ -50,6 +51,22 @@ class BiomassFeedstock(Carrier):
         attr = enspreso.get_availability_import(
             element=self, biomass_types=self._biomass_types, shares=self._biomass_shares
         )
+        if self.settings.scenario.sensitivity_biomass_sustainability:
+            # restricted potentials, see zen_europe/utils/biomass_sustainability.py
+            attr.add_scenarios(
+                [
+                    enspreso.get_availability_import_scenario(
+                        element=self,
+                        biomass_types=self._biomass_types,
+                        shares=self._biomass_shares,
+                        name=scenario.name,
+                        ens_scenario=scenario.ens_scenario,
+                        suffix=scenario.name,
+                        factor=factor,
+                    )
+                    for scenario, factor in biomass_sustainability_scenarios(self.name)
+                ]
+            )
         if self.settings.scenario.sensitivity_biomass:
             attr.add_scenarios(
                 [
