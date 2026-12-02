@@ -25,7 +25,6 @@ from .src_crops_to_woody_biomass import SrcCropsToWoodyBiomass
 from .starch_crops_to_dry_biomass import StarchCropsToDryBiomass
 from .stemwood_to_solid_biomass import StemwoodToSolidBiomass
 from .stemwood_to_woody_biomass import StemwoodToWoodyBiomass
-from .sugar_crops_to_wet_biomass import SugarCropsToWetBiomass
 from .wet_biomass_to_biogas_feedstock import WetBiomassToBiogasFeedstock
 from .wet_biomass_to_biomass_slow_pyrolysis import WetBiomassToBiomassSlowPyrolysis
 
@@ -49,7 +48,6 @@ BIOMASS_ROUTE_TECHNOLOGIES = [
     OilseedMealToDryBiomass,
     # -> wet_biomass
     ManureToWetBiomass,
-    SugarCropsToWetBiomass,
     BiowasteToWetBiomass,
     SludgeToWetBiomass,
     EthanolResiduesToWetBiomass,
