@@ -39,6 +39,9 @@ from zen_europe.elements.retrofitting_technologies.ethanol_CCS import (
 from zen_europe.elements.retrofitting_technologies.gasification_to_hydrogen_CCS import (
     GasificationToHydrogenCCS,
 )
+from zen_europe.elements.retrofitting_technologies.methanol_from_biomass_CCS import (
+    MethanolFromBiomassCCS,
+)
 
 class CarbonSector(Sector):
     """Carbon capture, transport and storage."""
@@ -70,6 +73,7 @@ class CarbonSector(Sector):
             Ethanol1GSugarCCS,
             EthanolCellulosicCCS,
             GasificationToHydrogenCCS,
+            MethanolFromBiomassCCS,
             Methanation,
             FischerTropsch,
         ]

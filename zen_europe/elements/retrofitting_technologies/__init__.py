@@ -21,6 +21,7 @@ from .biogas_upgrading_CCS import BiogasUpgradingCCS
 from .CHP_CCS import BiogasCHPCCS, BiomassCHPCCS
 from .ethanol_CCS import Ethanol1GStarchCCS, Ethanol1GSugarCCS, EthanolCellulosicCCS
 from .gasification_to_hydrogen_CCS import GasificationToHydrogenCCS
+from .methanol_from_biomass_CCS import MethanolFromBiomassCCS
 
 __all__ = [
     "NaturalGasTurbineCCS",
@@ -40,6 +41,7 @@ __all__ = [
     "Ethanol1GSugarCCS",
     "EthanolCellulosicCCS",
     "GasificationToHydrogenCCS",
+    "MethanolFromBiomassCCS",
     "GlassPostComb",
     "RecoveryBoilerCCS",
     "CeramicPostComb",

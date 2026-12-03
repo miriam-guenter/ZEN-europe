@@ -26,6 +26,9 @@ from zen_europe.elements.conversion_technologies.olefin_from_methanol import (
 from zen_europe.elements.conversion_technologies.olefin_from_naphtha import (
     OlefinFromNaphtha,
 )
+from zen_europe.elements.retrofitting_technologies.methanol_from_biomass_CCS import (
+    MethanolFromBiomassCCS,
+)
 from zen_europe.elements.transport_technologies.methanol_pipeline import (
     MethanolPipeline,
 )
@@ -55,6 +58,7 @@ class MethanolSector(Sector):
         self.elements = [
             MethanolFromNaturalGas,
             MethanolFromBiomass,
+            MethanolFromBiomassCCS,
             MethanolFromBiogas,
             OlefinFromMethanol,
             OlefinFromEthanol,
