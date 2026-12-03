@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Dict, cast
 
+import numpy as np
 import pandas as pd
 
 if TYPE_CHECKING:
@@ -70,6 +71,32 @@ class Edges(DatasetCollection):
                 metadata=self.metadata,
             ),
         )
+
+    def calculate_distances(self, element: Element) -> pd.Series:
+        """
+        Gets the distance (km) of each edge of the energy system: the haversine
+        distance between the centroids of its nodes, as ZEN-garden computes it for a
+        transport technology that sets no distance.
+        """
+        energy_system = element.model.energy_system
+        edges, nodes = energy_system.set_edges.df, energy_system.set_nodes.df
+        if edges is None or nodes is None:
+            raise ValueError(
+                "The distances cannot be determined, because the energy system of "
+                "the model defines no edges or no node coordinates."
+            )
+        lon, lat = np.radians(nodes["lon"]), np.radians(nodes["lat"])
+        lon_from = lon.loc[edges["node_from"]].to_numpy()
+        lon_to = lon.loc[edges["node_to"]].to_numpy()
+        lat_from = lat.loc[edges["node_from"]].to_numpy()
+        lat_to = lat.loc[edges["node_to"]].to_numpy()
+        a = (
+            np.sin((lat_to - lat_from) / 2) ** 2
+            + np.cos(lat_from) * np.cos(lat_to) * np.sin((lon_to - lon_from) / 2) ** 2
+        )
+        radius = 6371.0  # km, as ZEN-garden
+        distance = 2 * radius * np.arctan2(np.sqrt(a), np.sqrt(1 - a))
+        return pd.Series(distance, index=edges.index, name="distance")
 
     def get_edges_offshore(self, element: Element, set_nodes: list[str]) -> pd.Index:
         """

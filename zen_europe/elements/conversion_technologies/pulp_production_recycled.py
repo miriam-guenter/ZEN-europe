@@ -23,8 +23,9 @@ class PulpProductionRecycled(ConversionTechnology):
     The recovered paper is not a carrier: the capacity limit caps the pulp from
     recovered paper at the recovered paper of the node (maximum collection rate of
     its paper consumption) and at the maximum recycled share for the fibre
-    quality. Since pulpwood and pulp imports are at most today's, it is at least
-    today's; in between, the model chooses it against the priced pulpwood."""
+    quality. Since pulpwood and pulp imports from the rest of the world are at
+    most today's, the recycled pulp of all nodes together is at least today's;
+    in between, the model chooses it against the priced pulpwood."""
 
     name: str = "pulp_production_recycled"
     sector: ClassVar[str] = "paper"
@@ -81,8 +82,9 @@ class PulpProductionRecycled(ConversionTechnology):
         return self._paper.get_no_cost(self.opex_specific_fixed)
 
     def _set_opex_specific_variable(self) -> Attribute:
-        """No cost: the costs of pulp and paper mills are not modeled."""
-        return self._paper.get_no_cost(self.opex_specific_variable)
+        """The price of recovered paper (Eurostat); the other costs of the mill are
+        not modeled."""
+        return self._paper.get_opex_specific_variable_recycled_pulp(self)
 
     def _set_capacity_existing(self) -> Attribute:
         """Today's pulp use made from recovered paper, from FAOSTAT."""

@@ -22,9 +22,10 @@ class PulpProduction(ConversionTechnology):
     black liquor of chemical pulping, burned in the recovery_boiler, and bark as
     solid biomass.
 
-    The energy is that of chemical pulping; mechanical pulping is not
-    distinguished. The pulpwood, black liquor and bark per tonne of pulp follow the
-    node's mix of chemical and mechanical pulp."""
+    The pulpwood, black liquor and bark per tonne of pulp follow the node's mix
+    of chemical and mechanical pulp. The energy is the European mix of chemical
+    pulp (heat and electricity of chemical pulping) and mechanical pulp (refiner
+    electricity, no process heat)."""
 
     name: str = "pulp_production"
     sector: ClassVar[str] = "paper"

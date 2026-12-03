@@ -6,6 +6,7 @@ from .natural_gas_pipeline import NaturalGasPipeline
 from .oil_pipeline import OilPipeline
 from .olefin_pipeline import OlefinPipeline
 from .power_line import PowerLine
+from .pulp_transport import PulpTransport
 
 __all__ = [
     "AmmoniaPipeline",
@@ -16,4 +17,5 @@ __all__ = [
     "OilPipeline",
     "OlefinPipeline",
     "PowerLine",
+    "PulpTransport",
 ]

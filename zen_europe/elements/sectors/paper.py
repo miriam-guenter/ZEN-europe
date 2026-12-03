@@ -26,6 +26,7 @@ from zen_europe.elements.conversion_technologies.recovery_boiler import (
 from zen_europe.elements.retrofitting_technologies.recovery_boiler_CCS import (
     RecoveryBoilerCCS,
 )
+from zen_europe.elements.transport_technologies.pulp_transport import PulpTransport
 
 
 class PaperSector(Sector):
@@ -36,7 +37,9 @@ class PaperSector(Sector):
     Pulpwood is today's wood for pulp, on top of the ENSPRESO biomass potentials:
     only pulp_production uses it, and what it does not use goes to the woody and
     solid biomass pools.
-    The process heat below 200 °C comes from the shared `industrial_heat` sector.
+    Pulp is traded between the nodes (pulp_transport); today's net trade with the
+    rest of the world is fixed. The process heat below 200 °C comes from the
+    shared `industrial_heat` sector.
     """
 
     name = "paper"
@@ -62,4 +65,5 @@ class PaperSector(Sector):
             LigninExtraction,
             PulpwoodToWoodyBiomass,
             PulpwoodToSolidBiomass,
+            PulpTransport,
         ]

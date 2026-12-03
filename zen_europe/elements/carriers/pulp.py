@@ -17,9 +17,9 @@ class Pulp(Carrier):
     """Pulp for paper, made from pulpwood (pulp_production) or from recovered paper
     (pulp_production_recycled) and used by paper_production.
 
-    Pulp is not traded between the nodes. Today's net pulp trade of a node, with
-    the rest of the world, is fixed: net exports are a demand, net imports an upper
-    bound of the import."""
+    Pulp is traded between the nodes by pulp_transport. Today's net pulp trade of
+    a node with the rest of the world is fixed: net exports are a demand, net
+    imports an upper bound of the import."""
 
     name: str = "pulp"
     sector: ClassVar[str] = "paper"
