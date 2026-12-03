@@ -4,6 +4,10 @@ from zen_europe.elements.carriers.black_liquor import BlackLiquor
 from zen_europe.elements.carriers.paper import Paper
 from zen_europe.elements.carriers.pulp import Pulp
 from zen_europe.elements.carriers.pulpwood import Pulpwood
+from zen_europe.elements.conversion_technologies.biomass_routes import (
+    PulpwoodToSolidBiomass,
+    PulpwoodToWoodyBiomass,
+)
 from zen_europe.elements.conversion_technologies.lignin_extraction import (
     LigninExtraction,
 )
@@ -29,7 +33,9 @@ class PaperSector(Sector):
     liquor of chemical pulping is burned in the recovery boilers for heat and
     electricity, whose CO2 can be captured, or partly extracted as lignin.
 
-    Pulpwood is only used for pulp and is separate from the biomass potentials.
+    Pulpwood is today's wood for pulp, on top of the ENSPRESO biomass potentials:
+    only pulp_production uses it, and what it does not use goes to the woody and
+    solid biomass pools.
     The process heat below 200 °C comes from the shared `industrial_heat` sector.
     """
 
@@ -54,4 +60,6 @@ class PaperSector(Sector):
             RecoveryBoiler,
             RecoveryBoilerCCS,
             LigninExtraction,
+            PulpwoodToWoodyBiomass,
+            PulpwoodToSolidBiomass,
         ]

@@ -17,6 +17,8 @@ from .oilseed_meal_to_dry_biomass import OilseedMealToDryBiomass
 from .perennial_grasses_to_cellulosic_biomass import PerennialGrassesToCellulosicBiomass
 from .perennial_grasses_to_dry_biomass import PerennialGrassesToDryBiomass
 from .perennial_grasses_to_solid_biomass import PerennialGrassesToSolidBiomass
+from .pulpwood_to_solid_biomass import PulpwoodToSolidBiomass
+from .pulpwood_to_woody_biomass import PulpwoodToWoodyBiomass
 from .residual_waste_to_solid_biomass import ResidualWasteToSolidBiomass
 from .sludge_to_wet_biomass import SludgeToWetBiomass
 from .solid_biomass_to_biomass_slow_pyrolysis import SolidBiomassToBiomassSlowPyrolysis
@@ -64,4 +66,11 @@ BIOMASS_ROUTE_TECHNOLOGIES = [
     WetBiomassToBiogasFeedstock,
 ]
 
-__all__ = ["BiomassRoute", "CoDigestionMix", "BIOMASS_ROUTE_TECHNOLOGIES"]
+# the pulpwood routes belong to the paper sector, which has the pulpwood
+__all__ = [
+    "BiomassRoute",
+    "CoDigestionMix",
+    "PulpwoodToSolidBiomass",
+    "PulpwoodToWoodyBiomass",
+    "BIOMASS_ROUTE_TECHNOLOGIES",
+]

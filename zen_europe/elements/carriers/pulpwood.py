@@ -20,9 +20,11 @@ if TYPE_CHECKING:
 class Pulpwood(Carrier):
     """Wood for pulping (roundwood and chips), in energy (LHV of dry wood).
 
-    Only pulp_production uses it, and it is kept separate from the ENSPRESO
-    biomass potentials. Its price is that of ENSPRESO stemwood, so that recycling
-    saves its cost; the pulpwood that recycling saves stays unused."""
+    Its availability is today's use, on top of the ENSPRESO biomass potentials. Of
+    the biomass consumers only pulp_production uses it directly; what it does not
+    use, e.g. because of recycling, goes to woody_biomass or solid_biomass
+    (pulpwood_to_woody_biomass, pulpwood_to_solid_biomass). Its price is that of
+    ENSPRESO stemwood."""
 
     name: str = "pulpwood"
     sector: ClassVar[str] = "paper"
