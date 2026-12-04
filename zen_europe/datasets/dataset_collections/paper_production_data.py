@@ -286,6 +286,24 @@ class PaperProductionData(DatasetCollection):
             ),
         )
 
+    def get_capacity_limit_pulp(self, element: ConversionTechnology) -> Attribute:
+        """Limit the pulp from pulpwood to today's production of the node."""
+        production = self.calculate_stage_production(self._nodes(element))["pulp"]
+        return element.capacity_limit.set_data(
+            default_value=0.0,
+            unit="tproduct/h",
+            df=production.rename("capacity_limit").to_frame(),
+            source=self._source(
+                "The pulp from pulpwood is at most today's production of the node "
+                f"(FAOSTAT production of '{PULP}' in {DATA_YEAR}). Without it, nodes "
+                "whose pulp needs no pulpwood (pulp from other fibres only) could "
+                "make any amount of pulp at no cost and free the pulpwood of the "
+                "other nodes. With the limit, the paper and pulp demand fixed and "
+                "the pulp imports at most today's, the pulpwood that pulp_production "
+                "does not use is the pulpwood saved by more recycling than today."
+            ),
+        )
+
     # ---------- recycling ----------
 
     def get_capacity_limit_recycled_pulp(

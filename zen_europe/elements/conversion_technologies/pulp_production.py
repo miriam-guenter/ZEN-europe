@@ -106,6 +106,11 @@ class PulpProduction(ConversionTechnology):
             )
         return self._paper.get_capacity_existing(self)
 
+    def _set_capacity_limit(self) -> Attribute:
+        """Today's pulp production from FAOSTAT, so that the pulpwood freed for the
+        biomass pools is only the pulpwood saved by recycling."""
+        return self._paper.get_capacity_limit_pulp(self)
+
     @property
     def _paper(self) -> PaperProductionData:
         return PaperProductionData(self.settings, self.source_path)
