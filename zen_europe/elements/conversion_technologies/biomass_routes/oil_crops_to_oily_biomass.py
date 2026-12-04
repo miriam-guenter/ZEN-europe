@@ -1,4 +1,7 @@
+from zen_creator import Attribute
+
 from zen_europe.elements.carriers.oilseed_meal import OilseedMeal
+from zen_europe.utils.red_crop_cap import get_capacity_limit_red_crop_cap
 
 from .biomass_route import BiomassRoute
 
@@ -45,3 +48,9 @@ class OilCropsToOilyBiomass(BiomassRoute):
             ),
         },
     ]
+
+    def _set_capacity_limit(self) -> Attribute:
+        """Unlimited; in scenario red_crop_cap capped at the vegetable oil use of
+        today's FAME capacity, shared by FAME, HVO_diesel and HVO_jet (see
+        zen_europe/utils/red_crop_cap.py)."""
+        return get_capacity_limit_red_crop_cap(self)

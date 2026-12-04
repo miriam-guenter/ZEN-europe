@@ -14,6 +14,7 @@ from zen_europe.datasets.datasets.technology.ethanol_sugar_beet_jrc import (
 from zen_europe.datasets.datasets.technology.technology_diffusion_mannhardt import (
     TechnologyDiffusionMannhardt,
 )
+from zen_europe.utils.red_crop_cap import get_capacity_limit_red_crop_cap
 
 if TYPE_CHECKING:
     from zen_creator.model import Model
@@ -176,3 +177,10 @@ class Ethanol1GSugar(ConversionTechnology):
             return self.max_diffusion_rate
         diffusion_rates = TechnologyDiffusionMannhardt(source_path=self.source_path)
         return diffusion_rates.get_max_diffusion_rate(self)
+
+    def _set_capacity_limit(self) -> Attribute:
+        """
+        Sets the capacity limit of ethanol_1G_sugar: unlimited, capped at today's
+        capacity in scenario red_crop_cap (see zen_europe/utils/red_crop_cap.py).
+        """
+        return get_capacity_limit_red_crop_cap(self)

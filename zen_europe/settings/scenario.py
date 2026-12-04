@@ -15,6 +15,8 @@ class ScenarioSettings(SettingsCategory):
     sensitivity_demand: bool = False
     sensitivity_discount_rate: bool = False
     sensitivity_biomass: bool = False
+    sensitivity_no_diffusion_rate: bool = False
     # restricted biomass potentials, see zen_europe/utils/biomass_sustainability.py
     sensitivity_biomass_sustainability: bool = False
-    sensitivity_no_diffusion_rate: bool = False
+    # RED cap on biofuels from food and feed crops, see zen_europe/utils/red_crop_cap.py
+    sensitivity_red_crop_cap: bool = False
