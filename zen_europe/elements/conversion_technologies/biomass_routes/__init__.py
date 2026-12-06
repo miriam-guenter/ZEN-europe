@@ -11,6 +11,8 @@ from .ethanol_residues_to_wet_biomass import EthanolResiduesToWetBiomass
 from .forestry_residues_to_solid_biomass import ForestryResiduesToSolidBiomass
 from .forestry_residues_to_woody_biomass import ForestryResiduesToWoodyBiomass
 from .glycerine_to_wet_biomass import GlycerineToWetBiomass
+from .imported_pellets_to_solid_biomass import ImportedPelletsToSolidBiomass
+from .imported_pellets_to_woody_biomass import ImportedPelletsToWoodyBiomass
 from .manure_to_wet_biomass import ManureToWetBiomass
 from .oil_crops_to_oily_biomass import OilCropsToOilyBiomass
 from .oilseed_meal_to_dry_biomass import OilseedMealToDryBiomass
@@ -27,6 +29,7 @@ from .src_crops_to_woody_biomass import SrcCropsToWoodyBiomass
 from .starch_crops_to_dry_biomass import StarchCropsToDryBiomass
 from .stemwood_to_solid_biomass import StemwoodToSolidBiomass
 from .stemwood_to_woody_biomass import StemwoodToWoodyBiomass
+from .waste_oils_to_oily_biomass import WasteOilsToOilyBiomass
 from .wet_biomass_to_biogas_feedstock import WetBiomassToBiogasFeedstock
 from .wet_biomass_to_biomass_slow_pyrolysis import WetBiomassToBiomassSlowPyrolysis
 
@@ -39,10 +42,12 @@ BIOMASS_ROUTE_TECHNOLOGIES = [
     AgriWasteToSolidBiomass,
     ResidualWasteToSolidBiomass,
     DigestateToSolidBiomass,
+    ImportedPelletsToSolidBiomass,
     # -> woody_biomass
     StemwoodToWoodyBiomass,
     ForestryResiduesToWoodyBiomass,
     SrcCropsToWoodyBiomass,
+    ImportedPelletsToWoodyBiomass,
     # -> dry_biomass
     StarchCropsToDryBiomass,
     PerennialGrassesToDryBiomass,
@@ -59,6 +64,7 @@ BIOMASS_ROUTE_TECHNOLOGIES = [
     PerennialGrassesToCellulosicBiomass,
     # -> oily_biomass
     OilCropsToOilyBiomass,
+    WasteOilsToOilyBiomass,
     # -> biomass_slow_pyrolysis (pool to pool)
     SolidBiomassToBiomassSlowPyrolysis,
     WetBiomassToBiomassSlowPyrolysis,

@@ -8,12 +8,12 @@ if TYPE_CHECKING:
 import pandas as pd
 from zen_creator.datasets.datasets.metadata import MetaData
 
-from zen_europe.datasets.datasets.carrier.enspreso_biomass import (
-    EnspresoBiomassAvailability,
+from zen_europe.datasets.datasets.carrier.biomass_availability import (
+    BiomassAvailability,
 )
 
 
-class MopoBiomassAvailability(EnspresoBiomassAvailability):
+class MopoBiomassAvailability(BiomassAvailability):
     """Dataset class for the Mopo biomass potential data.
 
     The biomass potentials of the Mopo Pan-European dataset were produced by

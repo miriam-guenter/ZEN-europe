@@ -1,28 +1,46 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar, cast
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
     from zen_creator.elements.carriers.carrier import Carrier
 
 import pandas as pd
-from zen_creator import Scenario
 from zen_creator.datasets.datasets.dataset import Dataset
 from zen_creator.datasets.datasets.metadata import MetaData
 from zen_creator.utils.attribute import Attribute, SourceInformation
 
+from zen_europe.datasets.datasets.carrier.biomass_availability import (
+    BiomassAvailability,
+)
 from zen_europe.datasets.datasets.financial.ECB import ECBInflation
 from zen_europe.utils.constants import Constants
 from zen_europe.utils.utils import interpolate_missing_years
 
 
-class EnspresoBiomass(Dataset[pd.DataFrame]):
-    """Dataset class for the ENSPRESO biomass data.
+def enspreso_metadata(name: str) -> MetaData:
+    """Metadata of the ENSPRESO biomass workbook."""
+    return MetaData(
+        name=name,
+        title="ENSPRESO - BIOMASS",
+        author=["Joint Research Centre (JRC)"],
+        publication="European Commission",
+        publication_year=2019,
+        url="https://data.jrc.ec.europa.eu/dataset/"
+        "74ed5a04-7d74-4807-9eab-b94774309d9f",
+    )
 
-    This class provides methods to extract biomass availability and price
-    """
+
+def enspreso_path(source_path: Path | str | None) -> Path:
+    """Path of the ENSPRESO biomass workbook."""
+    if source_path is None:
+        raise ValueError("source_path must be set to load the dataset.")
+    return Path(source_path) / "02-carrier" / "biomass" / "ENSPRESO_BIOMASS.xlsx"
+
+
+class EnspresoBiomass(Dataset[pd.DataFrame]):
+    """Dataset class for the ENSPRESO biomass data (base of the price dataset)."""
 
     name = "enspreso_biomass"
 
@@ -30,274 +48,30 @@ class EnspresoBiomass(Dataset[pd.DataFrame]):
         super().__init__(source_path=source_path)
 
     def _set_metadata(self) -> MetaData:
-        return MetaData(
-            name=self.name,
-            title="ENSPRESO - BIOMASS",
-            author=["Joint Research Centre (JRC)"],
-            publication="European Commission",
-            publication_year=2019,
-            url="https://data.jrc.ec.europa.eu/dataset/"
-            "74ed5a04-7d74-4807-9eab-b94774309d9f",
-        )
+        return enspreso_metadata(self.name)
 
     def _set_path(self) -> Path:
-        if self.source_path is None:
-            raise ValueError("source_path must be set to load the dataset.")
-        return self.source_path / "02-carrier" / "biomass" / "ENSPRESO_BIOMASS.xlsx"
+        return enspreso_path(self.source_path)
 
 
-class EnspresoBiomassAvailability(EnspresoBiomass):
-    """Dataset class for the ENSPRESO biomass potential data.
-
-    This class inherits from EnspresoBiomass and
-    provides methods to extract biomass availability"""
+class EnspresoBiomassAvailability(BiomassAvailability):
+    """Dataset class for the ENSPRESO biomass potentials (sheet "ENER - NUTS0
+    EnergyCom"): ENSPRESO energy-commodity codes, scenarios ENS_Low/Med/High."""
 
     name = "enspreso_biomass_availability"
-    # source named in the attribute descriptions
     _source_label: ClassVar[str] = "ENSPRESO NUTS0 energy commodity potentials"
 
     def __init__(self, source_path: Path | str | None):
         super().__init__(source_path=source_path)
 
+    def _set_metadata(self) -> MetaData:
+        return enspreso_metadata(self.name)
+
+    def _set_path(self) -> Path:
+        return enspreso_path(self.source_path)
+
     def _set_data(self) -> pd.DataFrame:
         return pd.read_excel(self.path, sheet_name="ENER - NUTS0 EnergyCom")
-
-    # -------- methods ------------------------
-
-    def get_availability_import(
-        self, element: Carrier, biomass_types: list[str], scenario: str = "ENS_Med",
-        shares: dict[str, float] | None = None,
-    ) -> Attribute:
-        """
-        Compute the import availability of a biomass carrier from ENSPRESO potentials.
-
-        Filters the ENSPRESO NUTS0 energy-commodity potentials to the given
-        scenario and energy-commodity codes, converts to GW, and derives the
-        reference-year value per node plus its yearly variation relative to
-        that reference year.
-
-        :param element: The Carrier element for which to compute the import
-        availability.
-        :param biomass_types:
-            List of biomass energy-commodity codes to filter the ENSPRESO data.
-        :param scenario: The scenario for which to compute the import availability.
-        :param shares: Optional share of each energy-commodity code assigned to
-            this carrier (see `_get_availability_import`).
-        
-        Returns:
-            Attribute: the element's `availability_import` attribute, updated
-                with the computed data.
-        """
-        reference_year_values, yearly_variation = self._compute_availability_import(
-            element=element, biomass_types=biomass_types, scenario=scenario, shares=shares
-        )
-
-        source = SourceInformation(
-            description=(
-                f"Biomass import availability derived from {self._source_label} "
-                f"{biomass_types}, scenario '{scenario}'. "
-                "Values are converted from PJ/a to GW and interpolated to fill "
-                "missing years; the yearly variation is expressed relative to "
-                "the reference year."
-            ),
-            metadata=self.metadata,
-        )
-        return element.availability_import.set_data(
-            source=source,
-            df=reference_year_values,
-            unit="GW",
-            yearly_variations_df=yearly_variation,
-        )
-
-    def get_availability_import_scenario(
-        self,
-        element: Carrier,
-        biomass_types: list[str],
-        name: str,
-        ens_scenario: str,
-        suffix: str,
-        shares: dict[str, float] | None = None,
-        factor: float = 1.0,
-    ) -> Scenario:
-        """
-        Build a scenario variation of the import availability for a
-        different ENSPRESO scenario, e.g. for a biomass sensitivity analysis.
-
-        :param element: The Carrier element for which to compute the availability.
-        :param biomass_types:
-            List of biomass energy-commodity codes to filter the ENSPRESO data.
-        :param name: The name of the scenario, e.g. 'biomass_low'.
-        :param ens_scenario: The ENSPRESO scenario to read, e.g. 'ENS_Low'.
-        :param suffix: Suffix of the generated files, e.g. 'low'.
-        :param factor: Factor on the potential of `ens_scenario`, e.g. 0.5 to
-            keep half of it. The yearly variation is unchanged.
-
-        Returns:
-            Scenario: Variation of `availability_import` for this ENSPRESO
-                scenario.
-        """
-        reference_year_values, yearly_variation = self._compute_availability_import(
-            element=element, biomass_types=biomass_types, scenario=ens_scenario, shares=shares
-        )
-        reference_year_values = reference_year_values * factor
-        return Scenario(
-            name,
-            suffix=suffix,
-            df=reference_year_values,
-            yearly_variations_df=yearly_variation,
-        )
-
-    def _compute_availability_import(
-        self, element: Carrier, biomass_types: list[str], scenario: str,
-        shares: dict[str, float] | None = None
-    ) -> tuple[pd.Series, pd.DataFrame]:
-        """
-        Compute the reference-year import availability and its yearly
-        variation from ENSPRESO potentials.
-
-        :param element: The Carrier element for which to compute the availability.
-        :param biomass_types:
-            List of biomass energy-commodity codes to filter the ENSPRESO data.
-        :param scenario: The ENSPRESO scenario to read, e.g. 'ENS_Med'.
-
-        Returns:
-            tuple: The reference-year import availability (GW) per node, and
-                its yearly variation relative to that reference year.
-        """
-        potential = self._get_availability_import(
-            biomass_types=biomass_types, scenario=scenario, shares=shares
-        )
-        potential = potential.groupby(["NUTS0", "Year"]).sum()["Value"].unstack()
-        potential = (
-            potential / Constants.GJ_PER_MWH * 1000 / Constants.HOURS_PER_YEAR
-        )  # PJ/a -> GW
-        potential = interpolate_missing_years(potential)
-
-        nodes = pd.Index(element.model.config.system.set_nodes)
-        common_nodes = nodes.intersection(potential.index)
-        potential = potential.loc[common_nodes].sort_index()
-        potential.index.name = "node"
-
-        reference_year = element.settings.time.reference_year
-        potential = potential.loc[:, reference_year:]
-        yearly_variation = potential.div(potential[reference_year], axis=0)
-        reference_year_values = potential[reference_year]
-        reference_year_values.name = "availability_import"
-
-        return reference_year_values, yearly_variation
-
-    def get_availability_import_yearly(
-        self, element: Carrier, biomass_types: list[str], scenario: str = "ENS_Med",
-        shares: dict[str, float] | None = None,
-    ) -> Attribute:
-        """
-        Compute the yearly import availability of a biomass carrier from ENSPRESO
-        potentials.
-
-        Filters the ENSPRESO NUTS0 energy-commodity potentials to the given
-        scenario and energy-commodity codes, converts to GWh
-
-        :param element: The Carrier element for which to compute the import
-        availability.
-        :param biomass_types:
-            List of biomass energy-commodity codes to filter the ENSPRESO data.
-        :param scenario: The scenario for which to compute the import availability.
-
-        Returns:
-            Attribute: the element's `availability_import` attribute, updated
-                with the computed data.
-        """
-        potential = self._compute_availability_import_yearly(
-            element=element, biomass_types=biomass_types, scenario=scenario,
-            shares=shares,
-        )
-        source = SourceInformation(
-            description=(
-                f"Annual biomass import availability derived from {self._source_label} "
-                f"{biomass_types}, scenario '{scenario}'. "
-                "Values are converted from PJ/a to GWh and interpolated to fill "
-                "missing years."
-            ),
-            metadata=self.metadata,
-        )
-        return element.availability_import_yearly.set_data(
-            source=source,
-            default_value=0.0,  # nodes without data get no biomass, not unlimited
-            df=potential,
-            unit="GWh",
-        )
-
-    def get_availability_import_yearly_scenario(
-        self,
-        element: Carrier,
-        biomass_types: list[str],
-        name: str,
-        ens_scenario: str,
-        suffix: str,
-        shares: dict[str, float] | None = None,
-        factor: float = 1.0,
-    ) -> Scenario:
-        """
-        Build a scenario variation of the yearly import availability, see
-        `get_availability_import_scenario`.
-        """
-        potential = self._compute_availability_import_yearly(
-            element=element, biomass_types=biomass_types, scenario=ens_scenario,
-            shares=shares,
-        )
-        return Scenario(name, suffix=suffix, df=potential * factor)
-
-    def _compute_availability_import_yearly(
-        self, element: Carrier, biomass_types: list[str], scenario: str,
-        shares: dict[str, float] | None = None,
-    ) -> pd.DataFrame:
-        """Return the yearly import availability (GWh), one row per year and one
-        column per node."""
-        potential = self._get_availability_import(
-            biomass_types=biomass_types, scenario=scenario, shares=shares
-        )
-        potential = potential.groupby(["NUTS0", "Year"]).sum()["Value"].unstack()
-        potential = potential / Constants.GJ_PER_MWH * 1000  # PJ/a -> GWh
-        potential = interpolate_missing_years(potential)
-
-        nodes = pd.Index(element.model.config.system.set_nodes)
-        common_nodes = nodes.intersection(potential.index)
-        potential = potential.loc[common_nodes].sort_index()
-
-        reference_year = element.settings.time.reference_year
-        potential = potential.loc[:, reference_year:].T
-        potential.index.name = "year"
-        return potential
-
-    def _get_availability_import(
-        self, biomass_types: list[str], scenario: str = "ENS_Med",
-        shares: dict[str, float] | None = None
-    ) -> pd.DataFrame:
-        """
-        Compute the import availability of a biomass carrier from ENSPRESO potentials.
-
-        Filters the ENSPRESO NUTS0 energy-commodity potentials to the given
-        scenario and energy-commodity codes.
-
-        :param biomass_types:
-            List of biomass energy-commodity codes to filter the ENSPRESO data.
-        :param scenario: The scenario for which to compute the import availability.
-        :param shares: 
-            Optional share of each energy-commodity code assigned to
-            this carrier, for codes that are split across several carriers. Codes not in
-            `shares` are fully assigned.
-        Returns:
-            potential: DataFrame with the availability of biomass per node and year.
-        """
-        potential = self.data[
-            (self.data["Scenario"] == scenario)
-            & (self.data["Energy Commodity"].isin(biomass_types))
-        ].copy()
-        if shares:
-            potential["Value"] *= (
-                potential["Energy Commodity"].map(shares).fillna(1.0)
-            )
-        return potential
 
 
 class EnspresoBiomassPrice(EnspresoBiomass):

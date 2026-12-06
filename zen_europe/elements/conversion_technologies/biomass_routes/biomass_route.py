@@ -5,10 +5,9 @@ from typing import TYPE_CHECKING, ClassVar
 if TYPE_CHECKING:
     from zen_creator.model import Model
 
-from zen_creator import AssumptionInformation, Attribute, ConversionTechnology
+from zen_creator import AssumptionInformation, Attribute, ConversionTechnology, Scenario
 
 from zen_europe.datasets.datasets.financial.ECB import ECBInflation
-
 
 class BiomassRoute(ConversionTechnology):
     """Dummy technology that routes a biomass feedstock into a dummy carrier
@@ -41,6 +40,9 @@ class BiomassRoute(ConversionTechnology):
     byproducts: ClassVar[dict[str, float]] = {}
     # Source of feedstock_per_pool and byproducts (if not 1:1)
     conversion_description: ClassVar[str] = ""
+    # Routes of feedstocks that are not biomass feedstocks (e.g. pulpwood) are
+    # switched off in the no-biomass scenario (max_load 0)
+    blocked_without_biomass: ClassVar[bool] = False
 
     def __init__(self, model: Model, power_unit: str = "MW"):
         super().__init__(model=model, power_unit=power_unit)
@@ -122,6 +124,27 @@ class BiomassRoute(ConversionTechnology):
             ),
         )
         return attr
+
+    def _set_max_load(self) -> Attribute:
+        """Max load 1; 0 in the no-biomass scenario for `blocked_without_biomass`
+        routes, so no biomass reaches the pools from outside the feedstocks."""
+        if not (
+            self.blocked_without_biomass
+            and self.settings.scenario.sensitivity_biomass_sustainability
+        ):
+            return self.max_load
+        attr = self.max_load
+        return attr.set_data(
+            default_value=1,
+            unit="1",
+            source=AssumptionInformation(
+                description=(
+                    f"Not limited (1); 0 in scenario bio_none, where no "
+                    "biomass is available for energy."
+                )
+            ),
+            scenarios=Scenario("bio_none", default_value=0, suffix="bio_none"),
+        )
 
     def _set_lifetime(self) -> Attribute:
         attr = self.lifetime

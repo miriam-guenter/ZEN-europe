@@ -15,6 +15,7 @@ from .manual_steel_demand import (
     TradeEconomics,
     WorldSteelInFigures2025,
 )
+from .biomass_scenarios import BiomassScenarioAvailability
 from .rehfeldt2017 import Rehfeldt2017
 from .wolf2017 import Wolf2017
 
@@ -22,6 +23,7 @@ __all__ = [
     "EnspresoBiomassAvailability",
     "EnspresoBiomassPrice",
     "MopoBiomassAvailability",
+    "BiomassScenarioAvailability",
     "IFA",
     "BritishGeologicalSurvey",
     "Eurofer",
