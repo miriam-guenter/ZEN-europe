@@ -9,9 +9,6 @@ from zen_europe.datasets.dataset_collections.technology_cost_database import (
     TechnologyCostDatabase,
 )
 from zen_europe.datasets.datasets.financial.dea import DEA
-from zen_europe.datasets.dataset_collections.technology_diffusion import (
-    TechnologyDiffusion,
-)
 
 if TYPE_CHECKING:
     from zen_creator.model import Model
@@ -161,14 +158,3 @@ class FAME(ConversionTechnology):
             ),
         )
         return attr
-
-    def _set_max_diffusion_rate(self) -> Attribute:
-        """
-        Sets the maximum diffusion rate of FAME.
-        """
-        if not self.settings.investment.use_diffusion_rates:
-            return self.max_diffusion_rate
-        diffusion_rates = TechnologyDiffusion(
-            settings=self.settings, source_path=self.source_path
-        )
-        return diffusion_rates.get_max_diffusion_rate(self, proxy_technology="thermal")
