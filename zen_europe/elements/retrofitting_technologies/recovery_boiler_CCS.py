@@ -18,8 +18,8 @@ from zen_europe.datasets.dataset_collections.technology_cost_database import (
 from zen_europe.datasets.datasets.technology.IOGP_carbon_storage_projects import (
     IOGPCarbonStorageProjects,
 )
-from zen_europe.datasets.datasets.technology.technology_diffusion_mannhardt import (
-    TechnologyDiffusionMannhardt,
+from zen_europe.datasets.dataset_collections.technology_diffusion import (
+    TechnologyDiffusion,
 )
 
 if TYPE_CHECKING:
@@ -33,10 +33,9 @@ class RecoveryBoilerCCS(RetrofittingTechnology):
     name: str = "recovery_boiler_CCS"
     base_technology_name: str = "recovery_boiler"
     sector: ClassVar[str] = "paper"
-    # costs, lifetime, construction time and diffusion of the DEA post-combustion
-    # capture unit, as for glass and ceramic
+    # costs, lifetime and construction time of the DEA post-combustion capture
+    # unit, as for glass and ceramic
     cost_proxy: ClassVar[str] = "cement_post_comb"
-    diffusion_proxy: ClassVar[str] = "cement_post_comb"
 
     def __init__(self, model: Model, power_unit: str = "tCO2/h"):
         super().__init__(model=model, power_unit=power_unit)
@@ -139,12 +138,13 @@ class RecoveryBoilerCCS(RetrofittingTechnology):
         )
 
     def _set_max_diffusion_rate(self) -> Attribute:
-        """Max diffusion rate of cement_post_comb."""
+        """Max diffusion rate of the thermal plants, as for cement_post_comb."""
         if not self.settings.investment.use_diffusion_rates:
             return self.max_diffusion_rate
-        return TechnologyDiffusionMannhardt(
-            source_path=self.source_path
-        ).get_max_diffusion_rate(self, proxy_element_name=self.diffusion_proxy)
+        diffusion_rates = TechnologyDiffusion(
+            settings=self.settings, source_path=self.source_path
+        )
+        return diffusion_rates.get_max_diffusion_rate(self, proxy_technology="thermal")
 
     @property
     def _paper(self) -> PaperProductionData:

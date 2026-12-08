@@ -41,6 +41,7 @@ from .glass_production import GlassProduction
 from .H2_DRI import H2_DRI
 from .haber_bosch import HaberBosch
 from .hard_coal_boiler_DH import HardCoalBoilerDH
+from .hard_coal_CHP import HardCoalCHP
 from .hard_coal_plant import HardCoalPlant
 from .HDT_BET import HDT_BET
 from .HDT_diesel import HDT_diesel
@@ -61,6 +62,7 @@ from .heat_pump_industry_150_200_water import HeatPumpIndustry150200Water
 from .hydrogen_FC_ship import HydrogenFCShip
 from .ICE_diesel import ICE_diesel
 from .ICE_petrol import ICE_petrol
+from .lignite_CHP import LigniteCHP
 from .lignite_coal_plant import LigniteCoalPlant
 from .lng_terminal import LNGTerminal
 from .methanation import Methanation
@@ -74,12 +76,14 @@ from .methanol_to_kerosene import MethanolToKerosene
 from .natural_gas_boiler import NaturalGasBoiler
 from .natural_gas_boiler_DH import NaturalGasBoilerDH
 from .natural_gas_boiler_industry import NaturalGasBoilerIndustry
+from .natural_gas_CHP import NaturalGasCHP
 from .natural_gas_turbine import NaturalGasTurbine
 from .NG_DRI import NG_DRI
 from .nuclear import Nuclear
 from .oil_boiler import OilBoiler
 from .oil_boiler_DH import OilBoilerDH
 from .oil_boiler_industry import OilBoilerIndustry
+from .oil_CHP import OilCHP
 from .oil_plant import OilPlant
 from .oil_to_diesel_conversion import OilToDieselConversion
 from .oil_to_gasoline_conversion import OilToGasolineConversion
@@ -90,7 +94,8 @@ from .olefin_from_methanol import OlefinFromMethanol
 from .olefin_from_naphtha import OlefinFromNaphtha
 from .lignin_extraction import LigninExtraction
 from .paper_production import PaperProduction
-from .photovoltaics import Photovoltaics
+from .photovoltaics_rooftop import PhotovoltaicsRooftop
+from .photovoltaics_utility import PhotovoltaicsUtility
 from .pulp_production import PulpProduction
 from .pulp_production_recycled import PulpProductionRecycled
 from .recovery_boiler import RecoveryBoiler
@@ -102,13 +107,15 @@ from .run_of_river_hydro import RunOfRiverHydro
 from .SMR import SMR
 from .waste_boiler_DH import WasteBoilerDH
 from .waste_boiler_industry import WasteBoilerIndustry
+from .waste_CHP import WasteCHP
 from .waste_heat_integration_DH import WasteHeatIntegrationDH
 from .waste_plant import WastePlant
 from .wind_offshore import WindOffshore
 from .wind_onshore import WindOnshore
 
 __all__ = [
-    "Photovoltaics",
+    "PhotovoltaicsUtility",
+    "PhotovoltaicsRooftop",
     "DistrictHeatingGrid",
     "WindOffshore",
     "WindOnshore",
@@ -130,6 +137,11 @@ __all__ = [
     "ElectrodeBoiler",
     "NaturalGasBoilerDH",
     "HardCoalBoilerDH",
+    "HardCoalCHP",
+    "LigniteCHP",
+    "NaturalGasCHP",
+    "OilCHP",
+    "WasteCHP",
     "OilBoilerDH",
     "BiomassBoilerDH",
     "ElectrodeBoilerDH",

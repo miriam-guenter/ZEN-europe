@@ -11,10 +11,12 @@ from .recovery_boiler_CCS import RecoveryBoilerCCS
 from .hydrogen_to_cement_fuel import HydrogenToCementFuel
 from .hydrogen_to_ceramic_fuel import HydrogenToCeramicFuel
 from .hydrogen_to_glass_fuel import HydrogenToGlassFuel
+from .natural_gas_to_cement_fuel import NaturalGasToCementFuel
 from .natural_gas_to_ceramic_fuel import NaturalGasToCeramicFuel
 from .natural_gas_to_glass_fuel import NaturalGasToGlassFuel
 from .natural_gas_turbine_CCS import NaturalGasTurbineCCS
 from .NG_DRI_CCS import NG_DRI_CCS
+from .oil_to_cement_fuel import OilToCementFuel
 from .SMR_CCS import SMR_CCS
 from .waste_to_cement_fuel import WasteToCementFuel
 from .biogas_upgrading_CCS import BiogasUpgradingCCS
@@ -51,4 +53,6 @@ __all__ = [
     "NaturalGasToCeramicFuel",
     "HydrogenToCeramicFuel",
     "ElectricityToCeramicFuel",
+    "OilToCementFuel",
+    "NaturalGasToCementFuel",
 ]
