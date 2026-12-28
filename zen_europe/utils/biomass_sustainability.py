@@ -1,25 +1,30 @@
 """Biomass scenarios of the potentials of the biomass feedstocks.
 
-The scenarios are switched on together by
-`ScenarioSettings.sensitivity_biomass_sustainability` and run by ZEN-garden next
-to the default scenario (ENSPRESO ENS_Med; Mopo for biowaste; Concawe and EFPRA
-for waste oils and imported pellets, with imports held at the 2020 level).
+The default potential of every biomass feedstock is scenario S1 (business as
+usual) of BiomassScenarioAvailability
+(data/raw_data/02-carrier/biomass/biomass_potentials.csv). The scenarios below
+are switched on together by `ScenarioSettings.sensitivity_biomass_sustainability`
+and run by ZEN-garden next to the default.
 
-The potentials of S1-S4 are computed in zen_europe/utils/biomass_potentials.py
-from the ENSPRESO technical potential and the factors in
-data/raw_data/02-carrier/biomass/biomass_scenarios.xlsx (sheet 'Factors', every
-value with its source):
+The potentials are computed outside ZEN-europe (thesis folder
+``Sustainable_Biomass/factor_method``): a technical potential T from ENSPRESO and
+five factors per feedstock group, country and year::
 
-    potential = technical potential x f_sus x f_use (+ imports)
+    P_sus    = T x E x L x P       ecological extraction limit, land, policy
+    P_energy = P_sus x (1 - C)     minus cascading / material use
+    P        = M x P_energy        collection / mobilisation
 
-- ``bio_s1_current``: current trajectory. RED III rules as in force, today's
-  material uses, food & feed crops kept; imports held at the 2020 level.
-- ``bio_s2_security``: energy security. High mobilisation, little competition
-  from materials, food & feed crops phased out 2030-2050; Concawe imports.
-- ``bio_s3_materials``: materials first. Cascading use of straw and wood, food &
-  feed crops phased out by 2030; only UCO imported.
-- ``bio_s4_nature``: nature first. Lower harvests for the carbon sink, half the
-  energy-crop land, no food & feed crops after 2030; no imports.
+- default (S1): business as usual. Today's collection and mobilisation held
+  constant, sustainability limits from the literature, RED III crop cap, no new
+  energy crops; imports at the 2020 level.
+- ``bio_s2_security``: energy security. ENSPRESO Med with higher removal, harvest
+  and mobilisation, food and feed crops without cap, more energy crops; imports
+  grow with Concawe.
+- ``bio_s3_materials``: materials & carbon sink. Materials first, forest harvest
+  at the reference level, low residue extraction; no food and feed crops, no
+  imports.
+- ``bio_s4_ancillary``: S3 without stemwood and energy crops, a quarter of the
+  manure left on fields (ancillary biomass after Wu et al. 2023).
 - ``bio_none``: every biomass feedstock is zero, and the pulpwood that the paper
   sector does not use cannot go into the biomass pools either
   (see BiomassRoute.blocked_without_biomass).
@@ -36,8 +41,8 @@ class BiomassScenario:
 
     Attributes:
         name: Scenario name in ZEN-garden, also used as the file suffix.
-        potentials: Scenario in biomass_scenarios.xlsx (a column set on sheet
-            'Factors') the potentials are read from.
+        potentials: Scenario in biomass_potentials.csv (column 'Scenario') the
+            potentials are read from.
         factor: Factor on every potential (0 for no biomass).
     """
 
@@ -46,10 +51,12 @@ class BiomassScenario:
     factor: float = 1.0
 
 
+# scenario S1 of biomass_potentials.csv is the default potential, see BiomassFeedstock
+DEFAULT_POTENTIALS = "S1"
+
 BIOMASS_SCENARIOS: tuple[BiomassScenario, ...] = (
-    BiomassScenario(name="bio_s1_current", potentials="S1"),
     BiomassScenario(name="bio_s2_security", potentials="S2"),
     BiomassScenario(name="bio_s3_materials", potentials="S3"),
-    BiomassScenario(name="bio_s4_nature", potentials="S4"),
-    BiomassScenario(name="bio_none", potentials="S1", factor=0.0),
+    BiomassScenario(name="bio_s4_ancillary", potentials="S4"),
+    BiomassScenario(name="bio_none", potentials=DEFAULT_POTENTIALS, factor=0.0),
 )

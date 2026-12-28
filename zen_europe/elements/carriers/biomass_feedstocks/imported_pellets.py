@@ -6,10 +6,6 @@ from zen_creator import SourceInformation
 from zen_creator.datasets.datasets.metadata import MetaData
 from zen_creator.utils.attribute import Attribute
 
-from zen_europe.datasets.datasets.carrier.biomass_scenarios import (
-    BiomassScenarioAvailability,
-)
-
 from .biomass_feedstock import BiomassFeedstock
 
 
@@ -17,17 +13,13 @@ class ImportedPellets(BiomassFeedstock):
     """Pellets imported from outside Europe: wood pellets and pellets from
     agricultural residues, routed into solid_biomass and woody_biomass.
 
-    The potential is the Concawe import potential (EU27+UK) of both pellet
-    streams, distributed to countries in proportion to the technical potential
-    of stemwood (wood pellets) and straw (residue pellets), code IMP_PELLETS in
-    BiomassScenarioAvailability. By default, imports are held at the 2020 level
-    (sheet 'Import scenarios' of biomass_scenarios.xlsx)."""
+    The potential is code IMP_PELLETS in BiomassScenarioAvailability: today's
+    Eurostat net imports of solid biofuels, distributed to the net-importing
+    countries and scaled per scenario (S1: held at the 2020 level)."""
 
     name: str = "imported_pellets"
     _biomass_types = ["IMP_PELLETS"]
-    _availability_dataset = BiomassScenarioAvailability
-    _default_scenario = "default"
-    _has_ens_levels = False
+    _ens_levels_dataset = None
 
     # industrial wood pellets, 90-day spot, cif NWE: 40.24 USD/MWh at 1.03 USD/EUR
     PRICE_PER_MWH: ClassVar[float] = 40.24 / 1.03  # EUR/MWh

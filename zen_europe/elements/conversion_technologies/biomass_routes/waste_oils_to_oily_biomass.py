@@ -2,7 +2,7 @@ from .biomass_route import BiomassRoute
 
 
 class WasteOilsToOilyBiomass(BiomassRoute):
-    """Route of waste oils and fats (UCO, animal fats) into oily_biomass, 1:1.
+    """Route of waste oils (UCO) into oily_biomass, 1:1.
     Their pretreatment (filtering, and for FAME the esterification of free
     fatty acids) is not modelled."""
 

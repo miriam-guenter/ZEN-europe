@@ -21,26 +21,32 @@ from zen_europe.datasets.datasets.carrier.enspreso_biomass import (
     EnspresoBiomassPrice,
 )
 from zen_europe.datasets.datasets.financial.ECB import ECBInflation
-from zen_europe.utils.biomass_sustainability import BIOMASS_SCENARIOS
+from zen_europe.utils.biomass_sustainability import (
+    BIOMASS_SCENARIOS,
+    DEFAULT_POTENTIALS,
+)
+
+# (dataset class, scenario name, dataset scenario, file suffix, factor)
+Variation = tuple[type[BiomassAvailability], str, str, str, float]
 
 
 class BiomassFeedstock(Carrier):
-    """Base class for primary biomass feedstocks with ENSPRESO potentials and
-    prices. Subclasses only set `name`, `_biomass_types` and, if needed,
-    `_biomass_shares` / `_price_types`, and `_availability_dataset` /
-    `_default_scenario` for potentials that do not come from ENSPRESO.
+    """Base class for primary biomass feedstocks with ENSPRESO prices. Subclasses
+    only set `name`, `_biomass_types` and, if needed, `_biomass_shares` /
+    `_price_types` and `_ens_levels_dataset`.
 
-    Default potential: `_default_scenario` of `_availability_dataset` (ENSPRESO
-    ENS_Med). With `sensitivity_biomass_sustainability`, the biomass scenarios
-    (S1-S4, no biomass) are added from BiomassScenarioAvailability, see
-    zen_europe/utils/biomass_sustainability.py."""
+    Default potential: scenario S1 (business as usual) of
+    BiomassScenarioAvailability. With `sensitivity_biomass_sustainability`, the
+    biomass scenarios (S2-S4, no biomass) are added from the same dataset, see
+    zen_europe/utils/biomass_sustainability.py. With `sensitivity_biomass`, the
+    ENSPRESO levels ENS_Low and ENS_High of `_ens_levels_dataset` are added."""
 
     name: str = "biomass_feedstock"
     # intermediate base class: adds no folder level to the output path
     subpath: ClassVar[str] = ""
 
-    # energy-commodity codes belonging to this feedstock (ENSPRESO codes, or the
-    # codes of the dataset in `_availability_dataset`)
+    # energy-commodity codes belonging to this feedstock (ENSPRESO codes, 5112 for
+    # Mopo biowaste, UCO, IMP_UCO and IMP_PELLETS)
     _biomass_types: ClassVar[list[str]] = []
     # share of a code assigned to this feedstock, for codes split across carriers
     _biomass_shares: ClassVar[dict[str, float]] = {}
@@ -48,11 +54,13 @@ class BiomassFeedstock(Carrier):
     _price_types: ClassVar[list[str] | None] = None
     # dataset and scenario of the default potential
     _availability_dataset: ClassVar[type[BiomassAvailability]] = (
+        BiomassScenarioAvailability
+    )
+    _default_scenario: ClassVar[str] = DEFAULT_POTENTIALS
+    # dataset with ENS_Low/ENS_High for `sensitivity_biomass`; None: no such levels
+    _ens_levels_dataset: ClassVar[type[BiomassAvailability] | None] = (
         EnspresoBiomassAvailability
     )
-    _default_scenario: ClassVar[str] = "ENS_Med"
-    # whether the dataset has ENS_Low/ENS_High for `sensitivity_biomass`
-    _has_ens_levels: ClassVar[bool] = True
 
     def __init__(self, model: Model, power_unit: str = "MW"):
         super().__init__(model=model, power_unit=power_unit)
@@ -60,19 +68,20 @@ class BiomassFeedstock(Carrier):
         self.get_inflation_rate = ecb.get_inflation_rate
 
     # ---------------------------------------------------------------- scenarios
-    def _scenario_variations(self) -> list[tuple[type, str, str, str, float]]:
+    def _scenario_variations(self) -> list[Variation]:
         """Scenario variations of the potential:
         (dataset class, scenario name, dataset scenario, file suffix, factor)."""
-        variations = []
+        variations: list[Variation] = []
         if self.settings.scenario.sensitivity_biomass_sustainability:
             variations += [
                 (BiomassScenarioAvailability, s.name, s.potentials, s.name, s.factor)
                 for s in BIOMASS_SCENARIOS
             ]
-        if self.settings.scenario.sensitivity_biomass and self._has_ens_levels:
+        levels = self._ens_levels_dataset
+        if self.settings.scenario.sensitivity_biomass and levels is not None:
             variations += [
-                (self._availability_dataset, "biomass_low", "ENS_Low", "low", 1.0),
-                (self._availability_dataset, "biomass_high", "ENS_High", "high", 1.0),
+                (levels, "biomass_low", "ENS_Low", "low", 1.0),
+                (levels, "biomass_high", "ENS_High", "high", 1.0),
             ]
         return variations
 
@@ -104,7 +113,9 @@ class BiomassFeedstock(Carrier):
                     suffix=suffix,
                     factor=factor,
                 )
-                for dataset, name, scenario, suffix, factor in self._scenario_variations()
+                for dataset, name, scenario, suffix, factor in (
+                    self._scenario_variations()
+                )
             ]
         )
         return attr
@@ -113,7 +124,9 @@ class BiomassFeedstock(Carrier):
         """Return the yearly import availability (default and scenarios)."""
         if not self.settings.availability.annual_cap_biomass_import:
             return self.availability_import_yearly
-        attr = self._availability_dataset(self.source_path).get_availability_import_yearly(
+        attr = self._availability_dataset(
+            self.source_path
+        ).get_availability_import_yearly(
             element=self,
             biomass_types=self._biomass_types,
             shares=self._biomass_shares,
@@ -130,7 +143,9 @@ class BiomassFeedstock(Carrier):
                     suffix=suffix,
                     factor=factor,
                 )
-                for dataset, name, scenario, suffix, factor in self._scenario_variations()
+                for dataset, name, scenario, suffix, factor in (
+                    self._scenario_variations()
+                )
             ]
         )
         return attr

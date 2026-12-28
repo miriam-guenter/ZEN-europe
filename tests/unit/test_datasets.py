@@ -41,7 +41,7 @@ def test_all_datasets_cite_a_url_or_doi() -> None:
 
 
 # the currency and inflation conversion that every cost source needs
-ALLOWED_DATASET_IMPORTS = {"ECBInflation", "ECBDollar2Euro"}
+ALLOWED_DATASET_IMPORTS = {"ECBInflation", "ECBDollar2Euro", "BiomassAvailability"}
 
 
 def test_datasets_do_not_import_other_datasets() -> None:
@@ -111,3 +111,34 @@ def test_all_exported_datasets_are_dataset_classes() -> None:
 #                 f"Dataset class {dataset_cls.__name__} does not behave as a "
 #                 "singleton. Two instances were created."
 #             )
+
+
+def test_biomass_scenario_availability_covers_scenarios_and_codes() -> None:
+    """The factor-method potentials hold every scenario that the biomass scenarios
+    and feedstocks read, and every code of the feedstocks."""
+    import zen_europe.elements.carriers.biomass_feedstocks as feedstocks
+    from zen_europe.datasets.datasets.carrier.biomass_scenarios import (
+        BiomassScenarioAvailability,
+    )
+    from zen_europe.elements.carriers.biomass_feedstocks.biomass_feedstock import (
+        BiomassFeedstock,
+    )
+    from zen_europe.utils.biomass_sustainability import BIOMASS_SCENARIOS
+
+    raw_data = Path(__file__).parents[2] / "data" / "raw_data"
+    data = BiomassScenarioAvailability(raw_data).data
+
+    assert list(data.columns) == BiomassScenarioAvailability.COLUMNS
+    scenarios = set(data["Scenario"])
+    assert {s.potentials for s in BIOMASS_SCENARIOS} <= scenarios
+    classes = [
+        c
+        for c in vars(feedstocks).values()
+        if inspect.isclass(c) and issubclass(c, BiomassFeedstock) and c._biomass_types
+    ]
+    assert len(classes) >= 14
+    for feedstock in classes:
+        assert feedstock._default_scenario in scenarios
+        assert set(feedstock._biomass_types) <= set(data["Energy Commodity"])
+    assert "5112" in set(data["Energy Commodity"])  # codes are read as strings
+    assert (data["Value"] >= 0).all()
