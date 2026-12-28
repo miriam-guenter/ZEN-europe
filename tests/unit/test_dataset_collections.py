@@ -85,3 +85,37 @@ def test_all_exported_dataset_collections_are_collection_classes() -> None:
 #         assert isinstance(first, collection_cls)
 #         assert first is second
 #         assert collection_cls.name
+
+
+def test_biomass_potentials_cover_scenarios_and_codes() -> None:
+    """BiomassPotentials holds every scenario that the biomass scenarios and
+    feedstocks read and every code of the feedstocks, and its 2020 potential of
+    S1 is today's use."""
+    import zen_europe.elements.carriers.biomass_feedstocks as feedstocks
+    from zen_europe.datasets.dataset_collections.biomass_potentials import (
+        BiomassPotentials,
+    )
+    from zen_europe.datasets.datasets.carrier.biomass_factors import BiomassFactors
+    from zen_europe.elements.carriers.biomass_feedstocks.biomass_feedstock import (
+        BiomassFeedstock,
+    )
+    from zen_europe.utils.biomass_sustainability import BIOMASS_SCENARIOS
+
+    raw_data = Path(__file__).parents[2] / "data" / "raw_data"
+    data = BiomassPotentials(raw_data)._potential_table()
+
+    scenarios = set(data["Scenario"])
+    assert {s.potentials for s in BIOMASS_SCENARIOS} <= scenarios
+    classes = [
+        c
+        for c in vars(feedstocks).values()
+        if inspect.isclass(c) and issubclass(c, BiomassFeedstock) and c._biomass_types
+    ]
+    assert len(classes) >= 14
+    for feedstock in classes:
+        assert feedstock._default_scenario in scenarios
+        assert set(feedstock._biomass_types) <= set(data["Energy Commodity"])
+    assert (data["Value"] >= 0).all()
+    s1_2020 = data[(data["Scenario"] == "S1") & (data["Year"] == 2020)]["Value"]
+    today = BiomassFactors(raw_data).data["current_use"]["Value"]
+    assert abs(s1_2020.sum() - today.sum()) < 1e-6 * today.sum()

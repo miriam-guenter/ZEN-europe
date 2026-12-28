@@ -1,3 +1,4 @@
+from .biomass_potentials import BiomassPotentials
 from .ceramic_production_data import CeramicProductionData
 from .clinker_data import ClinkerData
 from .edges import Edges
@@ -16,6 +17,7 @@ from .steel_process_emissions import SteelProcessEmissions
 from .technology_cost_database import TechnologyCostDatabase
 
 __all__ = [
+    "BiomassPotentials",
     "Edges",
     "ClinkerData",
     "MethanolDemand",

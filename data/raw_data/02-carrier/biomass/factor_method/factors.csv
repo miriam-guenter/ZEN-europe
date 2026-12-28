@@ -1,0 +1,1112 @@
+Scenario,Year,Group,Energy Commodity,NUTS0,t,E,L,P,C,M,source
+S1,2030,agri_other,MINBIOAGRW1,,1.000441,1.0,1.0,1.0,0.0,0.9,"M 0.90: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU)"
+S1,2030,biogas_maize,MINBIOAGRW1,,1.000035,1.0,1.0,0.896,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential (RED III caps transport only; held at 2020 for biogas: assumption)"
+S1,2030,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.429999,"M 0.43: 43 % of municipal bio-waste separately collected (EEA-BIO, 2017); calibration gives 0.41. C 0"
+S1,2030,energy_crops,MINBIOCRP31,,1.000001,1.0,0.0,1.0,0.0,1.0,"L 0: energy crops on 0.09 Mha today, negligible (EC 2018 via VERA21); no expansion in business as usual. M: planting ramp, used where other scenarios set L > 0"
+S1,2030,energy_crops,MINBIOCRP41,,1.118214,1.0,0.0,1.0,0.0,1.0,"L 0: energy crops on 0.09 Mha today, negligible (EC 2018 via VERA21); no expansion in business as usual. M: planting ramp, used where other scenarios set L > 0"
+S1,2030,energy_crops,MINBIOCRP41a,,1.000876,1.0,0.0,1.0,0.0,1.0,"L 0: energy crops on 0.09 Mha today, negligible (EC 2018 via VERA21); no expansion in business as usual. M: planting ramp, used where other scenarios set L > 0"
+S1,2030,forest_primary_residues,MINBIOFRSR1,,1.0,0.820752,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,AL,1.0,0.828193,1.0,1.0,0.499999,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.830088,1.0,0.999996,0.499999,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.404194,1.0,0.999995,0.499999,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.877517,1.0,0.999998,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,BG,1.0,0.850646,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.91,1.0,0.999995,0.5,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.841468,1.0,0.999998,0.5,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.86987,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.910283,1.0,1.0,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,EE,1.0,0.802212,1.0,1.0,0.500001,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.504945,1.0,0.999999,0.500001,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.831987,1.0,0.999999,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.712101,1.0,0.999997,0.499998,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.778467,1.0,0.999999,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.797636,1.0,0.999997,0.499998,0.379998,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.835579,1.0,1.0,0.5,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.83342,1.0,0.999997,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.418372,1.0,0.999998,0.499998,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.381969,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.834857,1.0,1.0,0.5,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.785582,1.0,1.0,0.500001,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.859014,1.0,1.0,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,PT,1.0,0.784545,1.0,1.0,0.499998,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.869485,1.0,1.0,0.500002,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.51936,1.0,1.0,0.500001,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.776876,1.0,0.999999,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.874083,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.851037,1.0,1.0,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.856251,1.0,0.999996,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2030,forest_secondary_residues,MINBIOWOOW1,,1.0,1.0,1.0,1.0,0.14,1.0,"C 0.14: share not going to energy, calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (Concawe Med would give 0.82 x today)"
+S1,2030,forest_secondary_residues,MINBIOWOOW1a,,1.000005,1.0,1.0,1.0,0.14,1.0,"C 0.14: share not going to energy, calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (Concawe Med would give 0.82 x today)"
+S1,2030,imported_solid,IMP_PELLETS,,1.0,1.0,1.0,1.0,0.0,1.0,base-year net imports held (imports have no potential; Concawe growth in S2)
+S1,2030,imported_uco,IMP_UCO,,1.0,1.0,1.0,1.0,0.0,1.0,base-year net imports held
+S1,2030,landscape,MINBIOFRSR1a,,1.000341,1.0,1.0,1.0,0.0,0.399863,E-DEF Med: collection at base-year ratios
+S1,2030,landscape,MINBIOFRSR1a,CY,1.000341,1.0,1.0,1.0,0.0,0.0,E-DEF Med: collection at base-year ratios
+S1,2030,landscape,MINBIOFRSR1a,IS,1.000341,1.0,1.0,1.0,0.0,0.0,E-DEF Med: collection at base-year ratios
+S1,2030,manure,MINBIOGAS1,,1.0,1.0,1.0,1.0,0.0,0.35,M 0.35: about 35 % of the manure potential used around 2020 (AEBIOM via SCARLAT18b); calibration gives 0.375
+S1,2030,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.6,1.0,"C: WFD Art. 11(2) recycling targets 60 % (2030), 65 % (2035) met (current policy); 2020 = Eurostat use (calibration year)"
+S1,2030,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.658,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2030,oil_crops,MINBIORPS1,,1.042073,1.0,0.9091,0.658,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2030,olive_pits,MINBIOAGRW1,,1.666667,1.0,1.0,1.0,0.600001,0.460001,"C: E-DEF Med. M 0.46: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (E-DEF Med collection 0.35)"
+S1,2030,prunings,MINBIOAGRW1,,1.680672,0.4,1.0,1.0,0.6,0.73,"E, C: E-DEF Med. M 0.73: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU); DYJAKON19 implementable 0.58-0.88 as range"
+S1,2030,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,"C 0.11: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (Eurostat sludge gas wider than ENSPRESO sludge)"
+S1,2030,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.192,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2030,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.192,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2030,stemwood,MINBIOWOO,,1.639344,0.88,1.0,1.0,0.7,1.0,"E 0.88: NABUURS18 harvest capped at 90 % of increment per country, 493 instead of 560 million m3 in 2050 (EU26); T read as continued management. C: Concawe Med stemwood for bioenergy / all markets (cascading)"
+S1,2030,stemwood,MINBIOWOOa,,1.639344,0.88,1.0,1.0,0.7,1.0,"E 0.88: NABUURS18 harvest capped at 90 % of increment per country, 493 instead of 560 million m3 in 2050 (EU26); T read as continued management. C: Concawe Med stemwood for bioenergy / all markets (cascading)"
+S1,2030,straw,MINBIOAGRW1,,3.125,0.43,1.0,1.0,0.5,0.2,"E, C as before (SCARLAT19, E-DEF Med). M 0.20: current mobilisation, calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU)"
+S1,2030,uco,UCO,,1.0,1.0,1.0,1.0,0.0,0.790001,"M 0.79: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (T = Concawe collection potential)"
+S1,2040,agri_other,MINBIOAGRW1,,1.000863,1.0,1.0,1.0,0.0,0.9,"M 0.90: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU)"
+S1,2040,biogas_maize,MINBIOAGRW1,,1.000209,1.0,1.0,0.891997,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential (RED III caps transport only; held at 2020 for biogas: assumption)"
+S1,2040,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.429999,"M 0.43: 43 % of municipal bio-waste separately collected (EEA-BIO, 2017); calibration gives 0.41. C 0"
+S1,2040,energy_crops,MINBIOCRP31,,1.000001,1.0,0.0,1.0,0.0,1.0,"L 0: energy crops on 0.09 Mha today, negligible (EC 2018 via VERA21); no expansion in business as usual. M: planting ramp, used where other scenarios set L > 0"
+S1,2040,energy_crops,MINBIOCRP41,,1.112158,1.0,0.0,1.0,0.0,1.0,"L 0: energy crops on 0.09 Mha today, negligible (EC 2018 via VERA21); no expansion in business as usual. M: planting ramp, used where other scenarios set L > 0"
+S1,2040,energy_crops,MINBIOCRP41a,,1.0,1.0,0.0,1.0,0.0,1.0,"L 0: energy crops on 0.09 Mha today, negligible (EC 2018 via VERA21); no expansion in business as usual. M: planting ramp, used where other scenarios set L > 0"
+S1,2040,forest_primary_residues,MINBIOFRSR1,,1.0,0.810762,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,AL,1.0,0.828027,1.0,1.0,0.5,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.835373,1.0,0.999999,0.499999,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.403897,1.0,1.0,0.500001,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.869913,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.898263,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.840369,1.0,0.999998,0.5,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.861392,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.896032,1.0,0.999999,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,EE,1.0,0.801579,1.0,0.999999,0.499999,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.51156,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,ES,1.0,0.790198,1.0,0.999998,0.499998,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.799623,1.0,1.0,0.500002,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.69891,1.0,1.0,0.500002,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.768593,1.0,0.999999,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,HU,1.0,0.823627,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.838375,1.0,0.999999,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,IT,1.0,0.826605,1.0,0.999999,0.499998,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,LT,1.0,0.816307,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.824156,1.0,1.0,0.5,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.833232,1.0,1.0,0.500001,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.41764,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.382031,1.0,0.999999,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.840863,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.782959,1.0,0.999997,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.85481,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,PT,1.0,0.801724,1.0,0.999999,0.5,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.865435,1.0,1.0,0.500002,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.519418,1.0,0.999997,0.499999,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.760679,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.868326,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.837974,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.842409,1.0,0.999996,0.5,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2040,forest_secondary_residues,MINBIOWOOW1,,1.0,1.0,1.0,1.0,0.14,1.0,"C 0.14: share not going to energy, calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (Concawe Med would give 0.82 x today)"
+S1,2040,forest_secondary_residues,MINBIOWOOW1a,,1.000005,1.0,1.0,1.0,0.14,1.0,"C 0.14: share not going to energy, calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (Concawe Med would give 0.82 x today)"
+S1,2040,imported_solid,IMP_PELLETS,,1.0,1.0,1.0,1.0,0.0,1.0,base-year net imports held (imports have no potential; Concawe growth in S2)
+S1,2040,imported_uco,IMP_UCO,,1.0,1.0,1.0,1.0,0.0,1.0,base-year net imports held
+S1,2040,landscape,MINBIOFRSR1a,,1.000362,1.0,1.0,1.0,0.0,0.399855,E-DEF Med: collection at base-year ratios
+S1,2040,landscape,MINBIOFRSR1a,CY,1.000362,1.0,1.0,1.0,0.0,0.0,E-DEF Med: collection at base-year ratios
+S1,2040,landscape,MINBIOFRSR1a,IS,1.000362,1.0,1.0,1.0,0.0,0.0,E-DEF Med: collection at base-year ratios
+S1,2040,manure,MINBIOGAS1,,1.0,1.0,1.0,1.0,0.0,0.35,M 0.35: about 35 % of the manure potential used around 2020 (AEBIOM via SCARLAT18b); calibration gives 0.375
+S1,2040,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.625,1.0,"C: WFD Art. 11(2) recycling targets 60 % (2030), 65 % (2035) met (current policy); 2020 = Eurostat use (calibration year)"
+S1,2040,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.668,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2040,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,0.668,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2040,olive_pits,MINBIOAGRW1,,1.428571,1.0,1.0,1.0,0.6,0.46,"C: E-DEF Med. M 0.46: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (E-DEF Med collection 0.35)"
+S1,2040,prunings,MINBIOAGRW1,,1.388889,0.4,1.0,1.0,0.6,0.730001,"E, C: E-DEF Med. M 0.73: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU); DYJAKON19 implementable 0.58-0.88 as range"
+S1,2040,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,"C 0.11: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (Eurostat sludge gas wider than ENSPRESO sludge)"
+S1,2040,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.175,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2040,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.175,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2040,stemwood,MINBIOWOO,,1.449275,0.88,1.0,1.0,0.7,1.0,"E 0.88: NABUURS18 harvest capped at 90 % of increment per country, 493 instead of 560 million m3 in 2050 (EU26); T read as continued management. C: Concawe Med stemwood for bioenergy / all markets (cascading)"
+S1,2040,stemwood,MINBIOWOOa,,1.449275,0.88,1.0,1.0,0.7,1.0,"E 0.88: NABUURS18 harvest capped at 90 % of increment per country, 493 instead of 560 million m3 in 2050 (EU26); T read as continued management. C: Concawe Med stemwood for bioenergy / all markets (cascading)"
+S1,2040,straw,MINBIOAGRW1,,2.777778,0.43,1.0,1.0,0.6,0.2,"E, C as before (SCARLAT19, E-DEF Med). M 0.20: current mobilisation, calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU)"
+S1,2040,uco,UCO,,1.0,1.0,1.0,1.0,0.0,0.79,"M 0.79: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (T = Concawe collection potential)"
+S1,2050,agri_other,MINBIOAGRW1,,1.000573,1.0,1.0,1.0,0.0,0.9,"M 0.90: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU)"
+S1,2050,biogas_maize,MINBIOAGRW1,,1.000141,1.0,1.0,0.885998,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential (RED III caps transport only; held at 2020 for biogas: assumption)"
+S1,2050,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.429999,"M 0.43: 43 % of municipal bio-waste separately collected (EEA-BIO, 2017); calibration gives 0.41. C 0"
+S1,2050,energy_crops,MINBIOCRP31,,1.000011,1.0,0.0,1.0,0.0,1.0,"L 0: energy crops on 0.09 Mha today, negligible (EC 2018 via VERA21); no expansion in business as usual. M: planting ramp, used where other scenarios set L > 0"
+S1,2050,energy_crops,MINBIOCRP41,,1.108797,1.0,0.0,1.0,0.0,1.0,"L 0: energy crops on 0.09 Mha today, negligible (EC 2018 via VERA21); no expansion in business as usual. M: planting ramp, used where other scenarios set L > 0"
+S1,2050,energy_crops,MINBIOCRP41a,,1.0,1.0,0.0,1.0,0.0,1.0,"L 0: energy crops on 0.09 Mha today, negligible (EC 2018 via VERA21); no expansion in business as usual. M: planting ramp, used where other scenarios set L > 0"
+S1,2050,forest_primary_residues,MINBIOFRSR1,,1.0,0.807937,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,AL,1.0,0.822508,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.838824,1.0,1.0,0.500001,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.403827,1.0,0.999997,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.855981,1.0,0.999999,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,BG,1.0,0.787845,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.883529,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.836202,1.0,0.999999,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.864122,1.0,1.0,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.88431,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,EE,1.0,0.800634,1.0,1.0,0.500001,0.380002,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.513656,1.0,0.999999,0.499999,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,ES,1.0,0.782467,1.0,1.0,0.500002,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.800747,1.0,0.999998,0.499999,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.706273,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.767606,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,HU,1.0,0.817527,1.0,1.0,0.499998,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.838736,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,IT,1.0,0.845027,1.0,0.999998,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.814809,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.830485,1.0,0.999998,0.499998,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.417702,1.0,1.0,0.5,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.381933,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.852008,1.0,1.0,0.500001,0.379999,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.783217,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.843459,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,PT,1.0,0.795064,1.0,1.0,0.499999,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.862861,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.519221,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.736855,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.856227,1.0,1.0,0.5,0.38,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.828176,1.0,1.0,0.500001,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.81851,1.0,0.999997,0.5,0.380001,"E: ENSPRESO Med. C: Concawe Med. M 0.38: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (THIFFAULT15: 52 % recovery on harvested sites)"
+S1,2050,forest_secondary_residues,MINBIOWOOW1,,1.000001,1.0,1.0,1.0,0.14,1.0,"C 0.14: share not going to energy, calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (Concawe Med would give 0.82 x today)"
+S1,2050,forest_secondary_residues,MINBIOWOOW1a,,1.000007,1.0,1.0,1.0,0.14,1.0,"C 0.14: share not going to energy, calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (Concawe Med would give 0.82 x today)"
+S1,2050,imported_solid,IMP_PELLETS,,1.0,1.0,1.0,1.0,0.0,1.0,base-year net imports held (imports have no potential; Concawe growth in S2)
+S1,2050,imported_uco,IMP_UCO,,1.0,1.0,1.0,1.0,0.0,1.0,base-year net imports held
+S1,2050,landscape,MINBIOFRSR1a,,1.000181,1.0,1.0,1.0,0.0,0.399927,E-DEF Med: collection at base-year ratios
+S1,2050,landscape,MINBIOFRSR1a,CY,1.000181,1.0,1.0,1.0,0.0,0.0,E-DEF Med: collection at base-year ratios
+S1,2050,landscape,MINBIOFRSR1a,IS,1.000181,1.0,1.0,1.0,0.0,0.0,E-DEF Med: collection at base-year ratios
+S1,2050,manure,MINBIOGAS1,,1.0,1.0,1.0,1.0,0.0,0.35,M 0.35: about 35 % of the manure potential used around 2020 (AEBIOM via SCARLAT18b); calibration gives 0.375
+S1,2050,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.65,1.0,"C: WFD Art. 11(2) recycling targets 60 % (2030), 65 % (2035) met (current policy); 2020 = Eurostat use (calibration year)"
+S1,2050,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.665999,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2050,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,0.665999,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2050,olive_pits,MINBIOAGRW1,,1.428571,1.0,1.0,1.0,0.599999,0.46,"C: E-DEF Med. M 0.46: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (E-DEF Med collection 0.35)"
+S1,2050,prunings,MINBIOAGRW1,,1.234568,0.4,1.0,1.0,0.6,0.73,"E, C: E-DEF Med. M 0.73: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU); DYJAKON19 implementable 0.58-0.88 as range"
+S1,2050,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,"C 0.11: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (Eurostat sludge gas wider than ENSPRESO sludge)"
+S1,2050,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.163,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2050,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.163,0.0,1.0,"L as S2 (ENSPRESO Med). P: RED III crop cap (Art. 26(1)) as one EU27 factor per year that keeps the EU total at the 2020 volume (Eurostat 2021-2023), distributed across countries by the ENSPRESO potential"
+S1,2050,stemwood,MINBIOWOO,,1.298701,0.88,1.0,1.0,0.7,1.0,"E 0.88: NABUURS18 harvest capped at 90 % of increment per country, 493 instead of 560 million m3 in 2050 (EU26); T read as continued management. C: Concawe Med stemwood for bioenergy / all markets (cascading)"
+S1,2050,stemwood,MINBIOWOOa,,1.298701,0.88,1.0,1.0,0.7,1.0,"E 0.88: NABUURS18 harvest capped at 90 % of increment per country, 493 instead of 560 million m3 in 2050 (EU26); T read as continued management. C: Concawe Med stemwood for bioenergy / all markets (cascading)"
+S1,2050,straw,MINBIOAGRW1,,2.777778,0.43,1.0,1.0,0.6,0.2,"E, C as before (SCARLAT19, E-DEF Med). M 0.20: current mobilisation, calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU)"
+S1,2050,uco,UCO,,1.0,1.0,1.0,1.0,0.0,0.79,"M 0.79: calibrated: EU27 factor so that S1 2020 = Eurostat 2021-2023 use, held constant (sheet Factor sources, CAL-BAU) (T = Concawe collection potential)"
+S2,2030,agri_other,MINBIOAGRW1,,1.000441,1.0,1.0,1.0,0.0,1.0,full T
+S2,2030,biogas_maize,MINBIOAGRW1,,1.000035,1.0,1.0,1.0,0.0,1.0,"L 1: full T. Today's maize for biogas (Eurostat, mainly DE) is above ENSPRESO (Med 23, High 26 TWh EU27), which limits maize as a main crop; T = today's use. P 1: no cap"
+S2,2030,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.8,EEA-BIO best practice reached by 2030 (assumption)
+S2,2030,energy_crops,MINBIOCRP31,,1.000001,1.0,0.4,1.0,0.5,0.33,L: EC 2018 upper projection 29 Mha by 2050 (via VERA21) / ENSPRESO High land
+S2,2030,energy_crops,MINBIOCRP41,,1.118214,1.0,0.4,1.0,0.5,0.33,L: EC 2018 upper projection 29 Mha by 2050 (via VERA21) / ENSPRESO High land
+S2,2030,energy_crops,MINBIOCRP41a,,1.000876,1.0,0.4,1.0,0.5,0.33,L: EC 2018 upper projection 29 Mha by 2050 (via VERA21) / ENSPRESO High land
+S2,2030,forest_primary_residues,MINBIOFRSR1,,1.0,0.820752,1.0,1.0,0.5,0.72,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,AL,1.0,0.828193,1.0,1.0,0.499999,0.719999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.830088,1.0,0.999996,0.499999,0.72,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.404194,1.0,0.999995,0.499999,0.720001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.877517,1.0,0.999998,0.499999,0.72,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,BG,1.0,0.850646,1.0,1.0,0.5,0.720001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.91,1.0,0.999995,0.5,0.720001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.841468,1.0,0.999998,0.5,0.72,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.86987,1.0,1.0,0.5,0.719999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.910283,1.0,1.0,0.499999,0.719997,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,EE,1.0,0.802212,1.0,1.0,0.500001,0.72,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.504945,1.0,0.999999,0.500001,0.720001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.831987,1.0,0.999999,0.500001,0.720002,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.712101,1.0,0.999997,0.499998,0.719997,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.778467,1.0,0.999999,0.5,0.719998,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.797636,1.0,0.999997,0.499998,0.719997,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.835579,1.0,1.0,0.5,0.719999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.83342,1.0,0.999997,0.5,0.719999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.418372,1.0,0.999998,0.499998,0.719998,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.381969,1.0,1.0,0.5,0.719999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.834857,1.0,1.0,0.5,0.72,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.785582,1.0,1.0,0.500001,0.719999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.859014,1.0,1.0,0.499999,0.719998,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,PT,1.0,0.784545,1.0,1.0,0.499998,0.72,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.869485,1.0,1.0,0.500002,0.720003,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.51936,1.0,1.0,0.500001,0.720001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.776876,1.0,0.999999,0.499999,0.719998,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.874083,1.0,1.0,0.5,0.719999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.851037,1.0,1.0,0.499999,0.719999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.856251,1.0,0.999996,0.5,0.72,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2030,forest_secondary_residues,MINBIOWOOW1,,1.0,1.0,1.0,1.0,0.14,1.0,"as S1: wood-industry by-products are already used almost fully today; Concawe Med would be below S1, Concawe High is a high scenario"
+S2,2030,forest_secondary_residues,MINBIOWOOW1a,,1.000005,1.0,1.0,1.0,0.14,1.0,"as S1: wood-industry by-products are already used almost fully today; Concawe Med would be below S1, Concawe High is a high scenario"
+S2,2030,imported_solid,IMP_PELLETS,,3.00725,1.0,1.0,1.0,0.0,1.0,Concawe import trajectory (C-IMP)
+S2,2030,imported_uco,IMP_UCO,,1.05882,1.0,1.0,1.0,0.0,1.0,Concawe import trajectory (C-IMP)
+S2,2030,landscape,MINBIOFRSR1a,,1.000341,1.0,1.0,1.0,0.0,0.399863,as S1
+S2,2030,landscape,MINBIOFRSR1a,CY,1.000341,1.0,1.0,1.0,0.0,0.0,as S1
+S2,2030,landscape,MINBIOFRSR1a,IS,1.000341,1.0,1.0,1.0,0.0,0.0,as S1
+S2,2030,manure,MINBIOGAS1,,1.0,1.0,1.0,1.0,0.0,0.699999,SCARLAT18 collectable share reached by 2030 (REPowerEU biomethane push)
+S2,2030,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.259999,1.0,"C 0.26: today's recycling share held (EU27 factor calibrated so that 2020 = Eurostat 2021-2023 use, CAL-BAU); WFD targets not met, more waste left for energy"
+S2,2030,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2030,oil_crops,MINBIORPS1,,1.042073,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2030,olive_pits,MINBIOAGRW1,,1.666667,1.0,1.0,1.0,0.600001,0.6,"C as S1 (E-DEF Med). M: ENSPRESO's documented High collection ratio (0.5-0.7), a realisable collection rate"
+S2,2030,prunings,MINBIOAGRW1,,1.680672,0.4,1.0,1.0,0.6,0.58,M 0.88: DYJAKON19 self-consumption 10.98 of 12.51 Mt DM; 2030 = S1 2050 (assumption)
+S2,2030,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,as S1
+S2,2030,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2030,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2030,stemwood,MINBIOWOO,,1.639344,1.0,1.0,1.0,0.7,1.0,"E 1: NABUURS18 continued management (560 million m3 in 2050), no increment cap"
+S2,2030,stemwood,MINBIOWOOa,,1.639344,1.0,1.0,1.0,0.7,1.0,"E 1: NABUURS18 continued management (560 million m3 in 2050), no increment cap"
+S2,2030,straw,MINBIOAGRW1,,3.125,0.5,1.0,1.0,0.5,0.75,"E 0.5: WU23 (50 % left on field), upper part of SCARLAT10 range. M: faster (assumption)"
+S2,2030,uco,UCO,,1.0,1.0,1.0,1.0,0.0,1.0,M 1: full Concawe collection potential
+S2,2040,agri_other,MINBIOAGRW1,,1.000863,1.0,1.0,1.0,0.0,1.0,full T
+S2,2040,biogas_maize,MINBIOAGRW1,,1.000209,1.0,1.0,1.0,0.0,1.0,"L 1: full T. Today's maize for biogas (Eurostat, mainly DE) is above ENSPRESO (Med 23, High 26 TWh EU27), which limits maize as a main crop; T = today's use. P 1: no cap"
+S2,2040,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.8,EEA-BIO best practice reached by 2030 (assumption)
+S2,2040,energy_crops,MINBIOCRP31,,1.000001,1.0,0.415,1.0,0.5,0.67,L: EC 2018 upper projection 29 Mha by 2050 (via VERA21) / ENSPRESO High land
+S2,2040,energy_crops,MINBIOCRP41,,1.112158,1.0,0.415,1.0,0.5,0.67,L: EC 2018 upper projection 29 Mha by 2050 (via VERA21) / ENSPRESO High land
+S2,2040,energy_crops,MINBIOCRP41a,,1.0,1.0,0.415,1.0,0.5,0.67,L: EC 2018 upper projection 29 Mha by 2050 (via VERA21) / ENSPRESO High land
+S2,2040,forest_primary_residues,MINBIOFRSR1,,1.0,0.810762,1.0,1.0,0.5,0.805001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,AL,1.0,0.828027,1.0,1.0,0.5,0.804999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.835373,1.0,0.999999,0.499999,0.805,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.403897,1.0,1.0,0.500001,0.805,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.869913,1.0,1.0,0.500001,0.805001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.898263,1.0,1.0,0.5,0.804999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.840369,1.0,0.999998,0.5,0.805,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.861392,1.0,1.0,0.500001,0.805001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.896032,1.0,0.999999,0.500001,0.805001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,EE,1.0,0.801579,1.0,0.999999,0.499999,0.805001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.51156,1.0,1.0,0.5,0.804999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,ES,1.0,0.790198,1.0,0.999998,0.499998,0.804997,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.799623,1.0,1.0,0.500002,0.805004,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.69891,1.0,1.0,0.500002,0.805003,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.768593,1.0,0.999999,0.499999,0.804998,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,HU,1.0,0.823627,1.0,1.0,0.5,0.805,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.838375,1.0,0.999999,0.499999,0.805,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,IT,1.0,0.826605,1.0,0.999999,0.499998,0.804997,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,LT,1.0,0.816307,1.0,1.0,0.5,0.805,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.824156,1.0,1.0,0.5,0.805,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.833232,1.0,1.0,0.500001,0.804999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.41764,1.0,1.0,0.5,0.804999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.382031,1.0,0.999999,0.5,0.804999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.840863,1.0,1.0,0.5,0.804999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.782959,1.0,0.999997,0.5,0.805001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.85481,1.0,1.0,0.5,0.805002,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,PT,1.0,0.801724,1.0,0.999999,0.5,0.805,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.865435,1.0,1.0,0.500002,0.805003,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.519418,1.0,0.999997,0.499999,0.805,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.760679,1.0,1.0,0.5,0.804999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.868326,1.0,1.0,0.500001,0.805001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.837974,1.0,1.0,0.5,0.805001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.842409,1.0,0.999996,0.5,0.805001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2040,forest_secondary_residues,MINBIOWOOW1,,1.0,1.0,1.0,1.0,0.14,1.0,"as S1: wood-industry by-products are already used almost fully today; Concawe Med would be below S1, Concawe High is a high scenario"
+S2,2040,forest_secondary_residues,MINBIOWOOW1a,,1.000005,1.0,1.0,1.0,0.14,1.0,"as S1: wood-industry by-products are already used almost fully today; Concawe Med would be below S1, Concawe High is a high scenario"
+S2,2040,imported_solid,IMP_PELLETS,,3.18841,1.0,1.0,1.0,0.0,1.0,Concawe import trajectory (C-IMP)
+S2,2040,imported_uco,IMP_UCO,,1.05882,1.0,1.0,1.0,0.0,1.0,Concawe import trajectory (C-IMP)
+S2,2040,landscape,MINBIOFRSR1a,,1.000362,1.0,1.0,1.0,0.0,0.399855,as S1
+S2,2040,landscape,MINBIOFRSR1a,CY,1.000362,1.0,1.0,1.0,0.0,0.0,as S1
+S2,2040,landscape,MINBIOFRSR1a,IS,1.000362,1.0,1.0,1.0,0.0,0.0,as S1
+S2,2040,manure,MINBIOGAS1,,1.0,1.0,1.0,1.0,0.0,0.7,SCARLAT18 collectable share reached by 2030 (REPowerEU biomethane push)
+S2,2040,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.26,1.0,"C 0.26: today's recycling share held (EU27 factor calibrated so that 2020 = Eurostat 2021-2023 use, CAL-BAU); WFD targets not met, more waste left for energy"
+S2,2040,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2040,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2040,olive_pits,MINBIOAGRW1,,1.428571,1.0,1.0,1.0,0.6,0.699999,"C as S1 (E-DEF Med). M: ENSPRESO's documented High collection ratio (0.5-0.7), a realisable collection rate"
+S2,2040,prunings,MINBIOAGRW1,,1.388889,0.4,1.0,1.0,0.6,0.730001,M 0.88: DYJAKON19 self-consumption 10.98 of 12.51 Mt DM; 2030 = S1 2050 (assumption)
+S2,2040,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,as S1
+S2,2040,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2040,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2040,stemwood,MINBIOWOO,,1.449275,1.0,1.0,1.0,0.7,1.0,"E 1: NABUURS18 continued management (560 million m3 in 2050), no increment cap"
+S2,2040,stemwood,MINBIOWOOa,,1.449275,1.0,1.0,1.0,0.7,1.0,"E 1: NABUURS18 continued management (560 million m3 in 2050), no increment cap"
+S2,2040,straw,MINBIOAGRW1,,2.777778,0.5,1.0,1.0,0.6,0.875,"E 0.5: WU23 (50 % left on field), upper part of SCARLAT10 range. M: faster (assumption)"
+S2,2040,uco,UCO,,1.0,1.0,1.0,1.0,0.0,1.0,M 1: full Concawe collection potential
+S2,2050,agri_other,MINBIOAGRW1,,1.000573,1.0,1.0,1.0,0.0,1.0,full T
+S2,2050,biogas_maize,MINBIOAGRW1,,1.000141,1.0,1.0,1.0,0.0,1.0,"L 1: full T. Today's maize for biogas (Eurostat, mainly DE) is above ENSPRESO (Med 23, High 26 TWh EU27), which limits maize as a main crop; T = today's use. P 1: no cap"
+S2,2050,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.8,EEA-BIO best practice reached by 2030 (assumption)
+S2,2050,energy_crops,MINBIOCRP31,,1.000011,1.0,0.43,1.0,0.5,1.0,L: EC 2018 upper projection 29 Mha by 2050 (via VERA21) / ENSPRESO High land
+S2,2050,energy_crops,MINBIOCRP41,,1.108797,1.0,0.43,1.0,0.5,1.0,L: EC 2018 upper projection 29 Mha by 2050 (via VERA21) / ENSPRESO High land
+S2,2050,energy_crops,MINBIOCRP41a,,1.0,1.0,0.43,1.0,0.5,1.0,L: EC 2018 upper projection 29 Mha by 2050 (via VERA21) / ENSPRESO High land
+S2,2050,forest_primary_residues,MINBIOFRSR1,,1.0,0.807937,1.0,1.0,0.5,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,AL,1.0,0.822508,1.0,1.0,0.5,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.838824,1.0,1.0,0.500001,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.403827,1.0,0.999997,0.499999,0.889999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.855981,1.0,0.999999,0.499999,0.889998,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,BG,1.0,0.787845,1.0,1.0,0.500001,0.890001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.883529,1.0,1.0,0.5,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.836202,1.0,0.999999,0.5,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.864122,1.0,1.0,0.499999,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.88431,1.0,1.0,0.500001,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,EE,1.0,0.800634,1.0,1.0,0.500001,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.513656,1.0,0.999999,0.499999,0.889999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,ES,1.0,0.782467,1.0,1.0,0.500002,0.890003,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.800747,1.0,0.999998,0.499999,0.889999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.706273,1.0,1.0,0.5,0.889998,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.767606,1.0,1.0,0.500001,0.890001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,HU,1.0,0.817527,1.0,1.0,0.499998,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.838736,1.0,1.0,0.5,0.890001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,IT,1.0,0.845027,1.0,0.999998,0.5,0.890001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.814809,1.0,1.0,0.500001,0.890001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.830485,1.0,0.999998,0.499998,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.417702,1.0,1.0,0.5,0.889997,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.381933,1.0,1.0,0.500001,0.890002,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.852008,1.0,1.0,0.500001,0.889999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.783217,1.0,1.0,0.5,0.890001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.843459,1.0,1.0,0.5,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,PT,1.0,0.795064,1.0,1.0,0.499999,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.862861,1.0,1.0,0.500001,0.890004,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.519221,1.0,1.0,0.5,0.889999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.736855,1.0,1.0,0.5,0.889999,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.856227,1.0,1.0,0.5,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.828176,1.0,1.0,0.500001,0.89,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.81851,1.0,0.999997,0.5,0.890001,"E: ENSPRESO Med (low stump, medium residue extraction), as S1. C as S1 (Concawe Med). M: realisable recovery, THIFFAULT15 Nordic 72 % (2030), highest observed 89 % (2050)"
+S2,2050,forest_secondary_residues,MINBIOWOOW1,,1.000001,1.0,1.0,1.0,0.14,1.0,"as S1: wood-industry by-products are already used almost fully today; Concawe Med would be below S1, Concawe High is a high scenario"
+S2,2050,forest_secondary_residues,MINBIOWOOW1a,,1.000007,1.0,1.0,1.0,0.14,1.0,"as S1: wood-industry by-products are already used almost fully today; Concawe Med would be below S1, Concawe High is a high scenario"
+S2,2050,imported_solid,IMP_PELLETS,,3.47826,1.0,1.0,1.0,0.0,1.0,Concawe import trajectory (C-IMP)
+S2,2050,imported_uco,IMP_UCO,,1.11765,1.0,1.0,1.0,0.0,1.0,Concawe import trajectory (C-IMP)
+S2,2050,landscape,MINBIOFRSR1a,,1.000181,1.0,1.0,1.0,0.0,0.399927,as S1
+S2,2050,landscape,MINBIOFRSR1a,CY,1.000181,1.0,1.0,1.0,0.0,0.0,as S1
+S2,2050,landscape,MINBIOFRSR1a,IS,1.000181,1.0,1.0,1.0,0.0,0.0,as S1
+S2,2050,manure,MINBIOGAS1,,1.0,1.0,1.0,1.0,0.0,0.7,SCARLAT18 collectable share reached by 2030 (REPowerEU biomethane push)
+S2,2050,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.26,1.0,"C 0.26: today's recycling share held (EU27 factor calibrated so that 2020 = Eurostat 2021-2023 use, CAL-BAU); WFD targets not met, more waste left for energy"
+S2,2050,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.999999,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2050,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,0.999999,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2050,olive_pits,MINBIOAGRW1,,1.428571,1.0,1.0,1.0,0.599999,0.700001,"C as S1 (E-DEF Med). M: ENSPRESO's documented High collection ratio (0.5-0.7), a realisable collection rate"
+S2,2050,prunings,MINBIOAGRW1,,1.234568,0.4,1.0,1.0,0.6,0.88,M 0.88: DYJAKON19 self-consumption 10.98 of 12.51 Mt DM; 2030 = S1 2050 (assumption)
+S2,2050,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,as S1
+S2,2050,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2050,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,1.0,0.0,1.0,L: ENSPRESO Med (land for biofuel crops after the CAPRI baseline; High adds 10 % land). P 1: no crop cap (energy security uses food and feed crops)
+S2,2050,stemwood,MINBIOWOO,,1.298701,1.0,1.0,1.0,0.7,1.0,"E 1: NABUURS18 continued management (560 million m3 in 2050), no increment cap"
+S2,2050,stemwood,MINBIOWOOa,,1.298701,1.0,1.0,1.0,0.7,1.0,"E 1: NABUURS18 continued management (560 million m3 in 2050), no increment cap"
+S2,2050,straw,MINBIOAGRW1,,2.777778,0.5,1.0,1.0,0.6,1.0,"E 0.5: WU23 (50 % left on field), upper part of SCARLAT10 range. M: faster (assumption)"
+S2,2050,uco,UCO,,1.0,1.0,1.0,1.0,0.0,1.0,M 1: full Concawe collection potential
+S3,2020,biogas_maize,MINBIOAGRW1,,1.000018,1.0,1.0,0.0,0.0,1.0,no crops for biogas (from 2020)
+S3,2020,imported_solid,IMP_PELLETS,,0.0,1.0,1.0,1.0,0.0,1.0,"no imports (from 2020, bounding case)"
+S3,2020,imported_uco,IMP_UCO,,0.0,1.0,1.0,1.0,0.0,1.0,"no imports (from 2020, bounding case)"
+S3,2020,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.0,0.0,1.0,"RED III direction / AG: no food crops (from 2020, sheet From 2020)"
+S3,2020,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,0.0,0.0,1.0,"RED III direction / AG: no food crops (from 2020, sheet From 2020)"
+S3,2020,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.0,0.0,1.0,RED III direction / AG: no food crops (from 2020)
+S3,2020,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.0,0.0,1.0,RED III direction / AG: no food crops (from 2020)
+S3,2030,agri_other,MINBIOAGRW1,,1.000441,1.0,1.0,1.0,0.0,0.9,as S1
+S3,2030,biogas_maize,MINBIOAGRW1,,1.000035,1.0,1.0,0.0,0.0,1.0,no crops for biogas (from 2020)
+S3,2030,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.429999,as S1
+S3,2030,energy_crops,MINBIOCRP31,,1.000001,1.0,0.12,1.0,0.75,0.33,L: EC 2018 lower projection 9 Mha (via VERA21) / ENSPRESO High land. C: E-DEF Low
+S3,2030,energy_crops,MINBIOCRP41,,1.118214,1.0,0.12,1.0,0.75,0.33,L: EC 2018 lower projection 9 Mha (via VERA21) / ENSPRESO High land. C: E-DEF Low
+S3,2030,energy_crops,MINBIOCRP41a,,1.000876,1.0,0.12,1.0,0.75,0.33,L: EC 2018 lower projection 9 Mha (via VERA21) / ENSPRESO High land. C: E-DEF Low
+S3,2030,forest_primary_residues,MINBIOFRSR1,,1.0,0.410376,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.202097,1.0,0.999998,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.438758,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,BG,1.0,0.425323,1.0,1.0,0.6,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.455,1.0,0.999996,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.420734,1.0,0.999998,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.434935,1.0,0.999999,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.455141,1.0,1.0,0.6,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,EE,1.0,0.401106,1.0,1.0,0.599999,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.252473,1.0,0.999998,0.6,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.415993,1.0,0.999998,0.599999,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.35605,1.0,1.0,0.600001,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.389234,1.0,1.0,0.600001,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.398817,1.0,1.0,0.600002,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.41779,1.0,1.0,0.599998,0.379998,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.41671,1.0,0.999996,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.209186,1.0,1.0,0.600001,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.190985,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.417429,1.0,1.0,0.600001,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.392791,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.429507,1.0,0.999999,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,PT,1.0,0.392273,1.0,1.0,0.6,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.434742,1.0,1.0,0.600001,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.25968,1.0,1.0,0.600001,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.388438,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.437042,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.425518,1.0,1.0,0.599999,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.420556,1.0,0.999996,0.600001,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2030,forest_secondary_residues,MINBIOWOOW1,,1.0,1.0,1.0,1.0,0.346566,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,AL,1.0,1.0,1.0,1.0,0.335091,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,AT,1.0,1.0,1.0,1.0,0.433473,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,BA,1.0,1.0,1.0,1.0,0.335093,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,BE,1.0,1.0,1.0,1.0,0.715374,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,BG,1.0,1.0,1.0,1.0,0.633377,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,CH,1.0,1.0,1.0,1.0,0.335093,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,CY,1.0,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,CZ,1.0,1.0,1.0,1.0,0.560392,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,DE,1.0,1.0,1.0,1.0,0.361556,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,DK,1.0,1.0,1.0,1.0,0.527169,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,EE,1.0,1.0,1.0,1.0,0.602553,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,EL,1.0,1.0,1.0,1.0,0.432829,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,ES,1.0,1.0,1.0,1.0,0.009833,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,FI,1.0,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,FR,1.0,1.0,1.0,1.0,0.611568,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,HR,1.0,1.0,1.0,1.0,0.785144,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,HU,1.0,1.0,1.0,1.0,0.681495,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,IE,1.0,1.0,1.0,1.0,0.466125,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,IT,1.0,1.0,1.0,1.0,0.649011,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,LT,1.0,1.0,1.0,1.0,0.407431,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,LU,1.0,1.0,1.0,1.0,0.836678,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,LV,1.0,1.0,1.0,1.0,0.45699,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,ME,1.0,1.0,1.0,1.0,0.335092,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,MK,1.0,1.0,1.0,1.0,0.335092,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,NL,1.0,1.0,1.0,1.0,0.513606,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,NO,1.0,1.0,1.0,1.0,0.335091,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,PL,1.0,1.0,1.0,1.0,0.296205,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,PT,1.0,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,RO,1.0,1.0,1.0,1.0,0.296569,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,RS,1.0,1.0,1.0,1.0,0.335092,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,SE,1.0,1.0,1.0,1.0,0.050751,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,SI,1.0,1.0,1.0,1.0,0.203284,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,SK,1.0,1.0,1.0,1.0,0.159956,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1,UK,1.0,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,,1.000005,1.0,1.0,1.0,0.346566,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,AL,1.000005,1.0,1.0,1.0,0.335091,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,AT,1.000005,1.0,1.0,1.0,0.433473,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,BA,1.000005,1.0,1.0,1.0,0.335093,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,BE,1.000005,1.0,1.0,1.0,0.715374,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,BG,1.000005,1.0,1.0,1.0,0.633377,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,CH,1.000005,1.0,1.0,1.0,0.335093,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,CY,1.000005,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,CZ,1.000005,1.0,1.0,1.0,0.560392,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,DE,1.000005,1.0,1.0,1.0,0.361556,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,DK,1.000005,1.0,1.0,1.0,0.527169,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,EE,1.000005,1.0,1.0,1.0,0.602553,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,EL,1.000005,1.0,1.0,1.0,0.432829,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,ES,1.000005,1.0,1.0,1.0,0.009833,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,FI,1.000005,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,FR,1.000005,1.0,1.0,1.0,0.611568,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,HR,1.000005,1.0,1.0,1.0,0.785144,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,HU,1.000005,1.0,1.0,1.0,0.681495,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,IE,1.000005,1.0,1.0,1.0,0.466125,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,IT,1.000005,1.0,1.0,1.0,0.649011,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,LT,1.000005,1.0,1.0,1.0,0.407431,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,LU,1.000005,1.0,1.0,1.0,0.836678,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,LV,1.000005,1.0,1.0,1.0,0.45699,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,ME,1.000005,1.0,1.0,1.0,0.335092,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,MK,1.000005,1.0,1.0,1.0,0.335092,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,NL,1.000005,1.0,1.0,1.0,0.513606,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,NO,1.000005,1.0,1.0,1.0,0.335091,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,PL,1.000005,1.0,1.0,1.0,0.296205,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,PT,1.000005,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,RO,1.000005,1.0,1.0,1.0,0.296569,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,RS,1.000005,1.0,1.0,1.0,0.335092,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,SE,1.000005,1.0,1.0,1.0,0.050751,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,SI,1.000005,1.0,1.0,1.0,0.203284,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,SK,1.000005,1.0,1.0,1.0,0.159956,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,forest_secondary_residues,MINBIOWOOW1a,UK,1.000005,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2030,imported_solid,IMP_PELLETS,,0.0,1.0,1.0,1.0,0.0,1.0,"no imports (from 2020, bounding case)"
+S3,2030,imported_uco,IMP_UCO,,0.0,1.0,1.0,1.0,0.0,1.0,"no imports (from 2020, bounding case)"
+S3,2030,landscape,MINBIOFRSR1a,,1.000341,1.0,1.0,1.0,0.0,0.200273,E-DEF Low collection
+S3,2030,landscape,MINBIOFRSR1a,CY,1.000341,1.0,1.0,1.0,0.0,1.0,E-DEF Low collection
+S3,2030,landscape,MINBIOFRSR1a,IS,1.000341,1.0,1.0,1.0,0.0,0.0,E-DEF Low collection
+S3,2030,manure,MINBIOGAS1,,1.0,1.0,1.0,1.0,0.0,0.35,as S1
+S3,2030,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.6,1.0,"C: WFD Art. 11(2) recycling 60 % (2030), 65 % (2035) met (materials first)"
+S3,2030,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.0,0.0,1.0,"RED III direction / AG: no food crops (from 2020, sheet From 2020)"
+S3,2030,oil_crops,MINBIORPS1,,1.042073,1.0,0.9091,0.0,0.0,1.0,"RED III direction / AG: no food crops (from 2020, sheet From 2020)"
+S3,2030,olive_pits,MINBIOAGRW1,,1.666667,1.0,1.0,1.0,0.85,0.2,E-DEF Low
+S3,2030,prunings,MINBIOAGRW1,,1.680672,0.4,1.0,1.0,0.7,0.729999,C: E-DEF Low competing use
+S3,2030,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,as S1
+S3,2030,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.0,0.0,1.0,RED III direction / AG: no food crops (from 2020)
+S3,2030,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.0,0.0,1.0,RED III direction / AG: no food crops (from 2020)
+S3,2030,stemwood,MINBIOWOO,,1.639344,0.75,1.0,1.0,0.75,1.0,"E 0.75: NABUURS18 harvest held at the reference period 2000-2009 (420 of 560 million m3), as the LULUCF sink is far below target (KOROSUO23: -230 Mt CO2e in 2021 vs -310 Mt in 2030). C: Concawe Low (materials first)"
+S3,2030,stemwood,MINBIOWOOa,,1.639344,0.75,1.0,1.0,0.75,1.0,"E 0.75: NABUURS18 harvest held at the reference period 2000-2009 (420 of 560 million m3), as the LULUCF sink is far below target (KOROSUO23: -230 Mt CO2e in 2021 vs -310 Mt in 2030). C: Concawe Low (materials first)"
+S3,2030,straw,MINBIOAGRW1,,3.125,0.43,1.0,1.0,0.8,0.2,C: E-DEF Low competing use (materials first)
+S3,2030,uco,UCO,,1.0,1.0,1.0,1.0,0.0,0.790001,as S1
+S3,2040,agri_other,MINBIOAGRW1,,1.000863,1.0,1.0,1.0,0.0,0.9,as S1
+S3,2040,biogas_maize,MINBIOAGRW1,,1.000209,1.0,1.0,0.0,0.0,1.0,no crops for biogas (from 2020)
+S3,2040,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.429999,as S1
+S3,2040,energy_crops,MINBIOCRP31,,1.000001,1.0,0.125,1.0,0.75,0.67,L: EC 2018 lower projection 9 Mha (via VERA21) / ENSPRESO High land. C: E-DEF Low
+S3,2040,energy_crops,MINBIOCRP41,,1.112158,1.0,0.125,1.0,0.75,0.67,L: EC 2018 lower projection 9 Mha (via VERA21) / ENSPRESO High land. C: E-DEF Low
+S3,2040,energy_crops,MINBIOCRP41a,,1.0,1.0,0.125,1.0,0.75,0.67,L: EC 2018 lower projection 9 Mha (via VERA21) / ENSPRESO High land. C: E-DEF Low
+S3,2040,forest_primary_residues,MINBIOFRSR1,,1.0,0.405381,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,AL,1.0,0.414014,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.417687,1.0,1.0,0.6,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.201948,1.0,1.0,0.600001,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.434957,1.0,0.999997,0.599999,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.449132,1.0,1.0,0.6,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.420185,1.0,0.999998,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.430696,1.0,1.0,0.600002,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.448017,1.0,0.999997,0.599999,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.25578,1.0,0.999999,0.6,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,ES,1.0,0.395099,1.0,0.999999,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.399811,1.0,1.0,0.600001,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.349455,1.0,1.0,0.600001,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.384296,1.0,1.0,0.600001,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,HU,1.0,0.411813,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.419188,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,IT,1.0,0.413302,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.412078,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.416616,1.0,1.0,0.600001,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.20882,1.0,1.0,0.6,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.191016,1.0,1.0,0.600001,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.420432,1.0,1.0,0.6,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.391479,1.0,0.999997,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.427406,1.0,0.999998,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.432717,1.0,0.999997,0.599999,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.259709,1.0,1.0,0.6,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.380339,1.0,0.999999,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.434163,1.0,0.999998,0.599999,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.418987,1.0,1.0,0.600001,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.417248,1.0,0.999996,0.599999,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2040,forest_secondary_residues,MINBIOWOOW1,,1.0,1.0,1.0,1.0,0.329341,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,AL,1.0,1.0,1.0,1.0,0.315619,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,AT,1.0,1.0,1.0,1.0,0.419311,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,BA,1.0,1.0,1.0,1.0,0.315618,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,BE,1.0,1.0,1.0,1.0,0.708276,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,BG,1.0,1.0,1.0,1.0,0.624214,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,CH,1.0,1.0,1.0,1.0,0.31562,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,CY,1.0,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,CZ,1.0,1.0,1.0,1.0,0.493439,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,DE,1.0,1.0,1.0,1.0,0.345593,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,DK,1.0,1.0,1.0,1.0,0.515346,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,EE,1.0,1.0,1.0,1.0,0.592617,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,EL,1.0,1.0,1.0,1.0,0.41865,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,ES,1.0,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,FI,1.0,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,FR,1.0,1.0,1.0,1.0,0.601857,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,HR,1.0,1.0,1.0,1.0,0.779773,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,HU,1.0,1.0,1.0,1.0,0.673532,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,IE,1.0,1.0,1.0,1.0,0.452777,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,IT,1.0,1.0,1.0,1.0,0.640237,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,LT,1.0,1.0,1.0,1.0,0.392616,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,LU,1.0,1.0,1.0,1.0,0.832595,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,LV,1.0,1.0,1.0,1.0,0.443415,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,ME,1.0,1.0,1.0,1.0,0.31562,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,MK,1.0,1.0,1.0,1.0,0.31562,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,NL,1.0,1.0,1.0,1.0,0.501453,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,NO,1.0,1.0,1.0,1.0,0.315619,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,PL,1.0,1.0,1.0,1.0,0.27861,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,PT,1.0,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,RO,1.0,1.0,1.0,1.0,0.279117,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,RS,1.0,1.0,1.0,1.0,0.315619,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,SE,1.0,1.0,1.0,1.0,0.026827,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,SI,1.0,1.0,1.0,1.0,0.183366,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,SK,1.0,1.0,1.0,1.0,0.138954,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1,UK,1.0,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,,1.000005,1.0,1.0,1.0,0.329341,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,AL,1.000005,1.0,1.0,1.0,0.315619,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,AT,1.000005,1.0,1.0,1.0,0.419311,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,BA,1.000005,1.0,1.0,1.0,0.315618,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,BE,1.000005,1.0,1.0,1.0,0.708276,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,BG,1.000005,1.0,1.0,1.0,0.624214,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,CH,1.000005,1.0,1.0,1.0,0.31562,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,CY,1.000005,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,CZ,1.000005,1.0,1.0,1.0,0.493439,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,DE,1.000005,1.0,1.0,1.0,0.345593,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,DK,1.000005,1.0,1.0,1.0,0.515346,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,EE,1.000005,1.0,1.0,1.0,0.592617,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,EL,1.000005,1.0,1.0,1.0,0.41865,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,ES,1.000005,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,FI,1.000005,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,FR,1.000005,1.0,1.0,1.0,0.601857,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,HR,1.000005,1.0,1.0,1.0,0.779773,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,HU,1.000005,1.0,1.0,1.0,0.673532,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,IE,1.000005,1.0,1.0,1.0,0.452777,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,IT,1.000005,1.0,1.0,1.0,0.640237,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,LT,1.000005,1.0,1.0,1.0,0.392616,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,LU,1.000005,1.0,1.0,1.0,0.832595,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,LV,1.000005,1.0,1.0,1.0,0.443415,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,ME,1.000005,1.0,1.0,1.0,0.31562,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,MK,1.000005,1.0,1.0,1.0,0.31562,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,NL,1.000005,1.0,1.0,1.0,0.501453,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,NO,1.000005,1.0,1.0,1.0,0.315619,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,PL,1.000005,1.0,1.0,1.0,0.27861,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,PT,1.000005,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,RO,1.000005,1.0,1.0,1.0,0.279117,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,RS,1.000005,1.0,1.0,1.0,0.315619,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,SE,1.000005,1.0,1.0,1.0,0.026827,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,SI,1.000005,1.0,1.0,1.0,0.183366,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,SK,1.000005,1.0,1.0,1.0,0.138954,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,forest_secondary_residues,MINBIOWOOW1a,UK,1.000005,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2040,imported_solid,IMP_PELLETS,,0.0,1.0,1.0,1.0,0.0,1.0,"no imports (from 2020, bounding case)"
+S3,2040,imported_uco,IMP_UCO,,0.0,1.0,1.0,1.0,0.0,1.0,"no imports (from 2020, bounding case)"
+S3,2040,landscape,MINBIOFRSR1a,,1.000362,1.0,1.0,1.0,0.0,0.20029,E-DEF Low collection
+S3,2040,landscape,MINBIOFRSR1a,CY,1.000362,1.0,1.0,1.0,0.0,1.0,E-DEF Low collection
+S3,2040,landscape,MINBIOFRSR1a,IS,1.000362,1.0,1.0,1.0,0.0,0.0,E-DEF Low collection
+S3,2040,manure,MINBIOGAS1,,1.0,1.0,1.0,1.0,0.0,0.35,as S1
+S3,2040,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.625,1.0,"C: WFD Art. 11(2) recycling 60 % (2030), 65 % (2035) met (materials first)"
+S3,2040,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.0,0.0,1.0,"RED III direction / AG: no food crops (from 2020, sheet From 2020)"
+S3,2040,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,0.0,0.0,1.0,"RED III direction / AG: no food crops (from 2020, sheet From 2020)"
+S3,2040,olive_pits,MINBIOAGRW1,,1.428571,1.0,1.0,1.0,0.85,0.2,E-DEF Low
+S3,2040,prunings,MINBIOAGRW1,,1.388889,0.4,1.0,1.0,0.7,0.73,C: E-DEF Low competing use
+S3,2040,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,as S1
+S3,2040,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.0,0.0,1.0,RED III direction / AG: no food crops (from 2020)
+S3,2040,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.0,0.0,1.0,RED III direction / AG: no food crops (from 2020)
+S3,2040,stemwood,MINBIOWOO,,1.449275,0.75,1.0,1.0,0.75,1.0,"E 0.75: NABUURS18 harvest held at the reference period 2000-2009 (420 of 560 million m3), as the LULUCF sink is far below target (KOROSUO23: -230 Mt CO2e in 2021 vs -310 Mt in 2030). C: Concawe Low (materials first)"
+S3,2040,stemwood,MINBIOWOOa,,1.449275,0.75,1.0,1.0,0.75,1.0,"E 0.75: NABUURS18 harvest held at the reference period 2000-2009 (420 of 560 million m3), as the LULUCF sink is far below target (KOROSUO23: -230 Mt CO2e in 2021 vs -310 Mt in 2030). C: Concawe Low (materials first)"
+S3,2040,straw,MINBIOAGRW1,,2.777778,0.43,1.0,1.0,0.9,0.2,C: E-DEF Low competing use (materials first)
+S3,2040,uco,UCO,,1.0,1.0,1.0,1.0,0.0,0.79,as S1
+S3,2050,agri_other,MINBIOAGRW1,,1.000573,1.0,1.0,1.0,0.0,0.9,as S1
+S3,2050,biogas_maize,MINBIOAGRW1,,1.000141,1.0,1.0,0.0,0.0,1.0,no crops for biogas (from 2020)
+S3,2050,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.429999,as S1
+S3,2050,energy_crops,MINBIOCRP31,,1.000011,1.0,0.13,1.0,0.75,1.0,L: EC 2018 lower projection 9 Mha (via VERA21) / ENSPRESO High land. C: E-DEF Low
+S3,2050,energy_crops,MINBIOCRP41,,1.108797,1.0,0.13,1.0,0.75,1.0,L: EC 2018 lower projection 9 Mha (via VERA21) / ENSPRESO High land. C: E-DEF Low
+S3,2050,energy_crops,MINBIOCRP41a,,1.0,1.0,0.13,1.0,0.75,1.0,L: EC 2018 lower projection 9 Mha (via VERA21) / ENSPRESO High land. C: E-DEF Low
+S3,2050,forest_primary_residues,MINBIOFRSR1,,1.0,0.201984,1.0,0.999999,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.209706,1.0,0.999998,0.6,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.100957,1.0,1.0,0.600002,0.380002,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.213995,1.0,1.0,0.600001,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,BG,1.0,0.196961,1.0,1.0,0.599999,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.220882,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.209051,1.0,0.999997,0.600001,0.380002,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.21603,1.0,0.999999,0.599999,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.221078,1.0,1.0,0.6,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.128414,1.0,0.999998,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,ES,1.0,0.195617,1.0,0.999999,0.600001,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.176569,1.0,0.999999,0.6,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.191901,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.209684,1.0,0.999998,0.6,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,IT,1.0,0.211257,1.0,0.999998,0.6,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.207621,1.0,1.0,0.600001,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.104426,1.0,0.999997,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.095483,1.0,0.999999,0.6,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.213002,1.0,1.0,0.600001,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.195804,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.210865,1.0,0.999999,0.599999,0.380001,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.215715,1.0,1.0,0.599999,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.129805,1.0,1.0,0.6,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.184214,1.0,0.999998,0.599998,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.214057,1.0,1.0,0.6,0.379999,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.207044,1.0,0.999999,0.599999,0.38,"E: ENSPRESO Low (no stumps, low extraction). C: Concawe Low"
+S3,2050,forest_secondary_residues,MINBIOWOOW1,,1.000001,1.0,1.0,1.0,0.314065,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,AL,1.000001,1.0,1.0,1.0,0.296148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,AT,1.000001,1.0,1.0,1.0,0.405148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,BA,1.000001,1.0,1.0,1.0,0.296147,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,BE,1.000001,1.0,1.0,1.0,0.701179,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,BG,1.000001,1.0,1.0,1.0,0.615051,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,CH,1.000001,1.0,1.0,1.0,0.296148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,CY,1.000001,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,CZ,1.000001,1.0,1.0,1.0,0.426486,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,DE,1.000001,1.0,1.0,1.0,0.32963,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,DK,1.000001,1.0,1.0,1.0,0.503523,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,EE,1.000001,1.0,1.0,1.0,0.582681,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,EL,1.000001,1.0,1.0,1.0,0.404471,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,ES,1.000001,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,FI,1.000001,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,FR,1.000001,1.0,1.0,1.0,0.592146,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,HR,1.000001,1.0,1.0,1.0,0.774402,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,HU,1.000001,1.0,1.0,1.0,0.665568,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,IE,1.000001,1.0,1.0,1.0,0.43943,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,IT,1.000001,1.0,1.0,1.0,0.631463,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,LT,1.000001,1.0,1.0,1.0,0.377802,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,LU,1.000001,1.0,1.0,1.0,0.828512,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,LV,1.000001,1.0,1.0,1.0,0.42984,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,ME,1.000001,1.0,1.0,1.0,0.296148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,MK,1.000001,1.0,1.0,1.0,0.296149,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,NL,1.000001,1.0,1.0,1.0,0.4893,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,NO,1.000001,1.0,1.0,1.0,0.296149,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,PL,1.000001,1.0,1.0,1.0,0.261015,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,PT,1.000001,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,RO,1.000001,1.0,1.0,1.0,0.261663,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,RS,1.000001,1.0,1.0,1.0,0.296148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,SE,1.000001,1.0,1.0,1.0,0.002906,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,SI,1.000001,1.0,1.0,1.0,0.163447,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,SK,1.000001,1.0,1.0,1.0,0.117952,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1,UK,1.000001,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,,1.000007,1.0,1.0,1.0,0.314065,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,AL,1.000007,1.0,1.0,1.0,0.296148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,AT,1.000007,1.0,1.0,1.0,0.405148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,BA,1.000007,1.0,1.0,1.0,0.296147,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,BE,1.000007,1.0,1.0,1.0,0.701179,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,BG,1.000007,1.0,1.0,1.0,0.615051,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,CH,1.000007,1.0,1.0,1.0,0.296148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,CY,1.000007,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,CZ,1.000007,1.0,1.0,1.0,0.426486,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,DE,1.000007,1.0,1.0,1.0,0.32963,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,DK,1.000007,1.0,1.0,1.0,0.503523,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,EE,1.000007,1.0,1.0,1.0,0.582681,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,EL,1.000007,1.0,1.0,1.0,0.404471,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,ES,1.000007,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,FI,1.000007,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,FR,1.000007,1.0,1.0,1.0,0.592146,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,HR,1.000007,1.0,1.0,1.0,0.774402,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,HU,1.000007,1.0,1.0,1.0,0.665568,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,IE,1.000007,1.0,1.0,1.0,0.43943,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,IT,1.000007,1.0,1.0,1.0,0.631463,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,LT,1.000007,1.0,1.0,1.0,0.377802,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,LU,1.000007,1.0,1.0,1.0,0.828512,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,LV,1.000007,1.0,1.0,1.0,0.42984,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,ME,1.000007,1.0,1.0,1.0,0.296148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,MK,1.000007,1.0,1.0,1.0,0.296149,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,NL,1.000007,1.0,1.0,1.0,0.4893,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,NO,1.000007,1.0,1.0,1.0,0.296149,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,PL,1.000007,1.0,1.0,1.0,0.261015,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,PT,1.000007,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,RO,1.000007,1.0,1.0,1.0,0.261663,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,RS,1.000007,1.0,1.0,1.0,0.296148,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,SE,1.000007,1.0,1.0,1.0,0.002906,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,SI,1.000007,1.0,1.0,1.0,0.163447,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,SK,1.000007,1.0,1.0,1.0,0.117952,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,forest_secondary_residues,MINBIOWOOW1a,UK,1.000007,1.0,1.0,1.0,0.0,1.0,Concawe Low for bioenergy (materials first)
+S3,2050,imported_solid,IMP_PELLETS,,0.0,1.0,1.0,1.0,0.0,1.0,"no imports (from 2020, bounding case)"
+S3,2050,imported_uco,IMP_UCO,,0.0,1.0,1.0,1.0,0.0,1.0,"no imports (from 2020, bounding case)"
+S3,2050,landscape,MINBIOFRSR1a,,1.000181,1.0,1.0,1.0,0.0,0.100163,E-DEF Low collection
+S3,2050,landscape,MINBIOFRSR1a,CY,1.000181,1.0,1.0,1.0,0.0,1.0,E-DEF Low collection
+S3,2050,landscape,MINBIOFRSR1a,IS,1.000181,1.0,1.0,1.0,0.0,0.0,E-DEF Low collection
+S3,2050,manure,MINBIOGAS1,,1.0,1.0,1.0,1.0,0.0,0.35,as S1
+S3,2050,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.65,1.0,"C: WFD Art. 11(2) recycling 60 % (2030), 65 % (2035) met (materials first)"
+S3,2050,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.0,0.0,1.0,"RED III direction / AG: no food crops (from 2020, sheet From 2020)"
+S3,2050,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,0.0,0.0,1.0,"RED III direction / AG: no food crops (from 2020, sheet From 2020)"
+S3,2050,olive_pits,MINBIOAGRW1,,1.428571,1.0,1.0,1.0,0.849999,0.2,E-DEF Low
+S3,2050,prunings,MINBIOAGRW1,,1.234568,0.4,1.0,1.0,0.7,0.73,C: E-DEF Low competing use
+S3,2050,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,as S1
+S3,2050,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.0,0.0,1.0,RED III direction / AG: no food crops (from 2020)
+S3,2050,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.0,0.0,1.0,RED III direction / AG: no food crops (from 2020)
+S3,2050,stemwood,MINBIOWOO,,1.298701,0.75,1.0,1.0,0.75,1.0,"E 0.75: NABUURS18 harvest held at the reference period 2000-2009 (420 of 560 million m3), as the LULUCF sink is far below target (KOROSUO23: -230 Mt CO2e in 2021 vs -310 Mt in 2030). C: Concawe Low (materials first)"
+S3,2050,stemwood,MINBIOWOOa,,1.298701,0.75,1.0,1.0,0.75,1.0,"E 0.75: NABUURS18 harvest held at the reference period 2000-2009 (420 of 560 million m3), as the LULUCF sink is far below target (KOROSUO23: -230 Mt CO2e in 2021 vs -310 Mt in 2030). C: Concawe Low (materials first)"
+S3,2050,straw,MINBIOAGRW1,,2.777778,0.43,1.0,1.0,0.9,0.2,C: E-DEF Low competing use (materials first)
+S3,2050,uco,UCO,,1.0,1.0,1.0,1.0,0.0,0.79,as S1
+S4,2020,biogas_maize,MINBIOAGRW1,,1.000018,1.0,1.0,0.0,0.0,1.0,as S3
+S4,2020,energy_crops,MINBIOCRP31,,1.000046,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2020,energy_crops,MINBIOCRP41,,1.09027,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2020,energy_crops,MINBIOCRP41a,,1.0,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2020,imported_solid,IMP_PELLETS,,0.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2020,imported_uco,IMP_UCO,,0.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2020,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2020,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2020,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2020,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2020,stemwood,MINBIOWOO,,1.818182,0.0,1.0,1.0,0.0,1.0,WU23: no stemwood for energy (from 2020)
+S4,2020,stemwood,MINBIOWOOa,,1.818182,0.0,1.0,1.0,0.0,1.0,WU23: no stemwood for energy (from 2020)
+S4,2030,agri_other,MINBIOAGRW1,,1.000441,1.0,1.0,1.0,0.0,0.9,as S3
+S4,2030,biogas_maize,MINBIOAGRW1,,1.000035,1.0,1.0,0.0,0.0,1.0,as S3
+S4,2030,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.429999,as S3
+S4,2030,energy_crops,MINBIOCRP31,,1.000001,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2030,energy_crops,MINBIOCRP41,,1.118214,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2030,energy_crops,MINBIOCRP41a,,1.000876,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2030,forest_primary_residues,MINBIOFRSR1,,1.0,0.410376,1.0,1.0,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.202097,1.0,0.999998,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.438758,1.0,1.0,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,BG,1.0,0.425323,1.0,1.0,0.6,0.379999,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.455,1.0,0.999996,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.420734,1.0,0.999998,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.434935,1.0,0.999999,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.455141,1.0,1.0,0.6,0.380001,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,EE,1.0,0.401106,1.0,1.0,0.599999,0.379999,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.252473,1.0,0.999998,0.6,0.379999,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.415993,1.0,0.999998,0.599999,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.35605,1.0,1.0,0.600001,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.389234,1.0,1.0,0.600001,0.380001,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.398817,1.0,1.0,0.600002,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.41779,1.0,1.0,0.599998,0.379998,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.41671,1.0,0.999996,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.209186,1.0,1.0,0.600001,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.190985,1.0,1.0,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.417429,1.0,1.0,0.600001,0.380001,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.392791,1.0,1.0,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.429507,1.0,0.999999,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,PT,1.0,0.392273,1.0,1.0,0.6,0.380001,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.434742,1.0,1.0,0.600001,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.25968,1.0,1.0,0.600001,0.380001,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.388438,1.0,1.0,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.437042,1.0,1.0,0.6,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.425518,1.0,1.0,0.599999,0.38,as S3
+S4,2030,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.420556,1.0,0.999996,0.600001,0.380001,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,,1.0,1.0,1.0,1.0,0.346566,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,AL,1.0,1.0,1.0,1.0,0.335091,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,AT,1.0,1.0,1.0,1.0,0.433473,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,BA,1.0,1.0,1.0,1.0,0.335093,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,BE,1.0,1.0,1.0,1.0,0.715374,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,BG,1.0,1.0,1.0,1.0,0.633377,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,CH,1.0,1.0,1.0,1.0,0.335093,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,CY,1.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,CZ,1.0,1.0,1.0,1.0,0.560392,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,DE,1.0,1.0,1.0,1.0,0.361556,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,DK,1.0,1.0,1.0,1.0,0.527169,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,EE,1.0,1.0,1.0,1.0,0.602553,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,EL,1.0,1.0,1.0,1.0,0.432829,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,ES,1.0,1.0,1.0,1.0,0.009833,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,FI,1.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,FR,1.0,1.0,1.0,1.0,0.611568,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,HR,1.0,1.0,1.0,1.0,0.785144,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,HU,1.0,1.0,1.0,1.0,0.681495,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,IE,1.0,1.0,1.0,1.0,0.466125,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,IT,1.0,1.0,1.0,1.0,0.649011,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,LT,1.0,1.0,1.0,1.0,0.407431,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,LU,1.0,1.0,1.0,1.0,0.836678,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,LV,1.0,1.0,1.0,1.0,0.45699,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,ME,1.0,1.0,1.0,1.0,0.335092,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,MK,1.0,1.0,1.0,1.0,0.335092,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,NL,1.0,1.0,1.0,1.0,0.513606,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,NO,1.0,1.0,1.0,1.0,0.335091,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,PL,1.0,1.0,1.0,1.0,0.296205,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,PT,1.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,RO,1.0,1.0,1.0,1.0,0.296569,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,RS,1.0,1.0,1.0,1.0,0.335092,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,SE,1.0,1.0,1.0,1.0,0.050751,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,SI,1.0,1.0,1.0,1.0,0.203284,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,SK,1.0,1.0,1.0,1.0,0.159956,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1,UK,1.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,,1.000005,1.0,1.0,1.0,0.346566,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,AL,1.000005,1.0,1.0,1.0,0.335091,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,AT,1.000005,1.0,1.0,1.0,0.433473,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,BA,1.000005,1.0,1.0,1.0,0.335093,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,BE,1.000005,1.0,1.0,1.0,0.715374,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,BG,1.000005,1.0,1.0,1.0,0.633377,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,CH,1.000005,1.0,1.0,1.0,0.335093,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,CY,1.000005,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,CZ,1.000005,1.0,1.0,1.0,0.560392,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,DE,1.000005,1.0,1.0,1.0,0.361556,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,DK,1.000005,1.0,1.0,1.0,0.527169,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,EE,1.000005,1.0,1.0,1.0,0.602553,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,EL,1.000005,1.0,1.0,1.0,0.432829,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,ES,1.000005,1.0,1.0,1.0,0.009833,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,FI,1.000005,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,FR,1.000005,1.0,1.0,1.0,0.611568,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,HR,1.000005,1.0,1.0,1.0,0.785144,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,HU,1.000005,1.0,1.0,1.0,0.681495,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,IE,1.000005,1.0,1.0,1.0,0.466125,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,IT,1.000005,1.0,1.0,1.0,0.649011,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,LT,1.000005,1.0,1.0,1.0,0.407431,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,LU,1.000005,1.0,1.0,1.0,0.836678,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,LV,1.000005,1.0,1.0,1.0,0.45699,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,ME,1.000005,1.0,1.0,1.0,0.335092,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,MK,1.000005,1.0,1.0,1.0,0.335092,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,NL,1.000005,1.0,1.0,1.0,0.513606,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,NO,1.000005,1.0,1.0,1.0,0.335091,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,PL,1.000005,1.0,1.0,1.0,0.296205,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,PT,1.000005,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,RO,1.000005,1.0,1.0,1.0,0.296569,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,RS,1.000005,1.0,1.0,1.0,0.335092,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,SE,1.000005,1.0,1.0,1.0,0.050751,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,SI,1.000005,1.0,1.0,1.0,0.203284,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,SK,1.000005,1.0,1.0,1.0,0.159956,1.0,as S3
+S4,2030,forest_secondary_residues,MINBIOWOOW1a,UK,1.000005,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,imported_solid,IMP_PELLETS,,0.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,imported_uco,IMP_UCO,,0.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,landscape,MINBIOFRSR1a,,1.000341,1.0,1.0,1.0,0.0,0.200273,as S3
+S4,2030,landscape,MINBIOFRSR1a,CY,1.000341,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2030,landscape,MINBIOFRSR1a,IS,1.000341,1.0,1.0,1.0,0.0,0.0,as S3
+S4,2030,manure,MINBIOGAS1,,1.0,0.75,1.0,1.0,0.0,0.35,E 0.75: WU23 keeps 25 % of manure on fields
+S4,2030,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.6,1.0,as S3
+S4,2030,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2030,oil_crops,MINBIORPS1,,1.042073,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2030,olive_pits,MINBIOAGRW1,,1.666667,1.0,1.0,1.0,0.85,0.2,as S3
+S4,2030,prunings,MINBIOAGRW1,,1.680672,0.4,1.0,1.0,0.7,0.729999,as S3
+S4,2030,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,as S3
+S4,2030,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2030,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2030,stemwood,MINBIOWOO,,1.639344,0.0,1.0,1.0,0.0,1.0,WU23: no stemwood for energy (from 2020)
+S4,2030,stemwood,MINBIOWOOa,,1.639344,0.0,1.0,1.0,0.0,1.0,WU23: no stemwood for energy (from 2020)
+S4,2030,straw,MINBIOAGRW1,,3.125,0.43,1.0,1.0,0.8,0.2,as S3
+S4,2030,uco,UCO,,1.0,1.0,1.0,1.0,0.0,0.790001,as S3
+S4,2040,agri_other,MINBIOAGRW1,,1.000863,1.0,1.0,1.0,0.0,0.9,as S3
+S4,2040,biogas_maize,MINBIOAGRW1,,1.000209,1.0,1.0,0.0,0.0,1.0,as S3
+S4,2040,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.429999,as S3
+S4,2040,energy_crops,MINBIOCRP31,,1.000001,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2040,energy_crops,MINBIOCRP41,,1.112158,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2040,energy_crops,MINBIOCRP41a,,1.0,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2040,forest_primary_residues,MINBIOFRSR1,,1.0,0.405381,1.0,1.0,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,AL,1.0,0.414014,1.0,1.0,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.417687,1.0,1.0,0.6,0.379999,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.201948,1.0,1.0,0.600001,0.380001,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.434957,1.0,0.999997,0.599999,0.379999,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.449132,1.0,1.0,0.6,0.380001,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.420185,1.0,0.999998,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.430696,1.0,1.0,0.600002,0.380001,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.448017,1.0,0.999997,0.599999,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.25578,1.0,0.999999,0.6,0.379999,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,ES,1.0,0.395099,1.0,0.999999,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,FI,1.0,0.399811,1.0,1.0,0.600001,0.379999,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.349455,1.0,1.0,0.600001,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.384296,1.0,1.0,0.600001,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,HU,1.0,0.411813,1.0,1.0,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.419188,1.0,1.0,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,IT,1.0,0.413302,1.0,1.0,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,LU,1.0,0.412078,1.0,1.0,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.416616,1.0,1.0,0.600001,0.380001,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.20882,1.0,1.0,0.6,0.379999,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.191016,1.0,1.0,0.600001,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.420432,1.0,1.0,0.6,0.380001,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.391479,1.0,0.999997,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.427406,1.0,0.999998,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.432717,1.0,0.999997,0.599999,0.380001,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.259709,1.0,1.0,0.6,0.380001,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.380339,1.0,0.999999,0.6,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.434163,1.0,0.999998,0.599999,0.38,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.418987,1.0,1.0,0.600001,0.380001,as S3
+S4,2040,forest_primary_residues,MINBIOFRSR1,UK,1.0,0.417248,1.0,0.999996,0.599999,0.38,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,,1.0,1.0,1.0,1.0,0.329341,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,AL,1.0,1.0,1.0,1.0,0.315619,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,AT,1.0,1.0,1.0,1.0,0.419311,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,BA,1.0,1.0,1.0,1.0,0.315618,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,BE,1.0,1.0,1.0,1.0,0.708276,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,BG,1.0,1.0,1.0,1.0,0.624214,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,CH,1.0,1.0,1.0,1.0,0.31562,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,CY,1.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,CZ,1.0,1.0,1.0,1.0,0.493439,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,DE,1.0,1.0,1.0,1.0,0.345593,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,DK,1.0,1.0,1.0,1.0,0.515346,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,EE,1.0,1.0,1.0,1.0,0.592617,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,EL,1.0,1.0,1.0,1.0,0.41865,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,ES,1.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,FI,1.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,FR,1.0,1.0,1.0,1.0,0.601857,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,HR,1.0,1.0,1.0,1.0,0.779773,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,HU,1.0,1.0,1.0,1.0,0.673532,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,IE,1.0,1.0,1.0,1.0,0.452777,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,IT,1.0,1.0,1.0,1.0,0.640237,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,LT,1.0,1.0,1.0,1.0,0.392616,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,LU,1.0,1.0,1.0,1.0,0.832595,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,LV,1.0,1.0,1.0,1.0,0.443415,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,ME,1.0,1.0,1.0,1.0,0.31562,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,MK,1.0,1.0,1.0,1.0,0.31562,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,NL,1.0,1.0,1.0,1.0,0.501453,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,NO,1.0,1.0,1.0,1.0,0.315619,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,PL,1.0,1.0,1.0,1.0,0.27861,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,PT,1.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,RO,1.0,1.0,1.0,1.0,0.279117,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,RS,1.0,1.0,1.0,1.0,0.315619,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,SE,1.0,1.0,1.0,1.0,0.026827,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,SI,1.0,1.0,1.0,1.0,0.183366,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,SK,1.0,1.0,1.0,1.0,0.138954,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1,UK,1.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,,1.000005,1.0,1.0,1.0,0.329341,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,AL,1.000005,1.0,1.0,1.0,0.315619,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,AT,1.000005,1.0,1.0,1.0,0.419311,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,BA,1.000005,1.0,1.0,1.0,0.315618,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,BE,1.000005,1.0,1.0,1.0,0.708276,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,BG,1.000005,1.0,1.0,1.0,0.624214,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,CH,1.000005,1.0,1.0,1.0,0.31562,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,CY,1.000005,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,CZ,1.000005,1.0,1.0,1.0,0.493439,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,DE,1.000005,1.0,1.0,1.0,0.345593,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,DK,1.000005,1.0,1.0,1.0,0.515346,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,EE,1.000005,1.0,1.0,1.0,0.592617,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,EL,1.000005,1.0,1.0,1.0,0.41865,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,ES,1.000005,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,FI,1.000005,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,FR,1.000005,1.0,1.0,1.0,0.601857,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,HR,1.000005,1.0,1.0,1.0,0.779773,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,HU,1.000005,1.0,1.0,1.0,0.673532,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,IE,1.000005,1.0,1.0,1.0,0.452777,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,IT,1.000005,1.0,1.0,1.0,0.640237,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,LT,1.000005,1.0,1.0,1.0,0.392616,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,LU,1.000005,1.0,1.0,1.0,0.832595,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,LV,1.000005,1.0,1.0,1.0,0.443415,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,ME,1.000005,1.0,1.0,1.0,0.31562,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,MK,1.000005,1.0,1.0,1.0,0.31562,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,NL,1.000005,1.0,1.0,1.0,0.501453,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,NO,1.000005,1.0,1.0,1.0,0.315619,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,PL,1.000005,1.0,1.0,1.0,0.27861,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,PT,1.000005,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,RO,1.000005,1.0,1.0,1.0,0.279117,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,RS,1.000005,1.0,1.0,1.0,0.315619,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,SE,1.000005,1.0,1.0,1.0,0.026827,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,SI,1.000005,1.0,1.0,1.0,0.183366,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,SK,1.000005,1.0,1.0,1.0,0.138954,1.0,as S3
+S4,2040,forest_secondary_residues,MINBIOWOOW1a,UK,1.000005,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,imported_solid,IMP_PELLETS,,0.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,imported_uco,IMP_UCO,,0.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,landscape,MINBIOFRSR1a,,1.000362,1.0,1.0,1.0,0.0,0.20029,as S3
+S4,2040,landscape,MINBIOFRSR1a,CY,1.000362,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2040,landscape,MINBIOFRSR1a,IS,1.000362,1.0,1.0,1.0,0.0,0.0,as S3
+S4,2040,manure,MINBIOGAS1,,1.0,0.75,1.0,1.0,0.0,0.35,E 0.75: WU23 keeps 25 % of manure on fields
+S4,2040,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.625,1.0,as S3
+S4,2040,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2040,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2040,olive_pits,MINBIOAGRW1,,1.428571,1.0,1.0,1.0,0.85,0.2,as S3
+S4,2040,prunings,MINBIOAGRW1,,1.388889,0.4,1.0,1.0,0.7,0.73,as S3
+S4,2040,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,as S3
+S4,2040,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2040,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2040,stemwood,MINBIOWOO,,1.449275,0.0,1.0,1.0,0.0,1.0,WU23: no stemwood for energy (from 2020)
+S4,2040,stemwood,MINBIOWOOa,,1.449275,0.0,1.0,1.0,0.0,1.0,WU23: no stemwood for energy (from 2020)
+S4,2040,straw,MINBIOAGRW1,,2.777778,0.43,1.0,1.0,0.9,0.2,as S3
+S4,2040,uco,UCO,,1.0,1.0,1.0,1.0,0.0,0.79,as S3
+S4,2050,agri_other,MINBIOAGRW1,,1.000573,1.0,1.0,1.0,0.0,0.9,as S3
+S4,2050,biogas_maize,MINBIOAGRW1,,1.000141,1.0,1.0,0.0,0.0,1.0,as S3
+S4,2050,biowaste,5112,,1.0,1.0,1.0,1.0,0.0,0.429999,as S3
+S4,2050,energy_crops,MINBIOCRP31,,1.000011,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2050,energy_crops,MINBIOCRP41,,1.108797,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2050,energy_crops,MINBIOCRP41a,,1.0,1.0,0.0,1.0,0.0,1.0,WU23: no dedicated biomass (from 2020)
+S4,2050,forest_primary_residues,MINBIOFRSR1,,1.0,0.201984,1.0,0.999999,0.6,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,AT,1.0,0.209706,1.0,0.999998,0.6,0.379999,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,BA,1.0,0.100957,1.0,1.0,0.600002,0.380002,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,BE,1.0,0.213995,1.0,1.0,0.600001,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,BG,1.0,0.196961,1.0,1.0,0.599999,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,CH,1.0,0.220882,1.0,1.0,0.6,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,CY,1.0,0.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,CZ,1.0,0.209051,1.0,0.999997,0.600001,0.380002,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,DE,1.0,0.21603,1.0,0.999999,0.599999,0.380001,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,DK,1.0,0.221078,1.0,1.0,0.6,0.380001,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,EL,1.0,0.128414,1.0,0.999998,0.6,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,ES,1.0,0.195617,1.0,0.999999,0.600001,0.380001,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,FR,1.0,0.176569,1.0,0.999999,0.6,0.380001,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,HR,1.0,0.191901,1.0,1.0,0.6,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,IE,1.0,0.209684,1.0,0.999998,0.6,0.380001,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,IT,1.0,0.211257,1.0,0.999998,0.6,0.379999,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,LV,1.0,0.207621,1.0,1.0,0.600001,0.380001,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,ME,1.0,0.104426,1.0,0.999997,0.6,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,MK,1.0,0.095483,1.0,0.999999,0.6,0.380001,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,NL,1.0,0.213002,1.0,1.0,0.600001,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,NO,1.0,0.195804,1.0,1.0,0.6,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,PL,1.0,0.210865,1.0,0.999999,0.599999,0.380001,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,RO,1.0,0.215715,1.0,1.0,0.599999,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,RS,1.0,0.129805,1.0,1.0,0.6,0.38,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,SE,1.0,0.184214,1.0,0.999998,0.599998,0.379999,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,SI,1.0,0.214057,1.0,1.0,0.6,0.379999,as S3
+S4,2050,forest_primary_residues,MINBIOFRSR1,SK,1.0,0.207044,1.0,0.999999,0.599999,0.38,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,,1.000001,1.0,1.0,1.0,0.314065,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,AL,1.000001,1.0,1.0,1.0,0.296148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,AT,1.000001,1.0,1.0,1.0,0.405148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,BA,1.000001,1.0,1.0,1.0,0.296147,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,BE,1.000001,1.0,1.0,1.0,0.701179,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,BG,1.000001,1.0,1.0,1.0,0.615051,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,CH,1.000001,1.0,1.0,1.0,0.296148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,CY,1.000001,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,CZ,1.000001,1.0,1.0,1.0,0.426486,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,DE,1.000001,1.0,1.0,1.0,0.32963,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,DK,1.000001,1.0,1.0,1.0,0.503523,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,EE,1.000001,1.0,1.0,1.0,0.582681,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,EL,1.000001,1.0,1.0,1.0,0.404471,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,ES,1.000001,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,FI,1.000001,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,FR,1.000001,1.0,1.0,1.0,0.592146,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,HR,1.000001,1.0,1.0,1.0,0.774402,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,HU,1.000001,1.0,1.0,1.0,0.665568,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,IE,1.000001,1.0,1.0,1.0,0.43943,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,IT,1.000001,1.0,1.0,1.0,0.631463,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,LT,1.000001,1.0,1.0,1.0,0.377802,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,LU,1.000001,1.0,1.0,1.0,0.828512,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,LV,1.000001,1.0,1.0,1.0,0.42984,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,ME,1.000001,1.0,1.0,1.0,0.296148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,MK,1.000001,1.0,1.0,1.0,0.296149,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,NL,1.000001,1.0,1.0,1.0,0.4893,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,NO,1.000001,1.0,1.0,1.0,0.296149,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,PL,1.000001,1.0,1.0,1.0,0.261015,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,PT,1.000001,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,RO,1.000001,1.0,1.0,1.0,0.261663,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,RS,1.000001,1.0,1.0,1.0,0.296148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,SE,1.000001,1.0,1.0,1.0,0.002906,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,SI,1.000001,1.0,1.0,1.0,0.163447,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,SK,1.000001,1.0,1.0,1.0,0.117952,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1,UK,1.000001,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,,1.000007,1.0,1.0,1.0,0.314065,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,AL,1.000007,1.0,1.0,1.0,0.296148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,AT,1.000007,1.0,1.0,1.0,0.405148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,BA,1.000007,1.0,1.0,1.0,0.296147,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,BE,1.000007,1.0,1.0,1.0,0.701179,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,BG,1.000007,1.0,1.0,1.0,0.615051,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,CH,1.000007,1.0,1.0,1.0,0.296148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,CY,1.000007,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,CZ,1.000007,1.0,1.0,1.0,0.426486,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,DE,1.000007,1.0,1.0,1.0,0.32963,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,DK,1.000007,1.0,1.0,1.0,0.503523,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,EE,1.000007,1.0,1.0,1.0,0.582681,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,EL,1.000007,1.0,1.0,1.0,0.404471,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,ES,1.000007,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,FI,1.000007,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,FR,1.000007,1.0,1.0,1.0,0.592146,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,HR,1.000007,1.0,1.0,1.0,0.774402,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,HU,1.000007,1.0,1.0,1.0,0.665568,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,IE,1.000007,1.0,1.0,1.0,0.43943,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,IT,1.000007,1.0,1.0,1.0,0.631463,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,LT,1.000007,1.0,1.0,1.0,0.377802,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,LU,1.000007,1.0,1.0,1.0,0.828512,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,LV,1.000007,1.0,1.0,1.0,0.42984,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,ME,1.000007,1.0,1.0,1.0,0.296148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,MK,1.000007,1.0,1.0,1.0,0.296149,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,NL,1.000007,1.0,1.0,1.0,0.4893,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,NO,1.000007,1.0,1.0,1.0,0.296149,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,PL,1.000007,1.0,1.0,1.0,0.261015,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,PT,1.000007,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,RO,1.000007,1.0,1.0,1.0,0.261663,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,RS,1.000007,1.0,1.0,1.0,0.296148,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,SE,1.000007,1.0,1.0,1.0,0.002906,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,SI,1.000007,1.0,1.0,1.0,0.163447,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,SK,1.000007,1.0,1.0,1.0,0.117952,1.0,as S3
+S4,2050,forest_secondary_residues,MINBIOWOOW1a,UK,1.000007,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,imported_solid,IMP_PELLETS,,0.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,imported_uco,IMP_UCO,,0.0,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,landscape,MINBIOFRSR1a,,1.000181,1.0,1.0,1.0,0.0,0.100163,as S3
+S4,2050,landscape,MINBIOFRSR1a,CY,1.000181,1.0,1.0,1.0,0.0,1.0,as S3
+S4,2050,landscape,MINBIOFRSR1a,IS,1.000181,1.0,1.0,1.0,0.0,0.0,as S3
+S4,2050,manure,MINBIOGAS1,,1.0,0.75,1.0,1.0,0.0,0.35,E 0.75: WU23 keeps 25 % of manure on fields
+S4,2050,msw,MINBIOMUN1,,1.0,1.0,1.0,1.0,0.65,1.0,as S3
+S4,2050,oil_crops,MINBIOLIQ1,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2050,oil_crops,MINBIORPS1,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2050,olive_pits,MINBIOAGRW1,,1.428571,1.0,1.0,1.0,0.849999,0.2,as S3
+S4,2050,prunings,MINBIOAGRW1,,1.234568,0.4,1.0,1.0,0.7,0.73,as S3
+S4,2050,sludge,MINBIOSLU1,,1.0,1.0,1.0,1.0,0.110001,1.0,as S3
+S4,2050,starch_sugar_crops,MINBIOCRP11,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2050,starch_sugar_crops,MINBIOCRP21,,1.0,1.0,0.9091,0.0,0.0,1.0,as S3
+S4,2050,stemwood,MINBIOWOO,,1.298701,0.0,1.0,1.0,0.0,1.0,WU23: no stemwood for energy (from 2020)
+S4,2050,stemwood,MINBIOWOOa,,1.298701,0.0,1.0,1.0,0.0,1.0,WU23: no stemwood for energy (from 2020)
+S4,2050,straw,MINBIOAGRW1,,2.777778,0.43,1.0,1.0,0.9,0.2,as S3
+S4,2050,uco,UCO,,1.0,1.0,1.0,1.0,0.0,0.79,as S3

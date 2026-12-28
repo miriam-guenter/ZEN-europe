@@ -13,9 +13,9 @@ class ImportedPellets(BiomassFeedstock):
     """Pellets imported from outside Europe: wood pellets and pellets from
     agricultural residues, routed into solid_biomass and woody_biomass.
 
-    The potential is code IMP_PELLETS in BiomassScenarioAvailability: today's
-    Eurostat net imports of solid biofuels, distributed to the net-importing
-    countries and scaled per scenario (S1: held at the 2020 level)."""
+    The potential is code IMP_PELLETS of BiomassPotentials: today's Eurostat net
+    imports of solid biofuels in the net-importing countries, times the import
+    factor of the scenario (S1: held at the 2020 level)."""
 
     name: str = "imported_pellets"
     _biomass_types = ["IMP_PELLETS"]

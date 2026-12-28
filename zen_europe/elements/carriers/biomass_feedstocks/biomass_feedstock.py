@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Callable, ClassVar
 
 if TYPE_CHECKING:
     from zen_creator import Model
@@ -10,11 +10,11 @@ from zen_creator import AssumptionInformation, SourceInformation
 from zen_creator.elements import Carrier
 from zen_creator.utils.attribute import Attribute
 
-from zen_europe.datasets.datasets.carrier.biomass_availability import (
-    BiomassAvailability,
+from zen_europe.datasets.dataset_collections.biomass_potentials import (
+    BiomassPotentials,
 )
-from zen_europe.datasets.datasets.carrier.biomass_scenarios import (
-    BiomassScenarioAvailability,
+from zen_europe.datasets.datasets.carrier.biomass_availability import (
+    BiomassAvailabilityMixin,
 )
 from zen_europe.datasets.datasets.carrier.enspreso_biomass import (
     EnspresoBiomassAvailability,
@@ -26,8 +26,10 @@ from zen_europe.utils.biomass_sustainability import (
     DEFAULT_POTENTIALS,
 )
 
-# (dataset class, scenario name, dataset scenario, file suffix, factor)
-Variation = tuple[type[BiomassAvailability], str, str, str, float]
+# dataset or collection of the potentials, built from the source path
+Potentials = Callable[..., BiomassAvailabilityMixin]
+# (potentials, scenario name, dataset scenario, file suffix, factor)
+Variation = tuple[Potentials, str, str, str, float]
 
 
 class BiomassFeedstock(Carrier):
@@ -35,9 +37,9 @@ class BiomassFeedstock(Carrier):
     only set `name`, `_biomass_types` and, if needed, `_biomass_shares` /
     `_price_types` and `_ens_levels_dataset`.
 
-    Default potential: scenario S1 (business as usual) of
-    BiomassScenarioAvailability. With `sensitivity_biomass_sustainability`, the
-    biomass scenarios (S2-S4, no biomass) are added from the same dataset, see
+    Default potential: scenario S1 (business as usual) of BiomassPotentials
+    (ENSPRESO and Mopo x factors). With `sensitivity_biomass_sustainability`, the
+    biomass scenarios (S2-S4, no biomass) are added from the same collection, see
     zen_europe/utils/biomass_sustainability.py. With `sensitivity_biomass`, the
     ENSPRESO levels ENS_Low and ENS_High of `_ens_levels_dataset` are added."""
 
@@ -53,14 +55,10 @@ class BiomassFeedstock(Carrier):
     # codes used for the ENSPRESO price; defaults to `_biomass_types`
     _price_types: ClassVar[list[str] | None] = None
     # dataset and scenario of the default potential
-    _availability_dataset: ClassVar[type[BiomassAvailability]] = (
-        BiomassScenarioAvailability
-    )
+    _availability_dataset: ClassVar[Potentials] = BiomassPotentials
     _default_scenario: ClassVar[str] = DEFAULT_POTENTIALS
     # dataset with ENS_Low/ENS_High for `sensitivity_biomass`; None: no such levels
-    _ens_levels_dataset: ClassVar[type[BiomassAvailability] | None] = (
-        EnspresoBiomassAvailability
-    )
+    _ens_levels_dataset: ClassVar[Potentials | None] = EnspresoBiomassAvailability
 
     def __init__(self, model: Model, power_unit: str = "MW"):
         super().__init__(model=model, power_unit=power_unit)
@@ -74,7 +72,7 @@ class BiomassFeedstock(Carrier):
         variations: list[Variation] = []
         if self.settings.scenario.sensitivity_biomass_sustainability:
             variations += [
-                (BiomassScenarioAvailability, s.name, s.potentials, s.name, s.factor)
+                (BiomassPotentials, s.name, s.potentials, s.name, s.factor)
                 for s in BIOMASS_SCENARIOS
             ]
         levels = self._ens_levels_dataset

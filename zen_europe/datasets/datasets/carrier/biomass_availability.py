@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 if TYPE_CHECKING:
     from zen_creator.elements.carriers.carrier import Carrier
@@ -14,23 +14,32 @@ from zen_europe.utils.constants import Constants
 from zen_europe.utils.utils import interpolate_missing_years
 
 
-class BiomassAvailability(Dataset[pd.DataFrame]):
-    """Base class for datasets of biomass potentials per country.
+class BiomassAvailabilityMixin:
+    """Turns biomass potentials into the import availability of a carrier.
 
-    Subclasses provide the metadata, the path and the data, a table with the
-    columns Year, Scenario, NUTS0, Energy Commodity (a code) and Value (PJ/a).
-    This class turns the potential of a carrier (the sum over its codes) in one
-    scenario into its import availability (GW) or yearly import availability
-    (GWh). Subclasses: EnspresoBiomassAvailability, MopoBiomassAvailability,
-    BiomassScenarioAvailability.
+    The potentials are a table with the columns Year, Scenario, NUTS0, Energy
+    Commodity (a code) and Value (PJ/a), given by `_potential_table`. The
+    potential of a carrier (the sum over its codes) in one scenario becomes its
+    import availability (GW) or yearly import availability (GWh). Used by the
+    datasets of BiomassAvailability and by the collection BiomassPotentials.
     """
 
-    name = "biomass_availability"
     # source named in the attribute descriptions
     _source_label: ClassVar[str] = "biomass potentials"
 
+    def _potential_table(self) -> pd.DataFrame:
+        """Return the potentials (Year, Scenario, NUTS0, Energy Commodity, Value)."""
+        raise NotImplementedError
+
+    def _source_metadata(self) -> Any:
+        """Return the metadata cited in the attribute sources."""
+        raise NotImplementedError
+
     def get_availability_import(
-        self, element: Carrier, biomass_types: list[str], scenario: str = "ENS_Med",
+        self,
+        element: Carrier,
+        biomass_types: list[str],
+        scenario: str = "ENS_Med",
         shares: dict[str, float] | None = None,
     ) -> Attribute:
         """
@@ -48,13 +57,16 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
         :param scenario: The scenario for which to compute the import availability.
         :param shares: Optional share of each energy-commodity code assigned to
             this carrier (see `_get_availability_import`).
-        
+
         Returns:
             Attribute: the element's `availability_import` attribute, updated
                 with the computed data.
         """
         reference_year_values, yearly_variation = self._compute_availability_import(
-            element=element, biomass_types=biomass_types, scenario=scenario, shares=shares
+            element=element,
+            biomass_types=biomass_types,
+            scenario=scenario,
+            shares=shares,
         )
 
         source = SourceInformation(
@@ -65,7 +77,7 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
                 "missing years; the yearly variation is expressed relative to "
                 "the reference year."
             ),
-            metadata=self.metadata,
+            metadata=self._source_metadata(),
         )
         return element.availability_import.set_data(
             source=source,
@@ -101,7 +113,10 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
             Scenario: Variation of `availability_import` for this scenario.
         """
         reference_year_values, yearly_variation = self._compute_availability_import(
-            element=element, biomass_types=biomass_types, scenario=scenario, shares=shares
+            element=element,
+            biomass_types=biomass_types,
+            scenario=scenario,
+            shares=shares,
         )
         reference_year_values = reference_year_values * factor
         return Scenario(
@@ -112,8 +127,11 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
         )
 
     def _compute_availability_import(
-        self, element: Carrier, biomass_types: list[str], scenario: str,
-        shares: dict[str, float] | None = None
+        self,
+        element: Carrier,
+        biomass_types: list[str],
+        scenario: str,
+        shares: dict[str, float] | None = None,
     ) -> tuple[pd.Series, pd.DataFrame]:
         """
         Compute the reference-year import availability and its yearly
@@ -151,7 +169,10 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
         return reference_year_values, yearly_variation
 
     def get_availability_import_yearly(
-        self, element: Carrier, biomass_types: list[str], scenario: str = "ENS_Med",
+        self,
+        element: Carrier,
+        biomass_types: list[str],
+        scenario: str = "ENS_Med",
         shares: dict[str, float] | None = None,
     ) -> Attribute:
         """
@@ -172,7 +193,9 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
                 with the computed data.
         """
         potential = self._compute_availability_import_yearly(
-            element=element, biomass_types=biomass_types, scenario=scenario,
+            element=element,
+            biomass_types=biomass_types,
+            scenario=scenario,
             shares=shares,
         )
         source = SourceInformation(
@@ -182,7 +205,7 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
                 "Values are converted from PJ/a to GWh and interpolated to fill "
                 "missing years."
             ),
-            metadata=self.metadata,
+            metadata=self._source_metadata(),
         )
         return element.availability_import_yearly.set_data(
             source=source,
@@ -206,13 +229,18 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
         `get_availability_import_scenario`.
         """
         potential = self._compute_availability_import_yearly(
-            element=element, biomass_types=biomass_types, scenario=scenario,
+            element=element,
+            biomass_types=biomass_types,
+            scenario=scenario,
             shares=shares,
         )
         return Scenario(name, suffix=suffix, df=potential * factor)
 
     def _compute_availability_import_yearly(
-        self, element: Carrier, biomass_types: list[str], scenario: str,
+        self,
+        element: Carrier,
+        biomass_types: list[str],
+        scenario: str,
         shares: dict[str, float] | None = None,
     ) -> pd.DataFrame:
         """Return the yearly import availability (GWh), one row per year and one
@@ -234,8 +262,10 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
         return potential
 
     def _get_availability_import(
-        self, biomass_types: list[str], scenario: str = "ENS_Med",
-        shares: dict[str, float] | None = None
+        self,
+        biomass_types: list[str],
+        scenario: str = "ENS_Med",
+        shares: dict[str, float] | None = None,
     ) -> pd.DataFrame:
         """
         Compute the import availability of a biomass carrier from the potentials.
@@ -246,19 +276,35 @@ class BiomassAvailability(Dataset[pd.DataFrame]):
         :param biomass_types:
             List of energy-commodity codes to filter the data.
         :param scenario: The scenario for which to compute the import availability.
-        :param shares: 
+        :param shares:
             Optional share of each energy-commodity code assigned to
             this carrier, for codes that are split across several carriers. Codes not in
             `shares` are fully assigned.
         Returns:
             potential: DataFrame with the availability of biomass per node and year.
         """
-        potential = self.data[
-            (self.data["Scenario"] == scenario)
-            & (self.data["Energy Commodity"].isin(biomass_types))
+        data = self._potential_table()
+        potential = data[
+            (data["Scenario"] == scenario)
+            & (data["Energy Commodity"].isin(biomass_types))
         ].copy()
         if shares:
-            potential["Value"] *= (
-                potential["Energy Commodity"].map(shares).fillna(1.0)
-            )
+            potential["Value"] *= potential["Energy Commodity"].map(shares).fillna(1.0)
         return potential
+
+
+class BiomassAvailability(BiomassAvailabilityMixin, Dataset[pd.DataFrame]):
+    """Base class for datasets of biomass potentials per country.
+
+    Subclasses provide the metadata, the path and the data, the table of
+    BiomassAvailabilityMixin. Subclasses: EnspresoBiomassAvailability,
+    MopoBiomassAvailability.
+    """
+
+    name = "biomass_availability"
+
+    def _potential_table(self) -> pd.DataFrame:
+        return self.data
+
+    def _source_metadata(self) -> Any:
+        return self.metadata

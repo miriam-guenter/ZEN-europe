@@ -1,14 +1,13 @@
 """Biomass scenarios of the potentials of the biomass feedstocks.
 
 The default potential of every biomass feedstock is scenario S1 (business as
-usual) of BiomassScenarioAvailability
-(data/raw_data/02-carrier/biomass/biomass_potentials.csv). The scenarios below
+usual) of the collection BiomassPotentials. The scenarios below
 are switched on together by `ScenarioSettings.sensitivity_biomass_sustainability`
 and run by ZEN-garden next to the default.
 
-The potentials are computed outside ZEN-europe (thesis folder
-``Sustainable_Biomass/factor_method``): a technical potential T from ENSPRESO and
-five factors per feedstock group, country and year::
+BiomassPotentials computes them from ENSPRESO and Mopo with the factors of
+BiomassFactors (data/raw_data/02-carrier/biomass/factor_method): a theoretical
+potential T and five EU27-wide factors per biomass group, scenario and year::
 
     P_sus    = T x E x L x P       ecological extraction limit, land, policy
     P_energy = P_sus x (1 - C)     minus cascading / material use
@@ -41,8 +40,7 @@ class BiomassScenario:
 
     Attributes:
         name: Scenario name in ZEN-garden, also used as the file suffix.
-        potentials: Scenario in biomass_potentials.csv (column 'Scenario') the
-            potentials are read from.
+        potentials: Scenario of BiomassPotentials the potentials are read from.
         factor: Factor on every potential (0 for no biomass).
     """
 
@@ -51,7 +49,7 @@ class BiomassScenario:
     factor: float = 1.0
 
 
-# scenario S1 of biomass_potentials.csv is the default potential, see BiomassFeedstock
+# scenario S1 of BiomassPotentials is the default potential, see BiomassFeedstock
 DEFAULT_POTENTIALS = "S1"
 
 BIOMASS_SCENARIOS: tuple[BiomassScenario, ...] = (

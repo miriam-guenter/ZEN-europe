@@ -14,8 +14,8 @@ class WasteOils(BiomassFeedstock):
     III Annex IX Part B), routed 1:1 into oily_biomass for FAME and HVO.
 
     ENSPRESO has no such potential: domestic UCO is the Concawe collection
-    potential (code UCO), imported UCO today's imports (IMP_UCO), scaled per
-    scenario in BiomassScenarioAvailability. Animal fats are not included."""
+    potential (code UCO), imported UCO today's imports (IMP_UCO), both with the
+    factors of BiomassPotentials. Animal fats are not included."""
 
     name: str = "waste_oils"
     _biomass_types = ["UCO", "IMP_UCO"]

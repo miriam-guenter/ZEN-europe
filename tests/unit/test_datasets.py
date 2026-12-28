@@ -113,32 +113,17 @@ def test_all_exported_datasets_are_dataset_classes() -> None:
 #             )
 
 
-def test_biomass_scenario_availability_covers_scenarios_and_codes() -> None:
-    """The factor-method potentials hold every scenario that the biomass scenarios
-    and feedstocks read, and every code of the feedstocks."""
-    import zen_europe.elements.carriers.biomass_feedstocks as feedstocks
-    from zen_europe.datasets.datasets.carrier.biomass_scenarios import (
-        BiomassScenarioAvailability,
-    )
-    from zen_europe.elements.carriers.biomass_feedstocks.biomass_feedstock import (
-        BiomassFeedstock,
-    )
-    from zen_europe.utils.biomass_sustainability import BIOMASS_SCENARIOS
+def test_biomass_factors_are_shares() -> None:
+    """The factors E, L, P, C and M of the biomass factor method are shares, t is
+    not negative, and every group of the factors has a code in the groups table."""
+    from zen_europe.datasets.datasets.carrier.biomass_factors import BiomassFactors
 
     raw_data = Path(__file__).parents[2] / "data" / "raw_data"
-    data = BiomassScenarioAvailability(raw_data).data
+    tables = BiomassFactors(raw_data).data
 
-    assert list(data.columns) == BiomassScenarioAvailability.COLUMNS
-    scenarios = set(data["Scenario"])
-    assert {s.potentials for s in BIOMASS_SCENARIOS} <= scenarios
-    classes = [
-        c
-        for c in vars(feedstocks).values()
-        if inspect.isclass(c) and issubclass(c, BiomassFeedstock) and c._biomass_types
-    ]
-    assert len(classes) >= 14
-    for feedstock in classes:
-        assert feedstock._default_scenario in scenarios
-        assert set(feedstock._biomass_types) <= set(data["Energy Commodity"])
-    assert "5112" in set(data["Energy Commodity"])  # codes are read as strings
-    assert (data["Value"] >= 0).all()
+    factors = tables["factors"]
+    assert factors[["E", "L", "P", "C", "M"]].stack().between(0, 1).all()
+    assert (factors["t"] >= 0).all()
+    keys = ["Group", "Energy Commodity"]
+    pairs = set(tables["groups"][keys].itertuples(index=False))
+    assert set(factors[keys].itertuples(index=False)) <= pairs
